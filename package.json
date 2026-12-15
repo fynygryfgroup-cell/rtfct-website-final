@@ -35,6 +35,7 @@
   },
   "devDependencies": {
     "@babel/preset-env": "^7.29.7",
+    "@cloudflare/next-on-pages": "^1.13.16",
     "@jest/types": "^30.4.1",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
