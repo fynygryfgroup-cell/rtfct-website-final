@@ -1,7 +1,8 @@
-import { FRAME } from '@/lib/frame"use client"
-import { usePathname } from 'next/navigation'
-import { FRAME } from '@/lib/frame'
-import { useHomeView } from './HomeViewContext'
+"use client";
+
+import { FRAME } from '@/lib/frame';
+import { usePathname } from 'next/navigation';
+import { useHomeView } from './HomeViewContext';
 
 /**
  * The lower sub-nav bar: the mirror of the upper one. It always carries the
