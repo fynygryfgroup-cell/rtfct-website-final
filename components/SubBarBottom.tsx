@@ -1,4 +1,4 @@
-"use client"
+import { FRAME } from '@/lib/frame"use client"
 import { usePathname } from 'next/navigation'
 import { FRAME, HAIRLINE } from '@/lib/frame'
 import { useHomeView } from './HomeViewContext'
