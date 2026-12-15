@@ -10,7 +10,8 @@
     "audit:style": "node scripts/style-audit.mjs && node scripts/claims-audit.mjs && node scripts/template-audit.mjs",
     "test": "jest",
     "test:coverage": "jest --coverage",
-    "build:pdfs": "node scripts/build-pdfs.mjs"
+    "build:pdfs": "node scripts/build-pdfs.mjs",
+    "build:cloudflare": "node scripts/build-pdfs.mjs && next build && next-on-pages"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
