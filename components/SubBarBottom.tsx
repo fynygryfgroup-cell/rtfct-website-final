@@ -1,8 +1,7 @@
 import { FRAME } from '@/lib/frame"use client"
 import { usePathname } from 'next/navigation'
-import { FRAME, HAIRLINE } from '@/lib/frame'
+import { FRAME } from '@/lib/frame'
 import { useHomeView } from './HomeViewContext'
-import { DECK_SLIDES } from './SubBar'
 
 /**
  * The lower sub-nav bar: the mirror of the upper one. It always carries the
