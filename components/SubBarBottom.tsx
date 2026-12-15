@@ -1,6 +1,6 @@
 "use client";
 
-import { FRAME } from '@/lib/frame';
+import { FRAME, HAIRLINE } from '@/lib/frame';
 import { usePathname } from 'next/navigation';
 import { useHomeView } from './HomeViewContext';
 
@@ -11,6 +11,8 @@ import { useHomeView } from './HomeViewContext';
  * five seconds so they never sit on top of the reading experience — hovering or
  * tabbing brings them straight back.
  */
+const DECK_SLIDES = 12
+
 export default function SubBarBottom() {
   const pathname = usePathname()
   const isHome = pathname === '/'
