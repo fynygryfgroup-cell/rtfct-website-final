@@ -21,7 +21,7 @@ The result? **A compliance puzzle with no clear solution.** Most global edtech c
 
 EXFCT is the **only platform** designed for **global education compliance**. Here’s how we do it:
 
-**VLT** lets you **store student data in region-specific infrastructure** (US, EU, etc.), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so you can show you’re meeting **FERPA, GDPR, or local education rules**. And **VLT**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you operate**.
+**Sovereign Vault** lets you **store student data in region-specific infrastructure** (US, EU, etc.), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so you can show you’re meeting **FERPA, GDPR, or local education rules**. And **Forge**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you operate**.
 
 No more **juggling** multiple systems. No more **hoping** you’re covered. With EXFCT, you **know**.
 

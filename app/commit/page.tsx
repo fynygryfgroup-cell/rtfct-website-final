@@ -1,477 +1,314 @@
-'use client';
+"use client"
+import { PageBanner } from '@/components/templates'
 
-import React, { useState, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
+import { Suspense, useEffect, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import Link from "next/link"
 import {
-  BillingCadence,
-  PlanTierId,
-  PLAN_TIERS,
-  getTierById,
-  planCode,
-} from '@/lib/plans';
+  resolvePlan,
+  tribunalIncluded,
+  tribunalOffer,
+  TRIBUNAL_ADDON,
+  formatUSD,
+  LS_SELECTED_PLAN,
+  LS_BILLING_INTERVAL,
+  type ResolvedPlan,
+} from "@/lib/plans"
 
-function CommitOrderContent() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+const GOLD = "#C9A227"
 
-  const isGuided = searchParams.get('from') === 'guided';
-  const [tierId, setTierId] = useState<PlanTierId>(
-    (searchParams.get('tier') as PlanTierId) || 'emergent'
-  );
-  const [billing, setBilling] = useState<BillingCadence>(
-    (searchParams.get('billing') as BillingCadence) || 'monthly'
-  );
-  const [clearance, setClearance] = useState(searchParams.get('clearance') === '1');
-  const [tribunal1, setTribunal1] = useState(searchParams.get('tribunal1') === '1');
-  const tribunalBeta = searchParams.get('tribunalBeta') || 'none';
-  const [forensic, setForensic] = useState(searchParams.get('forensic') === '1');
-  const [dedicated, setDedicated] = useState(searchParams.get('dedicated') === '1');
-  const [branding, setBranding] = useState(searchParams.get('branding') === '1');
-  const earlyStage = searchParams.get('earlyStage');
-  const cooperativeNote = searchParams.get('cooperativeNote');
+const JOB_TITLES = ["Legal", "Compliance", "Engineering", "Executive", "Other"]
+const USE_CASES = ["AI Governance", "Regulatory Compliance", "Risk Management", "Other"]
+const JURISDICTIONS = ["United States", "European Union", "United Kingdom", "Global"]
 
-  const [isEditingConfig, setIsEditingConfig] = useState(!isGuided);
-  const [company, setCompany] = useState('');
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [promoCode, setPromoCode] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+const inputClass = "w-full px-4 py-3 bg-transparent text-white text-sm focus:outline-none"
+const inputStyle = { border: "1px solid #1A1A1A" }
+const labelClass = "block text-[12px] uppercase tracking-[0.1em] mb-2"
 
-  const tier = getTierById(tierId);
+function commitErrorMessage(reason: string | null): string {
+  switch (reason) {
+    case "corporate_email_required":
+      return "Please use your work email address. Nothing has been invoiced."
+    case "missing_fields":
+    case "validation_failed":
+      return "Some details are missing or invalid. Please check the form and try again."
+    case "plan_not_billable":
+    case "plan_price_mismatch":
+    case "addon_unavailable":
+      return "This plan cannot be bought online right now. Nothing has been invoiced. Please email ops@exfct.com and we will set it up for you."
+    default:
+      return "We could not start your onboarding. Nothing has been invoiced. Please try again, or email ops@exfct.com."
+  }
+}
 
-  const effectiveClearance = tier.clearanceMonthlyUsd !== null && clearance;
-  const effectiveForensic =
-    tier.forensicMode === 'included' || (tier.forensicMode === 'addon' && forensic);
-  const effectiveDedicated =
-    tier.dedicatedMode === 'included' || (tier.dedicatedMode === 'addon' && dedicated);
-  const effectiveBranding = tier.brandingMode === 'addon' && branding;
+function CommitFlow() {
+  const router = useRouter()
+  const params = useSearchParams()
+  const [plan, setPlan] = useState<ResolvedPlan | null>(null)
+  const [ready, setReady] = useState(false)
 
-  const monthlyAddons =
-    (effectiveClearance && tier.clearanceMonthlyUsd ? tier.clearanceMonthlyUsd : 0) +
-    (tribunal1 && tier.id === 'firm' ? 3500 : 0) +
-    (tier.forensicMode === 'addon' && forensic && tier.forensicMonthlyUsd
-      ? tier.forensicMonthlyUsd
-      : 0) +
-    (tier.dedicatedMode === 'addon' && dedicated && tier.dedicatedMonthlyUsd
-      ? tier.dedicatedMonthlyUsd
-      : 0) +
-    (effectiveBranding && tier.brandingMonthlyUsd ? tier.brandingMonthlyUsd : 0);
+  // Resolve the plan from ?plan= or localStorage, applying the spec state rules.
+  useEffect(() => {
+    const urlCode = params.get("plan")
+    if (urlCode) {
+      const resolved = resolvePlan(urlCode)
+      if (!resolved) {
+        router.replace("/plans")
+        return
+      }
+      try {
+        localStorage.setItem(LS_SELECTED_PLAN, resolved.code)
+        localStorage.setItem(LS_BILLING_INTERVAL, resolved.interval)
+      } catch {
+        /* ignore */
+      }
+      setPlan(resolved)
+      setReady(true)
+      return
+    }
+    let stored: string | null = null
+    try {
+      stored = localStorage.getItem(LS_SELECTED_PLAN)
+    } catch {
+      /* ignore */
+    }
+    const resolved = resolvePlan(stored)
+    if (!resolved) {
+      router.replace("/plans")
+      return
+    }
+    setPlan(resolved)
+    setReady(true)
+  }, [params, router])
 
-  const monthlyTotal = tier.monthlyUsd + monthlyAddons;
-  const billedTotal = billing === 'annual' ? monthlyTotal * 10 : monthlyTotal;
+  const [form, setForm] = useState({
+    company: "",
+    email: "",
+    firstName: "",
+    lastName: "",
+    jobTitle: "",
+    useCase: "",
+    teamSize: "",
+    jurisdiction: "",
+  })
 
-  const handleAssembleAgreement = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setErrorMsg(null);
+  const [tribunal, setTribunal] = useState(params.get("addon") === "tribunal")
+  const addon = plan ? tribunalOffer(plan.base, plan.interval) : null
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
-    const nameParts = fullName.trim().split(/\s+/);
-    const firstName = nameParts[0] || '';
-    const lastName = nameParts.slice(1).join(' ') || firstName;
-    const interval = billing === 'annual' ? 'yearly' : 'monthly';
-    const baseKey = effectiveClearance ? `${tier.id}_clearance` : tier.id;
-    const resolvedCode = planCode(baseKey, interval);
+  function onChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+  }
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!plan || submitting) return
+    setSubmitting(true)
+    setSubmitError(null)
+
+    // Same-origin checkout API (CSP `connect-src 'self'`). It opens the
+    // onboarding record and sends the agreements for signature; the returned
+    // deal id is what the status page tracks. A failure here is a real failure —
+    // the customer is not told onboarding started when it did not.
+    let dealId: string | null = null
+    let reason: string | null = null
+    try {
+      const res = await fetch("/api/commit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan_code: plan.code, ...form, tribunal: tribunal && addon !== null }),
+      })
+      const payload = (await res.json().catch(() => null)) as { dealId?: string; error?: string } | null
+      if (res.ok && payload?.dealId) dealId = payload.dealId
+      else reason = payload?.error ?? null
+    } catch {
+      /* handled below via the null dealId */
+    }
+
+    if (!dealId) {
+      setSubmitting(false)
+      setSubmitError(commitErrorMessage(reason))
+      return
+    }
 
     try {
-      const response = await fetch('/api/commit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          plan_code: resolvedCode,
-          firstName,
-          lastName,
-          company: company.trim(),
-          email: email.trim(),
-          tribunal: tribunal1 && tier.id === 'firm',
-          tribunalBetaInterest: tribunalBeta !== 'none' ? tribunalBeta : undefined,
-          forensic: effectiveForensic,
-          dedicated: effectiveDedicated,
-          branding: effectiveBranding,
-          retentionDays: tier.defaultRetentionDays,
-          promoCode: promoCode.trim() || undefined,
-          earlyStageCategory: earlyStage || undefined,
-          cooperativeNote: cooperativeNote || undefined,
-        }),
-      });
-
-      const data = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        dealId?: string;
-        error?: string;
-      } | null;
-
-      if (!response.ok || !data?.ok || !data?.dealId) {
-        setErrorMsg(
-          data?.error === 'work_email_required'
-            ? 'Please use a corporate domain email address (free consumer domains are not accepted).'
-            : data?.error || 'Unable to initiate onboarding packet. Please verify your details.'
-        );
-        setSubmitting(false);
-        return;
-      }
-
-      router.push(`/commit/processing?deal=${encodeURIComponent(data.dealId)}`);
+      localStorage.removeItem(LS_SELECTED_PLAN)
+      localStorage.removeItem(LS_BILLING_INTERVAL)
     } catch {
-      setErrorMsg('Network error reaching EXFCT Connect. Please try again.');
-      setSubmitting(false);
+      /* ignore */
     }
-  };
+    router.push(`/commit/processing?deal=${encodeURIComponent(dealId)}`)
+  }
+
+  if (!ready || !plan) return <CommitSkeleton />
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-6 md:px-10 py-6 space-y-6 select-none">
-      {/* Top Progress Rail */}
-      <div className="flex items-center justify-between border-b border-white/15 pb-3 text-[10px] tracking-[0.22em] uppercase">
-        <div className="flex items-center gap-4">
-          <span className="text-[#c8a04e]">CONFIGURE</span>
-          <span className="text-white/30">|</span>
-          <span className="text-white/45">REVIEW</span>
-          <span className="text-white/30">|</span>
-          <span className="text-white/45">SIGN</span>
-          <span className="text-white/30">|</span>
-          <span className="text-white/45">PAY</span>
-          <span className="text-white/30">|</span>
-          <span className="text-white/45">ACCESS</span>
+    <main className="min-h-full bg-[#050505] text-white font-montserrat">
+      <PageBanner size="info" eyebrow={"Onboarding"} title={"Commit"} />
+      <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
+        
+
+        {/* Plan summary card (locked at top). */}
+        <div className="p-6 mb-12" style={{ background: "#0A0A1A", border: "1px solid #1A1A1A" }}>
+          <div className="flex items-baseline justify-between mb-3">
+            <span className="text-xl uppercase tracking-[0.05em]">{plan.name}</span>
+            <span className="text-2xl" style={{ color: GOLD }}>
+              {formatUSD(plan.amount)}
+              <span className="text-sm text-[#F0F0F0]/60 ml-1">/{plan.interval === "yearly" ? "yr" : "mo"}</span>
+            </span>
+          </div>
+          <p className="mx-auto text-center text-sm text-[#F0F0F0]/70">{plan.fit}</p>
+          <p className="text-xs text-[#F0F0F0]/50 mt-1">Lago plan code: {plan.code}</p>
+          <Link href="/plans" className="inline-block mt-4 text-sm underline" style={{ color: GOLD }}>
+            Change plan
+          </Link>
         </div>
-        <Link href="/plans" className="text-white/60 hover:text-white">
-          EXIT
-        </Link>
-      </div>
 
-      <div>
-        <p className="text-[10px] tracking-[0.25em] text-[#c8a04e] uppercase">
-          EXFCT CONNECT · CIVITAS GROUP LLC
-        </p>
-        <h1 className="text-2xl font-thin tracking-[0.18em] text-white uppercase mt-1">
-          {isEditingConfig ? 'CONFIGURE YOUR ORDER' : 'CONFIRM YOUR SELECTED CONFIGURATION'}
-        </h1>
-      </div>
+        {addon ? (
+          <label className="flex items-start gap-4 p-6 mb-12 cursor-pointer" style={{ background: "#0A0A1A", border: `1px solid ${tribunal ? GOLD : "#1A1A1A"}` }}>
+            <input type="checkbox" className="mt-1" checked={tribunal} onChange={(e) => setTribunal(e.target.checked)} />
+            <span className="flex-1">
+              <span className="flex items-baseline justify-between">
+                <span className="uppercase tracking-[0.05em]">Add Tribunal</span>
+                <span style={{ color: GOLD }}>
+                  +{formatUSD(addon.amount)}
+                  <span className="text-sm text-[#F0F0F0]/60 ml-1">/{plan.interval === "yearly" ? "yr" : "mo"}</span>
+                </span>
+              </span>
+              <span className="block text-sm text-[#F0F0F0]/70 mt-2">{TRIBUNAL_ADDON.fit}</span>
+              <span className="block text-xs text-[#F0F0F0]/50 mt-1">Billed separately. Lago plan code: {addon.code}</span>
+            </span>
+          </label>
+        ) : plan && tribunalIncluded(plan.base) ? (
+          <div className="p-6 mb-12" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
+            <span className="flex items-baseline justify-between">
+              <span className="uppercase tracking-[0.05em]">Tribunal</span>
+              <span className="uppercase text-sm" style={{ color: GOLD }}>Included</span>
+            </span>
+            <span className="block text-sm text-[#F0F0F0]/70 mt-2">{TRIBUNAL_ADDON.fit}</span>
+          </div>
+        ) : null}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left 7 Cols */}
-        <div className="lg:col-span-7 space-y-5">
-          {!isEditingConfig ? (
-            <div className="p-6 border border-[#c8a04e]/60 bg-[#0b0a12] space-y-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <div>
-                  <p className="text-[10px] tracking-[0.2em] text-[#c8a04e] uppercase">
-                    PRE-SELECTED FROM GUIDED SCHEDULE
-                  </p>
-                  <p className="text-base font-thin tracking-[0.16em] text-white uppercase mt-0.5">
-                    {tier.name} · {billing.toUpperCase()} COMMITMENT
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsEditingConfig(true)}
-                  className="px-3 py-1.5 border border-white/25 text-[10px] tracking-[0.18em] text-white uppercase hover:border-[#c8a04e] hover:text-[#c8a04e]"
-                >
-                  MODIFY SELECTION
-                </button>
-              </div>
-
-              <p className="text-xs font-light text-white/75 leading-relaxed">
-                Review every contractual parameter in the summary panel before entering authorized signer details below. No hidden multipliers apply.
-              </p>
-
-              {earlyStage && (
-                <div className="p-3.5 border border-[#c8a04e]/40 bg-black/50 space-y-1">
-                  <p className="text-[10px] tracking-[0.18em] text-[#c8a04e] uppercase">
-                    EARLY-STAGE COOPERATIVE REVIEW ATTACHED: {earlyStage.replace('_', ' ').toUpperCase()}
-                  </p>
-                  <p className="text-xs font-light text-white/80">
-                    Your order packet will be flagged for cooperative small-shop review prior to billing activation.
-                    {cooperativeNote ? ` Note: "${cooperativeNote}"` : ''}
-                  </p>
-                </div>
-              )}
+        <form onSubmit={onSubmit} className="space-y-6">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <label className={labelClass} style={{ color: GOLD }}>Company Name</label>
+              <input name="company" required value={form.company} onChange={onChange} className={inputClass} style={inputStyle} />
             </div>
-          ) : (
-            <div className="p-6 border border-white/15 bg-[#0b0a12] space-y-5">
-              <div className="flex items-center justify-between">
-                <p className="text-[10px] tracking-[0.2em] text-[#c8a04e] uppercase">
-                  01 — BASE TIER &amp; CADENCE
-                </p>
-                {isGuided && (
-                  <button
-                    type="button"
-                    onClick={() => setIsEditingConfig(false)}
-                    className="text-[10px] tracking-[0.18em] text-[#c8a04e] uppercase"
-                  >
-                    DONE EDITING
-                  </button>
-                )}
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {PLAN_TIERS.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setTierId(t.id)}
-                    className={`p-3 text-left border ${
-                      tierId === t.id
-                        ? 'border-[#c8a04e] bg-black'
-                        : 'border-white/15 bg-black/40 hover:border-white/30'
-                    }`}
-                  >
-                    <p className="text-xs tracking-[0.16em] text-white uppercase">{t.name}</p>
-                    <p className="text-[11px] font-light text-white/60 mt-1">
-                      ${t.monthlyUsd.toLocaleString()}/mo
-                    </p>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={() => setBilling('monthly')}
-                  className={`px-4 py-2 text-[10px] tracking-[0.18em] uppercase border ${
-                    billing === 'monthly' ? 'border-[#c8a04e] text-[#c8a04e]' : 'border-white/20 text-white/60'
-                  }`}
-                >
-                  MONTHLY
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBilling('annual')}
-                  className={`px-4 py-2 text-[10px] tracking-[0.18em] uppercase border ${
-                    billing === 'annual' ? 'border-[#c8a04e] text-[#c8a04e]' : 'border-white/20 text-white/60'
-                  }`}
-                >
-                  ANNUAL (10×)
-                </button>
-              </div>
-
-              {tier.clearanceMonthlyUsd !== null && (
-                <div className="pt-3 border-t border-white/10 space-y-2">
-                  <p className="text-[10px] tracking-[0.2em] text-[#c8a04e] uppercase">
-                    02 — MODULAR ADD-ONS
-                  </p>
-                  <label className="flex items-center justify-between text-xs font-light text-white/85 cursor-pointer">
-                    <span>Clearance (+) Perimeter Clearance Gateway</span>
-                    <input
-                      type="checkbox"
-                      checked={clearance}
-                      onChange={(e) => setClearance(e.target.checked)}
-                    />
-                  </label>
-                  {tier.id === 'firm' && (
-                    <label className="flex items-center justify-between text-xs font-light text-white/85 cursor-pointer">
-                      <span>Tribunal 1 (Observe) Runtime Guard (+$3,500/mo)</span>
-                      <input
-                        type="checkbox"
-                        checked={tribunal1}
-                        onChange={(e) => setTribunal1(e.target.checked)}
-                      />
-                    </label>
-                  )}
-                  {tier.forensicMode === 'addon' && (
-                    <label className="flex items-center justify-between text-xs font-light text-white/85 cursor-pointer">
-                      <span>Forensic Discovery Module (+$2,000/mo)</span>
-                      <input
-                        type="checkbox"
-                        checked={forensic}
-                        onChange={(e) => setForensic(e.target.checked)}
-                      />
-                    </label>
-                  )}
-                  {tier.dedicatedMode === 'addon' && (
-                    <label className="flex items-center justify-between text-xs font-light text-white/85 cursor-pointer">
-                      <span>Dedicated Single-Tenant Node (+$4,500/mo)</span>
-                      <input
-                        type="checkbox"
-                        checked={dedicated}
-                        onChange={(e) => setDedicated(e.target.checked)}
-                      />
-                    </label>
-                  )}
-                  {tier.brandingMode === 'addon' && (
-                    <label className="flex items-center justify-between text-xs font-light text-white/85 cursor-pointer">
-                      <span>Custom Internal Branding (+$2,000/mo)</span>
-                      <input
-                        type="checkbox"
-                        checked={branding}
-                        onChange={(e) => setBranding(e.target.checked)}
-                      />
-                    </label>
-                  )}
-                </div>
-              )}
+            <div>
+              <label className={labelClass} style={{ color: GOLD }}>Work Email</label>
+              <input type="email" name="email" required value={form.email} onChange={onChange} className={inputClass} style={inputStyle} />
             </div>
-          )}
-
-          {/* Signer Details Form */}
-          <form
-            onSubmit={handleAssembleAgreement}
-            className="p-6 border border-white/15 bg-[#0b0a12] space-y-4"
-          >
-            <p className="text-[10px] tracking-[0.2em] text-[#c8a04e] uppercase">
-              AUTHORIZED SIGNER &amp; CONTRACTING ENTITY
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input
-                required
-                type="text"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder="LEGAL ENTITY NAME"
-                className="bg-black border border-white/20 px-3 py-2.5 text-xs font-light text-white focus:outline-none focus:border-[#c8a04e]"
-              />
-              <input
-                required
-                type="text"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="AUTHORIZED SIGNER"
-                className="bg-black border border-white/20 px-3 py-2.5 text-xs font-light text-white focus:outline-none focus:border-[#c8a04e]"
-              />
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="CORPORATE EMAIL"
-                className="bg-black border border-white/20 px-3 py-2.5 text-xs font-light text-white focus:outline-none focus:border-[#c8a04e]"
-              />
+            <div>
+              <label className={labelClass} style={{ color: GOLD }}>First Name</label>
+              <input name="firstName" required value={form.firstName} onChange={onChange} className={inputClass} style={inputStyle} />
             </div>
+            <div>
+              <label className={labelClass} style={{ color: GOLD }}>Last Name</label>
+              <input name="lastName" required value={form.lastName} onChange={onChange} className={inputClass} style={inputStyle} />
+            </div>
+            <div>
+              <label className={labelClass} style={{ color: GOLD }}>Job Title</label>
+              <select name="jobTitle" value={form.jobTitle} onChange={onChange} className={inputClass} style={inputStyle}>
+                <option value="" className="bg-[#050505]">Select</option>
+                {JOB_TITLES.map((v) => <option key={v} value={v} className="bg-[#050505]">{v}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={labelClass} style={{ color: GOLD }}>Use Case</label>
+              <select name="useCase" value={form.useCase} onChange={onChange} className={inputClass} style={inputStyle}>
+                <option value="" className="bg-[#050505]">Select</option>
+                {USE_CASES.map((v) => <option key={v} value={v} className="bg-[#050505]">{v}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={labelClass} style={{ color: GOLD }}>Team Size</label>
+              <input type="number" name="teamSize" value={form.teamSize} onChange={onChange} className={inputClass} style={inputStyle} />
+            </div>
+            <div>
+              <label className={labelClass} style={{ color: GOLD }}>Jurisdiction</label>
+              <select name="jurisdiction" value={form.jurisdiction} onChange={onChange} className={inputClass} style={inputStyle}>
+                <option value="" className="bg-[#050505]">Select</option>
+                {JURISDICTIONS.map((v) => <option key={v} value={v} className="bg-[#050505]">{v}</option>)}
+              </select>
+            </div>
+          </div>
 
-            <input
-              type="text"
-              value={promoCode}
-              onChange={(e) => setPromoCode(e.target.value)}
-              placeholder="PROMOTION OR COOPERATIVE CODE (OPTIONAL)"
-              className="w-full sm:w-1/2 bg-black border border-white/20 px-3 py-2 text-xs font-light text-white focus:outline-none focus:border-[#c8a04e]"
-            />
-
-            {errorMsg && (
-              <p className="text-xs font-light text-red-400 border border-red-400/30 bg-red-950/20 px-3 py-2">
-                {errorMsg}
-              </p>
-            )}
-
+          <div>
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3.5 px-4 border border-[#c8a04e] bg-[#c8a04e] text-[#090909] text-xs tracking-[0.22em] uppercase hover:bg-transparent hover:text-[#c8a04e] transition-colors disabled:opacity-50"
+              className="prague-btn w-full md:max-w-[320px]"
+              style={submitting ? { opacity: 0.6, cursor: "wait" } : undefined}
             >
-              {submitting ? 'ASSEMBLING PACKET...' : 'ASSEMBLE ORDER FORM & MSA PACKET'}
+              <span className="a-btn-line" />
+              {submitting ? "Preparing your agreements\u2026" : "Commit"}
             </button>
-          </form>
-        </div>
-
-        {/* Right 5 Cols: Exact Parameter & Metering Summary */}
-        <div className="lg:col-span-5 border border-white/15 bg-[#0b0a12] p-6 space-y-4">
-          <p className="text-[10px] tracking-[0.22em] text-[#c8a04e] uppercase">
-            EXACT CONTRACTUAL PARAMETERS
-          </p>
-
-          <div className="border-b border-white/10 pb-3">
-            <h2 className="text-xl font-thin tracking-[0.18em] text-white uppercase">
-              {tier.name}
-            </h2>
-            <p className="text-2xl font-light text-white mt-1">
-              ${billedTotal.toLocaleString('en-US')}{' '}
-              <span className="text-xs text-white/50">
-                USD / {billing === 'annual' ? 'year' : 'month'}
-              </span>
+            {submitError ? (
+              <p role="alert" className="text-[12px] mt-4" style={{ color: "#CC5500" }}>
+                {submitError}
+              </p>
+            ) : null}
+            <p className="text-[12px] text-[#F0F0F0] mt-4">
+              You will receive the Master Services Agreement and your Order Form by email for
+              signature. Nothing is invoiced until they are signed.
+            </p>
+            <p className="text-[12px] text-[#F0F0F0] mt-4">
+              By committing, you agree to our{" "}
+              <Link href="/legal/terms" className="underline" style={{ color: GOLD }}>Terms</Link> and{" "}
+              <Link href="/legal/cancellation" className="underline" style={{ color: GOLD }}>Cancellation</Link> policies.
             </p>
           </div>
+        </form>
+      </section>
+      <div className="h-16" />
+    </main>
+  )
+}
 
-          <div className="space-y-2 text-xs font-light">
-            <div className="flex justify-between">
-              <span className="text-white/50">Contracting Provider</span>
-              <span className="text-white">CIVITAS GROUP LLC d/b/a EXFCT</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Billing Cadence</span>
-              <span className="text-white uppercase">{billing} (USD settlement)</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Included Inference Requests</span>
-              <span className="text-white">{tier.requestsPerMo} / mo</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Included Token Envelope</span>
-              <span className="text-white">{tier.tokensPerMo} / mo</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Regulation Registry Checks</span>
-              <span className="text-white">{tier.registryChecksPerMo} / mo</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Evidentiary Retention Floor</span>
-              <span className="text-white">{tier.retentionLabel}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">VLT Architecture</span>
-              <span className="text-white">{tier.vltLevel}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Clearance (+) Clearance Gateway</span>
-              <span className="text-white">
-                {effectiveClearance
-                  ? `Active (+$${tier.clearanceMonthlyUsd?.toLocaleString()}/mo)`
-                  : 'Not included'}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Tribunal Runtime Guard</span>
-              <span className="text-white">
-                {tier.id === 'sovereign'
-                  ? 'Tribunal 3 (Orchestrate) Included'
-                  : tribunal1
-                  ? 'Tribunal 1 (Observe) Active (+$3,500/mo)'
-                  : tribunalBeta !== 'none'
-                  ? `${tribunalBeta.replace('_', ' ').toUpperCase()} Beta Pre-Order ($0)`
-                  : 'Not included'}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Forensic Discovery</span>
-              <span className="text-white">
-                {effectiveForensic ? 'Included' : 'Not included'}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Infrastructure Isolation</span>
-              <span className="text-white">
-                {effectiveDedicated ? 'Dedicated Single-Tenant Node' : 'Multi-Tenant Isolated'}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Custom Internal Branding</span>
-              <span className="text-white">
-                {effectiveBranding ? 'Active (+$2,000/mo)' : 'Standard EXFCT Portal'}
-              </span>
-            </div>
-            <div className="flex justify-between pt-2 border-t border-white/10">
-              <span className="text-white/50">Storage &amp; Overage Metering</span>
-              <span className="text-white text-right">
-                $5/GB/mo active · $2,500/yr min VLT escrow
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-white/50">Service Level</span>
-              <span className="text-white">{tier.slaLevel}</span>
-            </div>
-          </div>
-
-          <p className="text-[11px] font-light text-white/50 leading-relaxed pt-2 border-t border-white/10">
-            Usage alerts trigger at 80% of any included envelope. Above 150% and after 30 days of unpaid overage notice, ingestion pauses and queues; evidentiary records are never deleted.
-          </p>
+function CommitSkeleton() {
+  return (
+    <main className="min-h-full bg-[#050505] text-white font-montserrat" aria-busy="true">
+      <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
+        <div className="flex items-center gap-4 mb-10">
+          <span
+            className="inline-block w-6 h-6 rounded-full animate-spin"
+            style={{ border: "2px solid #1A1A1A", borderTopColor: GOLD }}
+          />
+          <span className="exfct-display uppercase tracking-[0.35em] text-2xl" style={{ color: GOLD }}>
+            EXFCT
+          </span>
         </div>
-      </div>
-    </div>
-  );
+
+        {/* Plan summary placeholder */}
+        <div className="p-6 mb-12 animate-pulse" style={{ background: "#0A0A1A", border: "1px solid #1A1A1A" }}>
+          <div className="flex items-baseline justify-between mb-3">
+            <span className="h-5 w-40 inline-block" style={{ background: "#1A1A1A" }} />
+            <span className="h-6 w-28 inline-block" style={{ background: "#1A1A1A" }} />
+          </div>
+          <span className="h-3 w-52 inline-block mt-2" style={{ background: "#1A1A1A" }} />
+        </div>
+
+        {/* Form field placeholders */}
+        <div className="grid md:grid-cols-2 gap-6 animate-pulse">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i}>
+              <span className="h-3 w-24 inline-block mb-2" style={{ background: "#1A1A1A" }} />
+              <div className="h-11 w-full" style={{ border: "1px solid #1A1A1A" }} />
+            </div>
+          ))}
+        </div>
+        <div className="h-11 w-full md:max-w-[320px] mt-6 animate-pulse" style={{ background: "#1A1A1A" }} />
+      </section>
+    </main>
+  )
 }
 
 export default function CommitPage() {
   return (
-    <Suspense fallback={<div className="p-10 text-xs tracking-widest text-white/50">LOADING...</div>}>
-      <CommitOrderContent />
+    <Suspense fallback={<CommitSkeleton />}>
+      <CommitFlow />
     </Suspense>
-  );
+  )
 }

@@ -2,7 +2,6 @@
 import { PageBanner } from '@/components/templates'
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 import ExposureAssessment from '@/components/exposure/ExposureAssessment';
-import { ContextRule } from '@/components/standard'
 
 export default function ExposurePage() {
   return (
@@ -21,12 +20,12 @@ export default function ExposurePage() {
       <ExposureAssessment />
 
       {/* SECTION 3: REGULATORY TIMELINE */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20 bg-[#050505]">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">
             REGULATORY TIMELINE
           </p>
-          <h2 className="std-h2 mb-14 text-center">
+          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             When do these regulations take effect?
           </h2>
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
@@ -76,7 +75,7 @@ export default function ExposurePage() {
                 urgencyColor: '#C9A227'
               }
             ].map((item, i) => (
-              <div key={i} className="border border-white/50 p-6">
+              <div key={i} className="border border-[#1A1A1A] p-6">
                 <div className="flex items-start gap-6">
                   <div className="flex-shrink-0">
                     <p className="text-[#C9A227] text-2xl font-light">{item.wave}</p>
@@ -104,12 +103,12 @@ export default function ExposurePage() {
       </section>
 
       {/* SECTION 4: EXPOSURE MATRIX */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">
             EXPOSURE MATRIX
           </p>
-          <h2 className="std-h2 mb-14 text-center">
+          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Your industry + jurisdiction = your exposure.
           </h2>
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
@@ -117,19 +116,19 @@ export default function ExposurePage() {
           </p>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-max border border-white/50">
+            <table className="w-full min-w-max border border-[#1A1A1A]">
               <thead>
                 <tr>
-                  <th className="border border-white/50 p-4 text-left text-[#C9A227] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-[#1A1A1A] p-4 text-left text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     INDUSTRY / JURISDICTION
                   </th>
-                  <th className="border border-white/50 p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-[#1A1A1A] p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     EU
                   </th>
-                  <th className="border border-white/50 p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-[#1A1A1A] p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     US
                   </th>
-                  <th className="border border-white/50 p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-[#1A1A1A] p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     GLOBAL
                   </th>
                 </tr>
@@ -146,10 +145,10 @@ export default function ExposurePage() {
                   { industry: 'Media/Entertainment', eu: 'LOW (EU AI Act transparency)', us: 'LOW (State AI laws)', global: 'LOW-MEDIUM' }
                 ].map((row, i) => (
                   <tr key={i}>
-                    <td className="border border-white/50 p-4 text-[#FFFFFF]/60 font-light">{row.industry}</td>
-                    <td className="border border-white/50 p-4 text-center text-[#FFFFFF]/60">{row.eu}</td>
-                    <td className="border border-white/50 p-4 text-center text-[#FFFFFF]/60">{row.us}</td>
-                    <td className="border border-white/50 p-4 text-center text-[#FFFFFF]/60">{row.global}</td>
+                    <td className="border border-[#1A1A1A] p-4 text-[#FFFFFF]/60 font-light">{row.industry}</td>
+                    <td className="border border-[#1A1A1A] p-4 text-center text-[#FFFFFF]/60">{row.eu}</td>
+                    <td className="border border-[#1A1A1A] p-4 text-center text-[#FFFFFF]/60">{row.us}</td>
+                    <td className="border border-[#1A1A1A] p-4 text-center text-[#FFFFFF]/60">{row.global}</td>
                   </tr>
                 ))}
               </tbody>
@@ -162,13 +161,13 @@ export default function ExposurePage() {
       </section>
 
       {/* SECTION 5: CTA */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <ContextRule className="mb-16" />
-          <p className="std-eyebrow mb-8">
+          <div className="w-full h-px bg-[#C9A227] mb-12" />
+          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4">
             UNDERSTAND YOUR EXPOSURE
           </p>
-          <h2 className="std-h2 mb-14">
+          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             Knowledge is the first step. Action is the next.
           </h2>
           <p className="text-[#FFFFFF]/60 mb-12 max-w-2xl mx-auto">

@@ -38,10 +38,10 @@ Enterprises encounter the following gaps:
 
 EXFCT’s Enterprise AI Compliance Checklist is built on its four-layer architecture:
 
-- VLT: Immutable audit trails for all AI interactions.
+- Forge: Immutable audit trails for all AI interactions.
 - Clearance: Real-time policy enforcement to prevent violations.
-- VLT: Jurisdiction-specific data storage to ensure compliance.
-- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
+- Sovereign Vault: Jurisdiction-specific data storage to ensure compliance.
+- Gateway: Unified compliance dashboard for audits and reporting.
 
 Checklist Items:
 

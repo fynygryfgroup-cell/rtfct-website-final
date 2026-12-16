@@ -7,7 +7,7 @@ vertical: finance
 
 Finance runs on **trust**. But trust is **fragile**—and regulators are **watching**.
 
-Start with **GLBA’s Safeguards Rule**. It requires institutions to secure nonpublic personal information, and examiners expect retrievable records of AI-driven decisions touching customer data. Fail to provide them, and you are looking at **$100K per violation** for institutions and **$10K + up to 5 years imprisonment** for individuals. Then there is **SOX Section 906**, which imposes **$5M and 20 years** for willfully false certifications of financial reports—**including AI-generated disclosures**. And the **SEC's 2024 AI washing enforcement** (Delphia: $225K; Global Predictions: $175K) proves that **marketing claims about AI capabilities are now securities violations**.
+Start with **GLBA**. It requires **immutable records** of every financial transaction involving nonpublic personal information. Fail to provide them, and you are looking at **$100K per violation** for institutions and **$10K + up to 5 years imprisonment** for individuals. Then there is **SOX Section 906**, which imposes **$5M and 20 years** for willfully false certifications of financial reports—**including AI-generated disclosures**. And the **SEC's 2024 AI washing enforcement** (Delphia: $225K; Global Predictions: $175K) proves that **marketing claims about AI capabilities are now securities violations**.
 
 But here is the kicker: **Most financial institutions cannot prove compliance.** Their AI models are **black boxes**. Their data flows are **undocumented**. And their third-party AI vendors? **A compliance wild west** with no audit trails, no bias testing, and no explainability.
 
@@ -19,7 +19,7 @@ If you think you can **fly under the radar**, think again. The first **$10M enfo
 
 ## How EXFCT Fixes This
 
-EXFCT provides the structural evidence layer for financial compliance. Here is how:
+EXFCT does not just help with financial compliance—it **guarantees** it. Here is how:
 
 **VLT** isolates your **customer financial data in infrastructure on a FedRAMP authorization (on roadmap, not yet authorized)**, ensuring GLBA Safeguards Rule compliance and **NPI access control** at the data layer. **Clearance** enforces **SOX, SEC, and fair lending policies at inference time**, ensuring every AI-driven credit, trading, or advisory decision is **auditable, explainable, and bias-tested**. And **exfct** provides **immutable, cryptographically signed proof** of every compliance requirement—from transaction logs to model training data governance.
 

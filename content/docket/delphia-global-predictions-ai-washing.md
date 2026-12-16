@@ -38,9 +38,9 @@ This is the gap that kills AI governance programs: the moment when a regulator a
 
 ## What the Logs Should Have Shown
 
-If either firm had deployed forensic-grade inference logging — what EXFCT calls the exfct Machine-Readable Artifact (MRA) standard — the SEC's examination would have looked different.
+If either firm had deployed forensic-grade inference logging — what EXFCT calls the Open Evidence Standard (OES) — the SEC's examination would have looked different.
 
-An exfct MRA-compliant log for an AI-driven investment recommendation includes:
+An OES-compliant log for an AI-driven investment recommendation includes:
 
 - **Input provenance:** What data fed the model? Market data, analyst reports, economic indicators? Where did it come from? When was it retrieved?
 - **Model identity:** Which model version generated the recommendation? What were its training parameters? Was it fine-tuned on proprietary data, or was it a general-purpose model?
@@ -49,13 +49,13 @@ An exfct MRA-compliant log for an AI-driven investment recommendation includes:
 - **Client delivery:** What was ultimately communicated to the client? How did it differ from the raw AI output?
 - **Cryptographic integrity:** Is the log tamper-evident? Can the firm prove the log was not altered after the fact?
 
-Under FRE 902(13) and (14), a properly maintained exfct MRA log is self-authenticating. The firm does not need a witness to testify to its accuracy. The cryptographic proof speaks for itself.
+Under FRE 902(13) and (14), a properly maintained OES log is self-authenticating. The firm does not need a witness to testify to its accuracy. The cryptographic proof speaks for itself.
 
 ## The Lesson for GCs and CISOs
 
 The Delphia and Global Predictions orders are not outliers. They are the opening act.
 
-The SEC's 2024 AI washing cases are the first in what will be a long enforcement arc. The SEC proposed predictive data analytics rules in July 2023 but withdrew the proposal in June 2025 that would require broker-dealers and investment advisors to address conflicts of interest in AI-driven interactions. The CFPB has issued circulars on AI in adverse action notices. State regulators from Colorado to Texas are building AI-specific enforcement frameworks.
+The SEC's 2024 AI washing cases are the first in what will be a long enforcement arc. The SEC has proposed rules for predictive data analytics (July 2023 NPRM) that would require broker-dealers and investment advisors to address conflicts of interest in AI-driven interactions. The CFPB has issued circulars on AI in adverse action notices. State regulators from Colorado to Texas are building AI-specific enforcement frameworks.
 
 The question is not whether your firm will be examined. It is whether your infrastructure can answer the examiner's questions before they ask them.
 

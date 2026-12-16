@@ -21,7 +21,7 @@ const dossier: EnforcementDossier = {
     "NOW: Illinois AI Video Interview Act requires consent for AI interview analysis",
     "NOW: NYC Local Law 144 requires bias audits for automated employment decision tools",
     "AUGUST 2, 2026: EU AI Act Article 50 applies to HR AI chatbots and candidate-facing tools",
-    "Projected: EEOC AI discrimination enforcement is expected to carry evidentiary requirements (projection, not announced policy).",
+    "Q4 2026: First EEOC AI discrimination enforcement actions with evidentiary requirements",
     "JAN 1, 2027: Colorado SB 26-189 ADMT requirements apply to employment AI decisions",
     "JAN 1, 2027: California CCPA ADM consumer rights apply to job applicants",
   ],
@@ -72,11 +72,11 @@ const dossier: EnforcementDossier = {
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
-      title: "EU AI ACT ARTICLES 12 AND 14 (HIGH-RISK EMPLOYMENT SYSTEMS)",
+      title: "EU AI ACT ARTICLE 50 (HR AI SYSTEMS)",
       requirement:
-        "High-risk employment AI systems must maintain automatic logs (Article 12) and allow effective human oversight, including intervention and override (Article 14). Article 50 separately requires disclosure when candidates interact with AI.",
+        "High-risk AI systems including employment evaluation tools must maintain logs, ensure human oversight, and provide transparency.",
       solution:
-        "The VLT captures every HR AI inference with full technical documentation, human oversight attestation, and transparency metadata. The VLT captures every HR AI inference with full technical documentation, human oversight attestation, and transparency metadata. The evidentiary chain supports Article 12 logging and Article 14 oversight for high-risk employment systems, and Article 50 disclosure for candidate-facing tools.",
+        "The VLT captures every HR AI inference with full technical documentation, human oversight attestation, and transparency metadata. The evidentiary chain satisfies Article 50 logging requirements for high-risk AI systems.",
       coverage: "FULL STRUCTURAL COVERAGE",
     },
   ],

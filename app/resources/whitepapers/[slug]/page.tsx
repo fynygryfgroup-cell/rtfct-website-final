@@ -75,7 +75,7 @@ export default async function WhitepaperPage({ params }: PageProps) {
           </article>
           <aside className="order-first lg:order-last">
             <TableOfContents entries={paper.toc} />
-            <div className="mt-8 border-t border-white/50 pt-4">
+            <div className="mt-8 border-t border-white/15 pt-4">
               <Link
                 href="/contact"
                 className="block text-[10px] font-light uppercase tracking-[0.2em] text-[#C9A227] hover:text-white"

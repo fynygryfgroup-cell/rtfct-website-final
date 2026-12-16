@@ -78,7 +78,7 @@ export function PrivacyPolicySections(props: { primitives: PrivacyPrimitives }):
               <Strong>3. IMMUTABLE RETENTION:</Strong>
             </DocP>
             <DocP>
-              <PlainEm>Plain English:</PlainEm> If you are a VLT client, we cannot delete your
+              <PlainEm>Plain English:</PlainEm> If you are a Sovereign Vault client, we cannot delete your
               compliance logs before your contracted retention period (e.g., 1,095 days) expires, because the system is
               designed to provide tamper-evident, cryptographically signed records.
             </DocP>
@@ -94,7 +94,7 @@ export function PrivacyPolicySections(props: { primitives: PrivacyPrimitives }):
         </DocP>
         <DocP>
           For Enterprise, Mid-Market, and Sovereign-tier clients utilizing the EXFCT compliance substrate, all payload
-          evaluations, cryptographic logs, and telemetry processed through <Strong>The VLT</Strong> and secured within{" "}
+          evaluations, cryptographic logs, and telemetry processed through <Strong>The Forge</Strong> and secured within{" "}
           <Strong>The VLT (Vault)</Strong> are strictly governed by your <Strong>Master Services Agreement (MSA)</Strong>{" "}
           and Data Processing Addendum. Data secured within the EXFCT Substrate is Dual-Master encrypted,
           cryptographically sovereign, and{" "}
@@ -115,7 +115,7 @@ export function PrivacyPolicySections(props: { primitives: PrivacyPrimitives }):
           you:
         </DocP>
         <ul className="list-disc space-y-2 pl-6">
-          <li>Visit our website at exfct.net or any website of ours that links to this Privacy Notice.</li>
+          <li>Visit our website at exfct.com or any website of ours that links to this Privacy Notice.</li>
           <li>Access the EXFCT Connect Agile Onboarding portal.</li>
           <li>
             Engage with CIVITAS GROUP LLC, a dedicated compliance entity within the FYNYGRYF GROUP LLC ecosystem.
@@ -220,7 +220,7 @@ export function PrivacyPolicySections(props: { primitives: PrivacyPrimitives }):
             <a className={linkClass} href="https://stripe.com/privacy" rel="noopener noreferrer" target="_blank">
               https://stripe.com/privacy
             </a>
-            ). Institutional VLT tiers are processed via direct bank wire transfers and governed by separate
+            ). Institutional Sovereign Vault tiers are processed via direct bank wire transfers and governed by separate
             invoicing protocols.
           </DocP>
           <DocP>
@@ -280,7 +280,7 @@ export function PrivacyPolicySections(props: { primitives: PrivacyPrimitives }):
             <Strong>AI TRAINING DATA (PUBLIC SERVICES ONLY):</Strong> To optimize sovereign marketing models.{" "}
             <Strong>Exceptions:</Strong>{" "}
             <Strong>
-              Under no circumstances are EXFCT client evidentiary logs, VLT telemetry, or VLT data utilized for AI model
+              Under no circumstances are EXFCT client evidentiary logs, Forge telemetry, or VLT data utilized for AI model
               training.
             </Strong>
           </li>
@@ -354,7 +354,7 @@ export function PrivacyPolicySections(props: { primitives: PrivacyPrimitives }):
         <DocP>
           We have implemented appropriate and reasonable technical and organizational security measures designed to protect
           the security of any personal information we process. While public website interactions carry inherent internet
-          risks, telemetry routed through the EXFCT VLT utilizes rigorous out-of-band evaluation and AES-256-GCM
+          risks, telemetry routed through the EXFCT Forge utilizes rigorous out-of-band evaluation and AES-256-GCM
           Dual-Master Key Protocol encryption to secure data at rest in The VLT.
         </DocP>
       </section>

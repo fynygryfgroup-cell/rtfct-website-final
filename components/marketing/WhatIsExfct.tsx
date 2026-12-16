@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { RECORD_TIERS, RECORD_PLUS_TIERS, formatUSD } from '@/lib/plans'
 
 const GOLD = '#C9A227'
-const HAIRLINE = 'rgba(255,255,255,0.5)'
+const HAIRLINE = 'rgba(255,255,255,0.15)'
 
 const PILLARS: { name: string; term: string; body: string }[] = [
   {
@@ -40,15 +40,15 @@ const INCLUDED = [
 export default function WhatIsExfct() {
   return (
     <>
-      <section className="std-band mx-auto max-w-5xl">
-        <h2 className="std-h2 mb-10">
+      <section className="px-8 lg:px-20 pb-12 max-w-5xl">
+        <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">
           What EXFCT is today
         </h2>
-        <p className="text-lg font-normal text-[#F0F0F0]/85 leading-relaxed max-w-3xl mx-auto">
+        <p className="text-lg font-normal text-[#F0F0F0]/85 leading-relaxed max-w-3xl">
           EXFCT is compliance infrastructure that runs alongside an AI system rather than inside
           it. Four pieces are live and in production today.
         </p>
-        <dl className="max-w-3xl mx-auto mt-10">
+        <dl className="max-w-3xl mt-10">
           {PILLARS.map((p) => (
             <div key={p.name} className="border-t py-5" style={{ borderColor: HAIRLINE }}>
               <dt className="text-[13px] uppercase tracking-[0.12em] mb-2" style={{ color: GOLD }}>
@@ -60,9 +60,9 @@ export default function WhatIsExfct() {
         </dl>
       </section>
 
-      <section className="std-band mx-auto max-w-5xl">
-        <h2 className="std-h2 mb-10">The tiers</h2>
-        <p className="text-base font-normal text-white/70 leading-relaxed max-w-3xl mx-auto mb-8">
+      <section className="px-8 lg:px-20 pb-12 max-w-5xl">
+        <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">The tiers</h2>
+        <p className="text-base font-normal text-white/70 leading-relaxed max-w-3xl mb-8">
           Five Record tiers, each also available with the Clearance added. Billed monthly, or
           yearly for the price of ten months.
         </p>
@@ -90,7 +90,7 @@ export default function WhatIsExfct() {
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-white/50 leading-relaxed mt-6 max-w-3xl mx-auto">
+        <p className="text-sm text-white/50 leading-relaxed mt-6 max-w-3xl">
           Clearance is future state and carries no pricing — it is waitlist only until general
           availability. The billing toggle and the Founder Pass side door are on{' '}
           <Link href="/plans" className="underline" style={{ color: GOLD }}>
@@ -100,11 +100,11 @@ export default function WhatIsExfct() {
         </p>
       </section>
 
-      <section className="std-band mx-auto max-w-5xl">
-        <h2 className="std-h2 mb-10">
+      <section className="px-8 lg:px-20 pb-12 max-w-5xl">
+        <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">
           Included in every tier
         </h2>
-        <ul className="max-w-3xl mx-auto text-sm font-normal text-white/70 leading-relaxed">
+        <ul className="max-w-3xl text-sm font-normal text-white/70 leading-relaxed">
           {INCLUDED.map((item) => (
             <li key={item} className="border-t py-4" style={{ borderColor: HAIRLINE }}>
               {item}

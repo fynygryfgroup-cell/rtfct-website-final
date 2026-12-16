@@ -46,7 +46,7 @@ export default function ProductInterceptorPage() {
           body: 'Immediate automated execution — block payload, quarantine for review, or generate alert — without human intervention delays.',
         },
         {
-          term: 'Hosted Edge Clearance Gateway',
+          term: 'Hosted Edge Gateway',
           body: 'Runs as an OpenAI-compatible gateway on Cloudflare’s edge network. Integration is a base-URL change; requests pass through the EXFCT gateway on the way to your model provider.',
         },
       ]}
@@ -95,7 +95,7 @@ export default function ProductInterceptorPage() {
       }
     >
       <section className="px-8 lg:px-20 pb-24 max-w-5xl">
-        <div className="relative border p-8 lg:p-10" style={{ borderColor: 'rgba(255,255,255,0.5)', backgroundColor: '#050505' }}>
+        <div className="relative border p-8 lg:p-10" style={{ borderColor: 'rgba(255,255,255,0.15)', backgroundColor: '#0A0A1A' }}>
           <div
             className="absolute top-0 right-0 px-3 py-1.5 text-[12px] font-light uppercase tracking-[0.15em]"
             style={{ backgroundColor: EU_BADGE.background, color: EU_BADGE.color }}
@@ -128,7 +128,7 @@ export default function ProductInterceptorPage() {
           <ul className="text-sm font-normal text-white/70 leading-relaxed list-disc pl-5 space-y-2 mb-8">
             <li>
               <strong className="font-normal text-white">Pre-configured EU Policy Packs:</strong>{' '}
-              GDPR, AI Act Annex III, ePrivacy.
+              GDPR, AI Act Annex I/III, ePrivacy.
             </li>
             <li>
               <strong className="font-normal text-white">Jurisdiction-Aware Retention:</strong>{' '}
@@ -139,7 +139,7 @@ export default function ProductInterceptorPage() {
               Exports in EU-compliant formats (PDF/JSON with embedded hashes).
             </li>
             <li>
-              <strong className="font-normal text-white">Edge Clearance Gateway:</strong> Hosted on
+              <strong className="font-normal text-white">Edge Gateway:</strong> Hosted on
               Cloudflare’s network; no software to install in your infrastructure.
             </li>
           </ul>
@@ -150,11 +150,11 @@ export default function ProductInterceptorPage() {
           <ul className="text-sm font-normal text-white/70 leading-relaxed list-disc pl-5 space-y-2 mb-10">
             <li>
               <strong className="font-normal text-white">High-Risk AI Systems:</strong> Enforce
-              Article 9 (risk management) and Article 10 (data governance).
+              Article 6 (risk management) and Article 10 (data governance).
             </li>
             <li>
               <strong className="font-normal text-white">Transparency Obligations:</strong>{' '}
-              Automate Article 13 (transparency and information to deployers) and Article 50 (disclosure to persons interacting with AI
+              Automate Article 13 (transparency to users) and Article 50 (disclosure to
               authorities).
             </li>
             <li>

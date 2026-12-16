@@ -19,7 +19,7 @@ If you think **GDPR was bad**, wait until you see the **EU AI Act + NIS2 combo**
 
 EXFCT is the **only platform** built for **EU government compliance**. Here’s how we protect you:
 
-**VLT** ensures your **data stays in EU-based infrastructure**, so your **GDPR and AI Act data-residency evidence** is always at hand. **Clearance** enforces **GDPR, EU AI Act, and NIS2 policies in real time**, so every AI interaction is **logged, encrypted, and auditable**. And **VLT**? That’s your **tamper-proof evidence** that you’ve met **every EU public sector requirement**.
+**Sovereign Vault** ensures your **data stays in EU-based infrastructure**, so your **GDPR and AI Act data-residency evidence** is always at hand. **Clearance** enforces **GDPR, EU AI Act, and NIS2 policies in real time**, so every AI interaction is **logged, encrypted, and auditable**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every EU public sector requirement**.
 
 No more **hoping** your AI is compliant. With EXFCT, you **prove** it.
 

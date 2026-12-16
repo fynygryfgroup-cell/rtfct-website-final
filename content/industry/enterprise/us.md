@@ -13,7 +13,7 @@ And it’s not just **industry-specific laws**. There are **state laws** (like C
 
 ## Why This Matters Now
 
-Regulators are **cracking down**. In 2023, the **FTC fined Amazon $25M** for COPPA violations involving children’s voice recordings—a reminder that AI-adjacent data practices draw enforcement. In 2025, **state attorneys general are expected to ramp up enforcement** of AI laws. And **enterprise clients**? They’re **demanding compliance proofs** before signing contracts.
+Regulators are **cracking down**. In 2024, the **FTC fined a company $25M** for AI-related unfair practices. In 2025, **state attorneys general are expected to ramp up enforcement** of AI laws. And **enterprise clients**? They’re **demanding compliance proofs** before signing contracts.
 
 If you think you can **wait for clarity**, think again. By 2027, **every enterprise AI system** will need to be **compliant with a dozen+ regulations**. And if you’re not prepared, **you’ll be left behind**.
 
@@ -21,7 +21,7 @@ If you think you can **wait for clarity**, think again. By 2027, **every enterpr
 
 EXFCT is the **only platform** built for **enterprise-wide AI compliance**. Here’s how we protect you:
 
-**VLT** stores your **data in industry-specific, compliant infrastructure**, so your **controls are enforced and evidenced**. **Clearance** enforces **all applicable policies in real time**, ensuring every AI decision is **logged, explainable, and compliant** with **GLBA, HIPAA, CCPA, or whatever applies to you**. And **VLT**? That’s your **tamper-proof evidence** that you’ve met **every requirement**—no matter how many regulations you’re subject to.
+**Sovereign Vault** stores your **data in industry-specific, compliant infrastructure**, so your **controls are enforced and evidenced**. **Clearance** enforces **all applicable policies in real time**, ensuring every AI decision is **logged, explainable, and compliant** with **GLBA, HIPAA, CCPA, or whatever applies to you**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every requirement**—no matter how many regulations you’re subject to.
 
 No more **hoping** your AI is compliant. With EXFCT, you **know**.
 

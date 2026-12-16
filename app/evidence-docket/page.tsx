@@ -55,7 +55,7 @@ export default function EvidenceDocketPage() {
       </section>
 
       <section className="px-8 lg:px-20 pb-24">
-        <div className="max-w-5xl p-6" style={{ background: '#050505', border: '1px solid rgba(255,255,255,0.5)' }}>
+        <div className="max-w-5xl p-6" style={{ background: '#0A0A1A', border: '1px solid #1A1A1A' }}>
           <p className="text-[12px] uppercase tracking-[0.14em] mb-4" style={{ color: GOLD }}>
             Contract documents
           </p>

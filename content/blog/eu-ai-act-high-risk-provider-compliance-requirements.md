@@ -11,10 +11,10 @@ High-risk AI systems are defined in Annex III of the EU AI Act and include appli
 
 - Healthcare: AI for patient diagnosis or treatment recommendations.
 - Finance: AI for credit scoring or fraud detection.
-- Administration of justice: AI intended for use by judicial authorities in researching and interpreting facts and law (Annex III(8)(a)).
+- Legal: AI for legal research or contract analysis.
 - Public Sector: AI for law enforcement or administration of justice.
 
-Prohibited-practice enforcement has applied since February 2, 2025; Annex III high-risk obligations apply from December 2, 2027 (Regulation (EU) 2026/1744), with first high-risk fines expected in 2028.
+Enforcement begins 2026, with the first fines expected to be issued in 2027.
 
 ## STRUCTURAL REQUIREMENTS
 
@@ -39,9 +39,9 @@ Traditional compliance approaches fail to meet the EU AI Act’s requirements du
 
 EXFCT’s architecture addresses the EU AI Act’s requirements as follows:
 
-- VLT: Provides immutable audit trails for all AI interactions, retaining records for 1,095 days — exceeding the Act's 6-month minimum (Articles 19 and 26(6)) by over 2 years.
+- Forge: Provides immutable audit trails for all AI interactions, retaining records for 1,095 days — exceeding the Act's 6-month minimum (Articles 19 and 26(6)) by over 2 years.
 - Clearance: Enforces real-time risk management and human oversight policies, ensuring compliance at inference time.
-- VLT: Stores training data and documentation in EU-based infrastructure, ensuring compliance with data governance requirements.
-- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
+- Sovereign Vault: Stores training data and documentation in EU-based infrastructure, ensuring compliance with data governance requirements.
+- Gateway: Centralizes compliance reporting for the EU AI Act and other regulations.
 
 [ACCESS THE REGULATORY FEED](/resources/whitepapers)

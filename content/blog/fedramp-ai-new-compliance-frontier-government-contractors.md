@@ -6,7 +6,7 @@ excerpt: "FedRAMP, the Federal Risk and Authorization Management Program, requir
 ---
 ## THE REGULATORY EXPOSURE
 
-FedRAMP, the Federal Risk and Authorization Management Program, requires continuous monitoring, incident response, and third-party audits for all cloud systems used by US government agencies. Executive Order 14409 (June 2, 2026) establishes a voluntary pre-release review framework for covered frontier models and prioritizes cyber defense for federal AI systems. It does not mandate bias audits. FedRAMP has not adopted AI-specific control baselines as of December 2026. for systems handling federal data.
+FedRAMP, the Federal Risk and Authorization Management Program, requires continuous monitoring, incident response, and third-party audits for all cloud systems used by US government agencies. With the White House AI Executive Order (2023), FedRAMP now includes AI-specific controls for systems handling federal data.
 Non-compliance can result in:
 
 Suspended FedRAMP authorization.
@@ -35,9 +35,9 @@ Government contractors encounter the following gaps:
 
 EXFCT ensures FedRAMP compliance through:
 
-- VLT: Stores federal data in US-based, single-tenant infrastructure (EXFCT is not FedRAMP authorized today).
+- Sovereign Vault: Stores federal data in US-based, single-tenant infrastructure (EXFCT is not FedRAMP authorized today).
 - Clearance: Provides real-time monitoring and incident response for AI systems.
-- VLT: Creates immutable audit trails for all AI interactions, meeting FedRAMP’s logging requirements.
-- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
+- Forge: Creates immutable audit trails for all AI interactions, meeting FedRAMP’s logging requirements.
+- Gateway: Centralizes compliance reporting for FedRAMP and other government frameworks.
 
 [DOWNLOAD THE FRAMEWORK](/resources/whitepapers)

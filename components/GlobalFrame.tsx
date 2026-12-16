@@ -31,10 +31,6 @@ function SideRails({ activePath, isHome }: { activePath: string; isHome: boolean
   )
 }
 
-import CtaReveal from '@/components/CtaReveal'
-import SectionCurtain from '@/components/SectionCurtain'
-import CardAlign from '@/components/CardAlign'
-
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isHome = pathname === '/'
@@ -44,9 +40,6 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
     <HomeViewProvider>
       <div className="relative min-h-screen" style={{ background: '#050505' }}>
         <ChromeBars />
-        <CtaReveal />
-        <SectionCurtain />
-      <CardAlign />
 
         <SideRails activePath={pathname} isHome={isHome} />
         <SubBar onConsoleOpen={() => setConsoleOpen(true)} />

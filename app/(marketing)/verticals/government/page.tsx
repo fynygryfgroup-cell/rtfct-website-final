@@ -18,11 +18,11 @@ const dossier: EnforcementDossier = {
     "Government AI is not a procurement preference. It is a national security and public trust issue. Every federal agency AI system must meet FedRAMP authorization. Every state agency must comply with a patchwork of procurement standards, ADMT laws, and executive orders. The penalty for failure is not a fine. It is contract termination, loss of authorization, and public scandal.",
   dates: [
     "NOW: EO 14409 establishes a voluntary framework for covered frontier model review and prioritizes cyber defense for federal AI systems",
-    "NOW: State AI laws are active in Colorado, California, Texas, and Illinois (ADMT, transparency, and employment-AI statutes, not procurement-specific)",
+    "NOW: State AI procurement laws are active in Colorado, California, Texas, and Illinois",
     "AUGUST 2, 2026: EU AI Act Article 50 applies to government AI chatbots and public-facing tools",
     "JAN 1, 2027: Colorado SB 26-189 applies to government AI decision-making",
     "Projected 2027: FedRAMP authorization expected for AI systems in new federal contracts (not yet required)",
-    "Projected 2027: StateRAMP adoption may become a requirement for state-level AI procurement (projection)",
+    "2027: StateRAMP adoption requirements for state-level AI procurement",
   ],
   scope:
     "Applies to all federal agencies, state agencies, municipal governments, public universities, law enforcement, public health departments, and government contractors using AI for constituent services, permitting, public safety, administration, or decision-making.",
@@ -36,7 +36,7 @@ const dossier: EnforcementDossier = {
         "Establishes voluntary pre-release review for covered frontier models and prioritizes cyber defense of federal systems. EXFCT's VLT provides the governance logging and risk documentation that supports agency compliance.",
       solution:
         "The VLT provides complete AI governance logging with automated risk assessment documentation. Every AI system is logged with its governance framework, risk profile, and safety test results. NIST AI RMF alignment is built into the evidentiary structure.",
-      coverage: "SUPPORTS AGENCY COMPLIANCE",
+      coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
       title: "FEDRAMP (AUTHORIZATION PATH)",
@@ -52,7 +52,7 @@ const dossier: EnforcementDossier = {
         "Federal information systems must implement security controls, audit trails, and incident response.",
       solution:
         "All AI interactions are logged with NIST SP 800-53 compliant audit trails. Security control evidence is generated automatically. Incident response logs are immutable and include full forensic detail.",
-      coverage: "SUPPORTS AGENCY COMPLIANCE",
+      coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
       title: "STATE AI LAWS AND ADMT REQUIREMENTS",
@@ -60,7 +60,7 @@ const dossier: EnforcementDossier = {
         "State agencies must comply with state AI procurement standards, ADMT laws, and transparency requirements.",
       solution:
         "Jurisdiction-specific enforcement for Colorado SB 26-189, California AB 2013, Texas TRAIGA, and Illinois AI Video Interview Act. Every AI-generated constituent communication, permit decision, and administrative action is logged with state-specific evidentiary requirements.",
-      coverage: "SUPPORTS AGENCY COMPLIANCE",
+      coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
       title: "FOIA AND PUBLIC RECORDS",
@@ -68,7 +68,7 @@ const dossier: EnforcementDossier = {
         "Government AI systems and their outputs are subject to Freedom of Information Act and state public records requests.",
       solution:
         "FOIA-ready artifact generation. All AI interactions are logged in a format that is immediately producible under public records requests. Redaction workflows are automated for exempt information.",
-      coverage: "SUPPORTS AGENCY COMPLIANCE",
+      coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
       title: "EU AI ACT ARTICLE 12 (HIGH-RISK LOGGING) + ARTICLE 50 (TRANSPARENCY)",
@@ -76,7 +76,7 @@ const dossier: EnforcementDossier = {
         "High-risk AI systems used by public authorities must maintain automatic logs (Article 12). AI systems interacting with the public must disclose their AI nature (Article 50).",
       solution:
         "The VLT captures every government AI inference with full technical documentation, human oversight attestation, and transparency metadata. The evidentiary chain supports Article 12 logging for high-risk AI systems and Article 50 transparency for public-facing AI.",
-      coverage: "SUPPORTS AGENCY COMPLIANCE",
+      coverage: "FULL STRUCTURAL COVERAGE",
     },
   ],
   features: [

@@ -12,7 +12,7 @@ export default function RoadmapPastMilestonesPage() {
       kicker="Roadmap"
       title="Past Milestones"
       intro="What is already shipped. The foundations of structural compliance, delivered and in production."
-      sections={[{"heading":"Evidence Substrate","body":"The core EXFCT record layer — every AI interaction captured as a structured, signed event."},{"heading":"Cryptographic Ledger","body":"SHA3-256 signing and chaining, producing tamper-evident artifacts with verifiable integrity."},{"heading":"First Policy Waves","body":"Initial versioned enforcement rulesets mapping EU and Colorado requirements to concrete controls."},{"heading":"VLT v1","body":"Isolated single-tenant infrastructure with parent/sub-vault provisioning for premium licensees."}]}
+      sections={[{"heading":"Evidence Substrate","body":"The core EXFCT record layer — every AI interaction captured as a structured, signed event."},{"heading":"Cryptographic Ledger","body":"SHA3-256 signing and chaining, producing tamper-evident artifacts with verifiable integrity."},{"heading":"First Policy Waves","body":"Initial versioned enforcement rulesets mapping EU and Colorado requirements to concrete controls."},{"heading":"Sovereign Vault v1","body":"Isolated single-tenant infrastructure with parent/sub-vault provisioning for premium licensees."}]}
     />
   )
 }

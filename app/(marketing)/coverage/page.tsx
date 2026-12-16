@@ -1,5 +1,4 @@
 "use client"
-import { ContextRule } from '@/components/standard'
 
 import Link from "next/link"
 import CoverageTable from "@/components/marketing/CoverageTable"
@@ -14,12 +13,12 @@ export default function CoveragePage() {
       </section>
 
       {/* THE COVERAGE DIVIDE */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             THE COVERAGE DIVIDE
           </p>
-          <h2 className="std-h2 mb-14 text-center">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Aspirational vs. structural
           </h2>
 
@@ -42,12 +41,12 @@ export default function CoveragePage() {
       </section>
 
       {/* SEC COVERAGE */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             SECURITIES AND EXCHANGE COMMISSION
           </p>
-          <h2 className="std-h2 mb-14">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
             SEC AI coverage
           </h2>
           <p className="text-prague-bone/60 mb-8">
@@ -59,7 +58,7 @@ export default function CoveragePage() {
             rows={[
               ["AI-assisted investment advice documentation", "Investment Advisers Act Sec. 204", "Automated: Every AI interaction logged with SHA3-256 signature"],
               ["Algorithmic trading oversight", "Reg SCI / Reg ATS", "Automated: Inference-time policy evaluation and blocking"],
-              ["Client communication records", "Rule 17a-4", "Automated: 1,095-day immutable retention exceeds the 3-year immediate-accessibility window; the 6-year total retention under Rule 17a-4 is available via the extended-retention option"],
+              ["Client communication records", "Rule 17a-4", "Automated: 1,095-day immutable retention exceeds 3-year requirement"],
               ["Market abuse detection", "Reg SHO / Rule 10b-5", "Automated: Real-time pattern detection in AI-generated content"],
               ["Supervisory procedures for AI tools", "FINRA Rule 3110", "Automated: Policy matrix enforcement at system layer"],
             ]}
@@ -68,12 +67,12 @@ export default function CoveragePage() {
       </section>
 
       {/* FINRA COVERAGE */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             FINANCIAL INDUSTRY REGULATORY AUTHORITY
           </p>
-          <h2 className="std-h2 mb-14">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
             FINRA AI oversight
           </h2>
           <p className="text-prague-bone/60 mb-8">
@@ -94,12 +93,12 @@ export default function CoveragePage() {
       </section>
 
       {/* STATE RIA COVERAGE */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             STATE-REGISTERED INVESTMENT ADVISERS
           </p>
-          <h2 className="std-h2 mb-14">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
             State RIA AI requirements
           </h2>
           <p className="text-prague-bone/60 mb-8">
@@ -120,12 +119,12 @@ export default function CoveragePage() {
       </section>
 
       {/* MUNICIPAL COVERAGE */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             MUNICIPAL AND PUBLIC SECTOR
           </p>
-          <h2 className="std-h2 mb-14">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
             Municipal AI governance
           </h2>
           <p className="text-prague-bone/60 mb-8">
@@ -138,7 +137,7 @@ export default function CoveragePage() {
               ["Public records retention for AI decisions", "State public records laws", "Automated: 1,095-day immutable storage with FOIA-ready artifact generation"],
               ["Constituent rights and AI transparency", "Local AI ordinances", "Automated: Disclosure appending and decision audit trails"],
               ["Procurement AI coverage", "FedRAMP / StateRAMP", "Roadmap: FedRAMP authorization (not yet authorized)"],
-              ["Bias and equity auditing", "NIST AI RMF / State EOs", "Automated: Policy matrix evaluation against equity standards"],
+              ["Bias and equity auditing", "EO 14409 / State EOs", "Automated: Policy matrix evaluation against equity standards"],
               ["Public safety AI oversight", "NIST AI RMF", "Automated: Real-time monitoring with blocking for safety violations"],
             ]}
           />
@@ -146,12 +145,12 @@ export default function CoveragePage() {
       </section>
 
       {/* ROADMAP TEASER */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="std-eyebrow mb-8">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             REGULATORY ROADMAP
           </p>
-          <h2 className="std-h2 mb-14">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
             Enforcement is accelerating. We are ahead of it.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -165,13 +164,13 @@ export default function CoveragePage() {
       </section>
 
       {/* CTA */}
-      <section className="std-band">
+      <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <ContextRule className="mb-16" />
-          <p className="std-eyebrow mb-8">
+          <div className="w-full h-px bg-prague-gold mb-12" />
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             STRUCTURAL COVERAGE
           </p>
-          <h2 className="std-h2 mb-14">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
             Stop writing policy documents. Start enforcing them.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -183,15 +182,6 @@ export default function CoveragePage() {
           </Link>
         </div>
       </section>
-
-      <footer className="border-t border-white/50 bg-[#050505] px-8 py-6 lg:px-20">
-        <p className="mx-auto max-w-6xl text-xs font-normal leading-relaxed text-white/60">
-          INFORMATIONAL ARCHITECTURAL GUIDANCE ONLY: Regulatory mappings on this page are provided for general
-          informational purposes under the EXFCT Website Terms of Use. CIVITAS GROUP LLC d/b/a EXFCT is not a law
-          firm and does not provide legal, audit, or regulatory compliance advice. Consult qualified legal counsel
-          regarding your organization&apos;s specific obligations.
-        </p>
-      </footer>
     </main>
   )
 }

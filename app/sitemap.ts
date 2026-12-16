@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { getBlogPageCount, getBlogPosts, getDocketEntries, getVerticals, getWebinars, getWhitepapers } from "@/lib/content"
 
-const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rtfct.net").replace(/\/$/, "")
+const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://exfct.com").replace(/\/$/, "")
 
 // All publicly crawlable routes. Utility/redirect-only paths (e.g. /demo) and
 // internal test pages are intentionally excluded.
@@ -24,10 +24,10 @@ const ROUTES = [
   "/exposure",
   "/clearance",
   "/resources",
-  "/why-rtfct",
+  "/why-exfct",
   "/contact",
   "/vanguard",
-  "/product/rtfct",
+  "/product/exfct",
   "/product/vlt",
   "/product/clearance",
   "/product/roadmap-2-boundary",

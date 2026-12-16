@@ -4,7 +4,7 @@ import { TermsOfServiceSections } from "@/components/legal/documents/terms-of-se
 
 export const metadata: Metadata = {
   title: "Terms of Service — EXFCT",
-  description: "Terms of Service for CIVITAS GROUP LLC d/b/a EXFCT.",
+  description: "Terms of Service for CIVITAS GROUP LLC (doing business as EXFCT).",
 }
 
 export default function TermsPage(): JSX.Element {

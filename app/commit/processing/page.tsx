@@ -10,7 +10,7 @@ const INACTIVE = "#1A1A1A"
 
 // Where a provisioned customer continues. Only ever offered once Connect
 // reports the tenant as actually provisioned.
-const CONNECT_URL = process.env.NEXT_PUBLIC_CONNECT_START_URL || "https://connect.rtfct.net"
+const CONNECT_URL = process.env.NEXT_PUBLIC_CONNECT_START_URL || "https://connect.exfct.com"
 
 const POLL_INTERVAL_MS = 5000
 

@@ -31,38 +31,38 @@ const brief: VerticalBriefData = {
             [
               "GLBA Safeguards Rule",
               "15 USC 6801, 16 CFR 314",
-              "FTC civil enforcement via consent orders (consumer redress can reach millions); criminal penalties under 15 U.S.C. § 6805(b): up to $100,000 per violation for institutions, up to $10,000 plus 5 years' imprisonment for officers and directors",
-              "Clearance enforces NPI access policies at inference time; VLT provides cryptographic evidence supporting Safeguards compliance",
+              "FTC enforcement; no per-violation statutory penalty but consent orders can require millions in consumer redress",
+              "Clearance enforces NPI access policies at inference time; Forge provides cryptographic proof of Safeguards compliance",
             ],
             [
               "SOX ICFR",
               "15 USC 7241, SEC Release 34-55928",
               "SEC enforcement; individual officers liable up to $5M and 20 years for willful false certifications",
-              "VLT creates immutable AI decision logs for financial reporting audit trails; supports ICFR documentation",
+              "Forge creates immutable AI decision logs for financial reporting audit trails; supports ICFR documentation",
             ],
             [
               "SEC AI Disclosure",
-              "Predictive data analytics proposal (Release 34-96090, July 2023); withdrawn by the SEC in June 2025. No comprehensive federal AI disclosure rule.",
+              "Proposed NPRM (July 2023), not yet final",
               "2 firms fined in 2024 (Delphia: $225K; Global Predictions: $175K) for AI washing; no comprehensive AI rule yet",
-              "Clearance can enforce disclosure tagging on AI-generated investment advice; VLT documents compliance history",
+              "Clearance can enforce disclosure tagging on AI-generated investment advice; Forge documents compliance history",
             ],
             [
               "FTC Section 5",
               "15 USC 45",
               "Consumer redress (BetterHelp: $7.8M); consent orders with future conduct restrictions (Drizly: $0 penalty, but strict data security requirements)",
-              "Clearance can block data-sharing patterns that trigger Section 5 exposure; VLT provides evidence of good-faith compliance",
+              "Clearance prevents data-sharing practices that trigger Section 5; Forge provides evidence of good-faith compliance",
             ],
             [
               "CFPB Fair Lending",
               "ECOA, FCRA, UDAP",
-              "Pattern-or-practice discrimination in AI credit models; CFPB Circulars 2022-03 and 2023-03 on AI in adverse action notices",
-              "Clearance enforces adverse-action documentation requirements; VLT stores model-decision basis for fair lending audits",
+              "Pattern-or-practice discrimination in AI credit models; 2024 CFPB circular on AI in adverse action notices",
+              "Clearance enforces adverse-action documentation requirements; Forge stores model-decision basis for fair lending audits",
             ],
             [
               "DORA (EU)",
               "Regulation (EU) 2022/2554",
-              "Applies to EU financial entities and critical ICT providers; penalties are set by member states under Article 53; national maxima range from EUR 2M to EUR 20M or 5–10% of annual turnover depending on jurisdiction",
-              "VLT provides ICT incident reporting artifacts; VLT ensures EU financial data residency",
+              "Applies to EU financial entities and critical ICT providers; penalties up to EUR 10M or 10% of annual turnover",
+              "Forge provides ICT incident reporting artifacts; Sovereign Vault ensures EU financial data residency",
             ],
           ],
           sources: [
@@ -114,7 +114,7 @@ const brief: VerticalBriefData = {
                 penalty:
                   "Administrative penalties up to $1,000 per violation; potential license revocation",
               },
-              "Clearance enforces access-control policies mapped to NYDFS requirements; VLT provides incident response documentation",
+              "Clearance enforces NYDFS access controls; Forge provides incident response documentation",
             ],
             [
               "California",
@@ -159,18 +159,18 @@ const brief: VerticalBriefData = {
       },
       {
         number: "02",
-        title: "VLT: The Immutable Ledger for ICFR and Audit",
+        title: "Forge: The Immutable Ledger for ICFR and Audit",
         blocks: [
           "SOX does not require you to log AI decisions. It requires you to maintain internal controls over financial reporting. If an AI system contributes to a financial model, that system is within the scope of ICFR.",
-          "VLT creates a tamper-evident record of every AI decision affecting financial reporting. Not screenshots. Not CSV exports. Cryptographically signed JSON logs with hash chains, timestamped to NTP-traceable standards, stored for 1,095 days. When the external auditor asks for evidence of AI controls, you produce it in the format they can validate.",
+          "Forge creates a tamper-evident record of every AI decision affecting financial reporting. Not screenshots. Not CSV exports. Cryptographically signed JSON logs with hash chains, timestamped to NTP-traceable standards, stored for 1,095 days. When the external auditor asks for evidence of AI controls, you produce it in the format they can validate.",
         ],
       },
       {
         number: "03",
-        title: "VLT: Jurisdiction-Specific Financial Data",
+        title: "Sovereign Vault: Jurisdiction-Specific Financial Data",
         blocks: [
-          "GDPR Chapter V restricts transfers of EU personal data outside the EEA, and many EU financial institutions contractually commit to EU data residency. NYDFS Part 500 requires covered entities to maintain cybersecurity policies addressing data retention and to report to the board on material cybersecurity issues. CFPB expects you to know where consumer data resides.",
-          "VLT deploys single-tenant environments in the jurisdiction where the data is legally required to stay. Not a checkbox. A contractual and architectural guarantee.",
+          "DORA requires EU financial data to remain in the EU. NYDFS expects data localization documentation. CFPB expects you to know where consumer data resides.",
+          "Sovereign Vault deploys single-tenant environments in the jurisdiction where the data is legally required to stay. Not a checkbox. A contractual and architectural guarantee.",
         ],
       },
     ],
@@ -199,8 +199,8 @@ const brief: VerticalBriefData = {
         blocks: [
           [
             "Clearance tags every inference that feeds into a trade recommendation with disclosure metadata, supporting SEC marketing review requirements.",
-            "VLT captures the full chain: market data inputs, model reasoning (if available), human override decisions, and execution timestamps. This documentation is cryptographically signed and tamper-evident.",
-            "VLT ensures strategy data and model outputs reside in the jurisdiction required by prime broker agreements and regulatory commitments.",
+            "Forge captures the full chain: market data inputs, model reasoning (if available), human override decisions, and execution timestamps. This documentation is cryptographically signed and tamper-evident.",
+            "Sovereign Vault ensures strategy data and model outputs reside in the jurisdiction required by prime broker agreements and regulatory commitments.",
             "When the SEC asks for evidence, the fund produces a forensically sound package in hours, not months.",
           ],
         ],
@@ -227,12 +227,12 @@ const brief: VerticalBriefData = {
         [
           "SEC AI washing (marketing claims)",
           "2 firms: Delphia ($225K), Global Predictions ($175K)",
-          "Clearance enforces disclosure tagging; VLT documents marketing-claim vs. model-capability gaps",
+          "Clearance enforces disclosure tagging; Forge documents marketing-claim vs. model-capability gaps",
         ],
         [
           "SOX ICFR (AI in financial reporting)",
           "SOX requires adequate ICFR, not inference-time logging. But AI within ICFR scope must be auditable.",
-          "VLT provides immutable AI decision logs for ICFR audit trails",
+          "Forge provides immutable AI decision logs for ICFR audit trails",
         ],
         [
           "GLBA Safeguards (NPI protection)",
@@ -242,12 +242,12 @@ const brief: VerticalBriefData = {
         [
           "FTC Section 5 (deceptive data practices)",
           "BetterHelp: $7.8M consumer redress; Drizly: $0 monetary penalty (consent order only)",
-          "Clearance can block data-sharing violations; VLT provides compliance evidence",
+          "Clearance prevents data-sharing violations; Forge provides compliance evidence",
         ],
         [
           "DORA (EU financial entities)",
-          "Member-state regimes range from EUR 2M to EUR 20M or 5–10% of annual turnover (Article 53).",
-          "VLT provides ICT incident logs; VLT ensures EU data residency",
+          "Maximum: EUR 10M or 10% of annual turnover",
+          "Forge provides ICT incident logs; Sovereign Vault ensures EU data residency",
         ],
       ],
     },
@@ -268,18 +268,18 @@ const brief: VerticalBriefData = {
           "Blocked unauthorized inferences; reduced SEC/FTC/CFPB exposure",
         ],
         [
-          "VLT",
+          "Sovereign Vault",
           "Jurisdiction-specific financial data storage",
-          "GDPR, NYDFS, and data residency compliance support",
+          "DORA, NYDFS, and data localization compliance",
         ],
         [
-          "VLT",
+          "Forge",
           "1,095-day immutable audit trail",
           "Cryptographic evidence for SEC examinations, SOX audits, FTC investigations",
         ],
         [
-          "Regulation Registry",
-          "Statutory intelligence with citations to primary sources",
+          "CIVITAS",
+          "Verified legal intelligence",
           "Quarterly dossier updates; pre-enforcement readiness",
         ],
       ],
@@ -293,7 +293,7 @@ const brief: VerticalBriefData = {
     action: { label: "Request Diagnostic", href: "/contact" },
   },
   classification:
-    "Document Classification: EXFCT Vertical Intelligence | Primary-Source Cited | Last Updated: December 11, 2026",
+    "Document Classification: EXFCT Vertical Intelligence | Primary-Source Verified | Last Updated: August 25, 2026",
 }
 
 export const metadata: Metadata = {

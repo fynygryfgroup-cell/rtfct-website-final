@@ -93,14 +93,14 @@ export default function SuperMenuPage() {
         
         
         <p className="mx-auto text-center text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
-          Every surface on exfct.net, in one place. No anchors, no hidden routes.
+          Every surface on exfct.com, in one place. No anchors, no hidden routes.
         </p>
       </section>
 
       <section className="px-8 lg:px-20 pb-24">
         <div className="max-w-5xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
           {GROUPS.map((g) => (
-            <div key={g.heading} className="border-t pt-6" style={{ borderColor: 'rgba(255,255,255,0.5)' }}>
+            <div key={g.heading} className="border-t pt-6" style={{ borderColor: 'rgba(255,255,255,0.15)' }}>
               <h2 className="text-[11px] uppercase tracking-[0.14em] mb-4" style={{ color: GOLD }}>
                 {g.heading}
               </h2>

@@ -1,4 +1,4 @@
-// Data model for the brief page system (RTFCT Page Component Style Guide).
+// Data model for the brief page system (EXFCT Page Component Style Guide).
 //
 // Every vertical intelligence page, the Cost of Inaction brief, and the Docket
 // share these primitives so the copy stays data-only and the markup stays in

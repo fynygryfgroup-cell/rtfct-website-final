@@ -1,626 +1,223 @@
-export type BillingCadence = 'monthly' | 'annual';
-export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'CAD' | 'AUD' | 'JPY' | 'CHF' | 'SGD';
-export type PlanTierId = 'builder' | 'emergent' | 'practice' | 'firm' | 'enterprise' | 'sovereign';
+// Canonical EXFCT plan data (spec §III / §XI). The frontend must reference
+// these exact Lago plan codes when calling checkout / provisioning APIs.
 
-export interface PlanTierSpec {
-  id: PlanTierId;
-  name: string;
-  tagline: string;
-  monthlyUsd: number;
-  annualUsd: number;
-  isSelfServe: boolean;
-  requestsPerMo: string;
-  tokensPerMo: string;
-  registryChecksPerMo: string;
-  retentionLabel: string;
-  defaultRetentionDays: number;
-  wormLocked: boolean;
-  vltLevel: string;
-  slaLevel: string;
-  lessThanRule: string;
-  moreThanRule: string;
-  clearanceMonthlyUsd: number | null;
-  tribunalNote: string;
-  forensicMode: 'unavailable' | 'addon' | 'included';
-  forensicMonthlyUsd?: number;
-  dedicatedMode: 'unavailable' | 'addon' | 'included';
-  dedicatedMonthlyUsd?: number;
-  brandingMode: 'unavailable' | 'addon' | 'included';
-  brandingMonthlyUsd?: number;
-}
+export type BillingInterval = 'monthly' | 'yearly'
 
-export const CURRENCY_RATES: Record<CurrencyCode, { symbol: string; rate: number }> = {
-  USD: { symbol: '$', rate: 1 },
-  EUR: { symbol: '€', rate: 0.92 },
-  GBP: { symbol: '£', rate: 0.79 },
-  CAD: { symbol: 'CA$', rate: 1.38 },
-  AUD: { symbol: 'A$', rate: 1.54 },
-  JPY: { symbol: '¥', rate: 153 },
-  CHF: { symbol: 'CHF ', rate: 0.88 },
-  SGD: { symbol: 'S$', rate: 1.34 },
-};
-
-export const PLAN_TIERS: PlanTierSpec[] = [
-  {
-    id: 'builder',
-    name: 'BUILDER',
-    tagline: 'Self-serve logging floor for early prototypes and internal sandboxes.',
-    monthlyUsd: 299,
-    annualUsd: 2990,
-    isSelfServe: true,
-    requestsPerMo: '50,000',
-    tokensPerMo: '5M',
-    registryChecksPerMo: '5,000 (US-Fed)',
-    retentionLabel: '30-day rolling (no WORM)',
-    defaultRetentionDays: 30,
-    wormLocked: false,
-    vltLevel: 'Logging only',
-    slaLevel: 'Documentation support',
-    lessThanRule: 'Under 50K requests/mo and testing without statutory WORM retention.',
-    moreThanRule: 'Need immutable 1,095-day WORM storage or multi-jurisdiction checks → move to Emergent.',
-    clearanceMonthlyUsd: null,
-    tribunalNote: 'Unavailable',
-    forensicMode: 'unavailable',
-    dedicatedMode: 'unavailable',
-    brandingMode: 'unavailable',
-  },
-  {
-    id: 'emergent',
-    name: 'EMERGENT',
-    tagline: 'Small organisations establishing a tamper-evident audit trail.',
-    monthlyUsd: 2400,
-    annualUsd: 24000,
-    isSelfServe: false,
-    requestsPerMo: '250,000',
-    tokensPerMo: '500M',
-    registryChecksPerMo: '250,000',
-    retentionLabel: '1,095-day WORM-locked',
-    defaultRetentionDays: 1095,
-    wormLocked: true,
-    vltLevel: 'Basic tamper-evident VLT',
-    slaLevel: 'Contractual SLA',
-    lessThanRule: 'Under 250K inference events/mo across a focused internal AI workflow.',
-    moreThanRule: 'Exceeding 250K requests/mo or 500M tokens/mo → step up to Practice.',
-    clearanceMonthlyUsd: 2000,
-    tribunalNote: 'Unavailable',
-    forensicMode: 'unavailable',
-    dedicatedMode: 'unavailable',
-    brandingMode: 'unavailable',
-  },
-  {
-    id: 'practice',
-    name: 'PRACTICE',
-    tagline: 'Growing organisations requiring full VLT evidentiary dossiers.',
-    monthlyUsd: 4800,
-    annualUsd: 48000,
-    isSelfServe: false,
-    requestsPerMo: '1,000,000',
-    tokensPerMo: '2B',
-    registryChecksPerMo: '1,000,000',
-    retentionLabel: '1,095-day WORM-locked',
-    defaultRetentionDays: 1095,
-    wormLocked: true,
-    vltLevel: 'Full VLT access',
-    slaLevel: 'Contractual SLA',
-    lessThanRule: 'Between 250K and 1M requests/mo with standard statutory packs.',
-    moreThanRule: 'Need regulatory gap analysis or autonomous agent gating (Tribunal 1) → move to Firm.',
-    clearanceMonthlyUsd: 3500,
-    tribunalNote: 'Unavailable',
-    forensicMode: 'unavailable',
-    dedicatedMode: 'unavailable',
-    brandingMode: 'addon',
-    brandingMonthlyUsd: 2000,
-  },
-  {
-    id: 'firm',
-    name: 'FIRM',
-    tagline: 'Mid-market compliance with regulatory gap analysis and Tribunal 1 access.',
-    monthlyUsd: 9600,
-    annualUsd: 96000,
-    isSelfServe: false,
-    requestsPerMo: '3,500,000',
-    tokensPerMo: '7B',
-    registryChecksPerMo: '3,500,000',
-    retentionLabel: '1,095-day WORM-locked',
-    defaultRetentionDays: 1095,
-    wormLocked: true,
-    vltLevel: 'Full VLT + 1 Reg Gap Analysis',
-    slaLevel: 'Contractual SLA',
-    lessThanRule: 'Under 3.5M requests/mo operating within a primary regulated vertical.',
-    moreThanRule: 'Need custom vertical rule-corpuses or dedicated single-tenant nodes → move to Enterprise.',
-    clearanceMonthlyUsd: 6500,
-    tribunalNote: 'Tribunal 1 (Observe) add-on',
-    forensicMode: 'addon',
-    forensicMonthlyUsd: 2000,
-    dedicatedMode: 'unavailable',
-    brandingMode: 'addon',
-    brandingMonthlyUsd: 2000,
-  },
-  {
-    id: 'enterprise',
-    name: 'ENTERPRISE',
-    tagline: 'Custom vertical rule-corpus, included Forensics, and dedicated node options.',
-    monthlyUsd: 18000,
-    annualUsd: 180000,
-    isSelfServe: false,
-    requestsPerMo: '10,000,000',
-    tokensPerMo: '20B',
-    registryChecksPerMo: '10,000,000',
-    retentionLabel: '1,095-day WORM-locked',
-    defaultRetentionDays: 1095,
-    wormLocked: true,
-    vltLevel: 'Full VLT + Custom Vertical Corpus',
-    slaLevel: 'Contractual SLA',
-    lessThanRule: 'Up to 10M requests/mo with single-vertical custom policy packs.',
-    moreThanRule: 'Require air-gapped, on-premise, or multi-region sovereign pools → move to Sovereign.',
-    clearanceMonthlyUsd: 12000,
-    tribunalNote: 'Tribunal 2 (Enforce) Beta',
-    forensicMode: 'included',
-    dedicatedMode: 'addon',
-    dedicatedMonthlyUsd: 4500,
-    brandingMode: 'addon',
-    brandingMonthlyUsd: 2000,
-  },
-  {
-    id: 'sovereign',
-    name: 'SOVEREIGN',
-    tagline: 'Maximum isolation, dedicated pools, and included Tribunal 3 orchestration.',
-    monthlyUsd: 25000,
-    annualUsd: 250000,
-    isSelfServe: false,
-    requestsPerMo: 'Custom / Negotiated',
-    tokensPerMo: 'Dedicated Pool',
-    registryChecksPerMo: 'Dedicated Pool',
-    retentionLabel: '1,095–1,460-day Sovereign WORM',
-    defaultRetentionDays: 1460,
-    wormLocked: true,
-    vltLevel: 'Sovereign VLT + Full Corpus',
-    slaLevel: 'Contractual SLA',
-    lessThanRule: 'High-volume or sovereign mandates requiring dedicated pools.',
-    moreThanRule: 'Custom multi-region sovereign architecture negotiated directly with CIVITAS GROUP LLC.',
-    clearanceMonthlyUsd: 15000,
-    tribunalNote: 'Tribunal 3 (Orchestrate) included',
-    forensicMode: 'included',
-    dedicatedMode: 'included',
-    brandingMode: 'addon',
-    brandingMonthlyUsd: 2000,
-  },
-];
-
-export interface TribunalTierSpec {
-  id: 'tribunal_1' | 'tribunal_2' | 'tribunal_3';
-  code: string;
-  name: string;
-  status: 'ga' | 'beta_preorder';
-  monthlyUsd: number;
-  includedSteps: string;
-  evalMode: string;
-  overageRate: string;
-  minTier: PlanTierId;
-  summary: string;
-  whenToUse: string;
-}
-
-export const TRIBUNAL_TIERS: TribunalTierSpec[] = [
-  {
-    id: 'tribunal_1',
-    code: 'TRIBUNAL 1 — OBSERVE',
-    name: 'Observe (GA)',
-    status: 'ga',
-    monthlyUsd: 3500,
-    includedSteps: '5M executed steps / mo',
-    evalMode: 'Deterministic async',
-    overageRate: '$0.25 / 1,000 steps',
-    minTier: 'firm',
-    summary: 'Logs and verifies every autonomous tool call, database write, and memory mutation into the VLT causal chain without blocking execution.',
-    whenToUse: 'Use when auditing agent tool loops before enabling hard pre-execution halts.',
-  },
-  {
-    id: 'tribunal_2',
-    code: 'TRIBUNAL 2 — ENFORCE',
-    name: 'Enforce (Late-Stage Beta Pre-Order)',
-    status: 'beta_preorder',
-    monthlyUsd: 5000,
-    includedSteps: '3M executed steps / mo',
-    evalMode: 'Deterministic inline + up to 5% LLM judge',
-    overageRate: '$0.70 / 1,000 steps',
-    minTier: 'enterprise',
-    summary: 'Inline runtime guard halting non-compliant tool calls and database mutations before execution, outside the model context window.',
-    whenToUse: 'Express interest to join late-stage beta testing for production agents with write access.',
-  },
-  {
-    id: 'tribunal_3',
-    code: 'TRIBUNAL 3 — ORCHESTRATE',
-    name: 'Orchestrate (Late-Stage Beta Pre-Order)',
-    status: 'beta_preorder',
-    monthlyUsd: 12000,
-    includedSteps: '10M executed steps / mo (Included in Sovereign)',
-    evalMode: 'Dedicated low-latency pool + human-in-the-loop gates',
-    overageRate: '$0.70 / 1,000 steps',
-    minTier: 'sovereign',
-    summary: 'Multi-agent orchestration guard with pre-execution human approval gates and dedicated 15ms-class evaluation pools.',
-    whenToUse: 'Express interest for high-consequence multi-agent workflows requiring human sign-off gates.',
-  },
-];
-
-export type EarlyStageCategory = 'startup' | 'solopreneur' | 'small_team';
-
-export interface EarlyStageOption {
-  id: EarlyStageCategory;
-  title: string;
-  criteria: string;
-  cooperativeNote: string;
-}
-
-export const EARLY_STAGE_OPTIONS: EarlyStageOption[] = [
-  {
-    id: 'startup',
-    title: 'Startup?',
-    criteria: 'Incorporated under 24 months, under $1M in funding or revenue.',
-    cooperativeNote: 'Eligible for Founder’s Pass review, 10%–50% cooperative relief, or sponsored Tribunal 1 access for qualifying research.',
-  },
-  {
-    id: 'solopreneur',
-    title: 'Solopreneur?',
-    criteria: 'Independent practitioner, solo researcher, or single-founder build.',
-    cooperativeNote: 'Includes random cooperative lottery selection for 3 months free, or 10%–50% early-stage fee adjustment.',
-  },
-  {
-    id: 'small_team',
-    title: 'Small Team? (Max 5)',
-    criteria: '5 or fewer total team members building verifiable AI workflows.',
-    cooperativeNote: 'Eligible for cooperative fee relief (10%–50%) or a complimentary year of Tribunal 1 for qualifying frontier research.',
-  },
-];
-
-export function formatMoney(usdAmount: number, currency: CurrencyCode, cadence: BillingCadence): string {
-  const effectiveUsd = cadence === 'annual' ? usdAmount * 10 : usdAmount;
-  const { symbol, rate } = CURRENCY_RATES[currency];
-  const converted = Math.round(effectiveUsd * rate);
-  return `${symbol}${converted.toLocaleString('en-US')}`;
-}
-
-export function getTierById(id: string | null | undefined): PlanTierSpec {
-  return PLAN_TIERS.find((t) => t.id === id) || PLAN_TIERS[1];
-}
-
-// --- Legacy & Edge API Compatibility Exports (for app/api/plans/route.ts, app/api/commit/route.ts, app/founder-pass/page.tsx, components/marketing/*, lib/exposure.ts, Lago & Jest) ---
-
-export const PRICING_SCHEDULE_VERSION = '2026.2';
-export const LS_PARTNER_REF = 'exfct_partner_ref';
-
-export function formatUSD(amount: number): string {
-  return `$${amount.toLocaleString('en-US')}`;
-}
+// localStorage keys (spec §XIII.7).
+export const LS_SELECTED_PLAN = 'rtfct_selected_plan'
+export const LS_BILLING_INTERVAL = 'rtfct_billing_interval'
+export const LS_BILLING_PREFERENCE = 'rtfct_billing_preference'
+export const LS_PARTNER_REF = 'rtfct_partner_ref'
+/** Provisioned tenant ID, written by the portal once an operator is signed in. */
+export const LS_TENANT_ID = 'rtfct_tenant_id'
 
 export interface RecordTier {
-  base: string;
-  name: string;
-  fit: string;
-  clearance: boolean;
-  yearly: number;
-  monthly: number;
-  includedRequests: number | null;
-  includedTokens: number | null;
-  includedRegistryChecks: number | null;
-  overagePer1k: number | null;
-  suggestedSystems: number;
-  suggestedRecords: number;
+  /** Base code without interval suffix, e.g. `practice` or `practice-plus`. */
+  base: string
+  name: string
+  monthly: number
+  yearly: number
+  /** One-line description of who the tier is for. */
+  fit: string
+  /** Includes the Clearance enforcement layer (the "+" track). */
+  interceptor: boolean
+  /** Sizing guide for recommendations only — not a contractual limit. */
+  suggestedSystems: number
+  suggestedRecords: number
+  /** Included usage per month (Pricing Schedule 2026.1); null on Sovereign means custom. */
+  includedRequests: number | null
+  includedTokens: number | null
+  /** Record request overage, USD per 1,000 requests; null means custom. */
+  overagePer1k: number | null
+  highlighted?: boolean
 }
 
-export function planCode(base: string, interval: 'yearly' | 'monthly'): string {
-  return `exfct_${base.toLowerCase()}_${interval}`;
+/** Version of the published price list that every EXFCT agreement incorporates by reference. */
+export const PRICING_SCHEDULE_VERSION = '2026.1'
+
+/** Included usage and overage per tier base (Record and Clearance share them). */
+const QUOTAS: Record<string, { requests: number | null; tokens: number | null; overagePer1k: number | null }> = {
+  emergent: { requests: 250_000, tokens: 500_000_000, overagePer1k: 0.35 },
+  practice: { requests: 1_000_000, tokens: 2_000_000_000, overagePer1k: 0.25 },
+  firm: { requests: 3_500_000, tokens: 7_000_000_000, overagePer1k: 0.15 },
+  enterprise: { requests: 10_000_000, tokens: 20_000_000_000, overagePer1k: 0.08 },
+  sovereign: { requests: null, tokens: null, overagePer1k: null },
 }
 
-export const SANDBOX_PLAN = {
-  base: 'sandbox',
-  name: '10-Day Isolated Sandbox',
-  fit: 'Corporate email required, no credit card upfront, 240 hours.',
-  hours: 240,
-  amount: 0,
-  yearly: 0,
-  monthly: 0,
-  includedRequests: 50000,
-  includedTokens: 5000000,
-  includedRegistryChecks: 10000,
-};
-
-export const BUILDER_PLAN: RecordTier = {
-  base: 'builder',
-  name: 'Builder',
-  fit: 'Self-serve card checkout. Record logging only, 30-day rolling retention.',
-  clearance: false,
-  yearly: 2990,
-  monthly: 299,
-  includedRequests: 50000,
-  includedTokens: 5000000,
-  includedRegistryChecks: 5000,
-  overagePer1k: 0,
-  suggestedSystems: 1,
-  suggestedRecords: 50000,
-};
-
-export const RECORD_TIERS: RecordTier[] = [
-  {
-    base: 'emergent',
-    name: 'Emergent',
-    fit: 'Small organisations: a basic, tamper-evident audit trail.',
-    clearance: false,
-    yearly: 24000,
-    monthly: 2400,
-    includedRequests: 250000,
-    includedTokens: 500000000,
-    includedRegistryChecks: 250000,
-    overagePer1k: 0.35,
-    suggestedSystems: 1,
-    suggestedRecords: 250000,
-  },
-  {
-    base: 'practice',
-    name: 'Practice',
-    fit: 'Growing organisations: full VLT access.',
-    clearance: false,
-    yearly: 48000,
-    monthly: 4800,
-    includedRequests: 1000000,
-    includedTokens: 2000000000,
-    includedRegistryChecks: 1000000,
-    overagePer1k: 0.25,
-    suggestedSystems: 2,
-    suggestedRecords: 1000000,
-  },
-  {
-    base: 'firm',
-    name: 'Firm',
-    fit: 'Mid-market: gap analysis for one regulation; forensic module available.',
-    clearance: false,
-    yearly: 96000,
-    monthly: 9600,
-    includedRequests: 3500000,
-    includedTokens: 7000000000,
-    includedRegistryChecks: 3500000,
-    overagePer1k: 0.15,
-    suggestedSystems: 5,
-    suggestedRecords: 3500000,
-  },
-  {
-    base: 'enterprise',
-    name: 'Enterprise',
-    fit: 'Enterprise security: custom rule corpus for one vertical; dedicated infrastructure option.',
-    clearance: false,
-    yearly: 180000,
-    monthly: 18000,
-    includedRequests: 10000000,
-    includedTokens: 20000000000,
-    includedRegistryChecks: 10000000,
-    overagePer1k: 0.08,
-    suggestedSystems: 15,
-    suggestedRecords: 10000000,
-  },
-  {
-    base: 'sovereign',
-    name: 'Sovereign',
-    fit: 'Maximum sovereignty: single-tenant isolation, air-gapped and on-premise options.',
-    clearance: false,
-    yearly: 250000,
-    monthly: 25000,
-    includedRequests: null,
-    includedTokens: null,
-    includedRegistryChecks: null,
-    overagePer1k: null,
-    suggestedSystems: 999,
-    suggestedRecords: Number.MAX_SAFE_INTEGER,
-  },
-];
-
-export const RECORD_PLUS_TIERS: RecordTier[] = [
-  {
-    base: 'emergent_clearance',
-    name: 'Emergent + Clearance',
-    fit: 'Small organisations with real-time perimeter gateway enforcement.',
-    clearance: true,
-    yearly: 44000,
-    monthly: 4400,
-    includedRequests: 250000,
-    includedTokens: 500000000,
-    includedRegistryChecks: 250000,
-    overagePer1k: 0.35,
-    suggestedSystems: 1,
-    suggestedRecords: 250000,
-  },
-  {
-    base: 'practice_clearance',
-    name: 'Practice + Clearance',
-    fit: 'Growing organisations with full VLT and inline Clearance enforcement.',
-    clearance: true,
-    yearly: 83000,
-    monthly: 8300,
-    includedRequests: 1000000,
-    includedTokens: 2000000000,
-    includedRegistryChecks: 1000000,
-    overagePer1k: 0.25,
-    suggestedSystems: 2,
-    suggestedRecords: 1000000,
-  },
-  {
-    base: 'firm_clearance',
-    name: 'Firm + Clearance',
-    fit: 'Mid-market enforcement with gap analysis and forensic option.',
-    clearance: true,
-    yearly: 161000,
-    monthly: 16100,
-    includedRequests: 3500000,
-    includedTokens: 7000000000,
-    includedRegistryChecks: 3500000,
-    overagePer1k: 0.15,
-    suggestedSystems: 5,
-    suggestedRecords: 3500000,
-  },
-  {
-    base: 'enterprise_clearance',
-    name: 'Enterprise + Clearance',
-    fit: 'Enterprise enforcement with custom rule corpus and dedicated infrastructure option.',
-    clearance: true,
-    yearly: 300000,
-    monthly: 30000,
-    includedRequests: 10000000,
-    includedTokens: 20000000000,
-    includedRegistryChecks: 10000000,
-    overagePer1k: 0.08,
-    suggestedSystems: 15,
-    suggestedRecords: 10000000,
-  },
-  {
-    base: 'sovereign_clearance',
-    name: 'Sovereign + Clearance',
-    fit: 'Maximum sovereignty and real-time enforcement with Tribunal Orchestrate included.',
-    clearance: true,
-    yearly: 400000,
-    monthly: 40000,
-    includedRequests: null,
-    includedTokens: null,
-    includedRegistryChecks: null,
-    overagePer1k: null,
-    suggestedSystems: 999,
-    suggestedRecords: Number.MAX_SAFE_INTEGER,
-  },
-];
-
-export const ALL_TIERS: RecordTier[] = [
-  BUILDER_PLAN,
-  ...RECORD_TIERS,
-  ...RECORD_PLUS_TIERS,
-];
-
-export const TRIBUNAL_ADDON = {
-  base: 'tribunal',
-  name: 'Tribunal',
-  fit: 'Embedded runtime guard for autonomous agent loops.',
-  monthlyByBase: {
-    firm: 3500,
-    enterprise: 5000,
-    sovereign: 0,
-  } as Record<string, number>,
-  eligible: ['firm', 'enterprise', 'sovereign'],
-  included: ['sovereign'],
-};
-
-export function tribunalIncluded(base: string): boolean {
-  const normalizedBase = base.replace('_clearance', '');
-  return TRIBUNAL_ADDON.included.includes(normalizedBase);
-}
-
-export function tribunalPrice(interval: 'yearly' | 'monthly') {
-  const multiplier = interval === 'yearly' ? 10 : 1;
+// Monthly billing is the yearly price divided by twelve, rounded to the dollar.
+const tier = (
+  base: string,
+  name: string,
+  yearly: number,
+  fit: string,
+  interceptor: boolean,
+  suggestedSystems: number,
+  suggestedRecords: number,
+): RecordTier => {
+  const q = QUOTAS[base.replace(/-plus$/, '')]
   return {
-    code: planCode('tribunal_observe', interval),
-    amount: 3500 * multiplier,
-  };
+    base,
+    name,
+    yearly,
+    monthly: Math.round(yearly / 12),
+    fit,
+    interceptor,
+    suggestedSystems,
+    suggestedRecords,
+    includedRequests: q?.requests ?? null,
+    includedTokens: q?.tokens ?? null,
+    overagePer1k: q?.overagePer1k ?? null,
+  }
 }
+
+// RECORD — every customer starts here. Core exfct + VLT.
+export const RECORD_TIERS: RecordTier[] = [
+  tier('emergent', 'Emergent', 24000, 'Small organisations: a basic, tamper-evident audit trail.', false, 1, 250000),
+  tier('practice', 'Practice', 48000, 'Growing organisations: full VLT access.', false, 3, 1000000),
+  tier('firm', 'Firm', 96000, 'Mid-market: gap analysis for one regulation; forensic module available.', false, 5, 3500000),
+  tier('enterprise', 'Enterprise', 180000, 'Enterprise security: custom rule corpus for one vertical; dedicated infrastructure option.', false, 10, 10000000),
+  tier('sovereign', 'Sovereign', 250000, 'Maximum sovereignty: single-tenant isolation, air-gapped and on-premise options.', false, Infinity, Infinity),
+]
+
+// RECORD + CLEARANCE — the same tiers with inference-time enforcement added.
+export const RECORD_PLUS_TIERS: RecordTier[] = [
+  tier('emergent-plus', 'Emergent+', 44000, 'Entry enforcement: real-time checks for a small AI footprint.', true, 1, 250000),
+  tier('practice-plus', 'Practice+', 83000, 'Full enforcement on your primary AI systems.', true, 3, 1000000),
+  tier('firm-plus', 'Firm+', 161000, 'Mid-market enforcement with incident reconstruction; forensic module available.', true, 5, 3500000),
+  tier('enterprise-plus', 'Enterprise+', 300000, 'Enterprise enforcement: custom rule corpus, priority enforcement, dedicated infrastructure.', true, 10, 10000000),
+  tier('sovereign-plus', 'Sovereign+', 400000, 'Maximum sovereignty plus enforcement: air-gapped, on-premise enforcement engine.', true, Infinity, Infinity),
+]
+
+export const ALL_TIERS: RecordTier[] = [...RECORD_TIERS, ...RECORD_PLUS_TIERS]
+
+export const planCode = (base: string, interval: BillingInterval) => `${base}-${interval}`
+
+// Valid /commit plan codes (spec §II State Rules / §XIII.6).
+export const VALID_COMMIT_CODES = new Set<string>(
+  ALL_TIERS.flatMap((t) => [planCode(t.base, 'monthly'), planCode(t.base, 'yearly')])
+)
 
 export interface ResolvedPlan {
-  code: string;
-  base: string;
-  name: string;
-  amount: number;
-  interval: 'yearly' | 'monthly';
-  clearance: boolean;
+  code: string
+  base: string
+  name: string
+  interval: BillingInterval
+  amount: number
+  fit: string
+  interceptor: boolean
 }
 
-export function resolvePlan(code: string): ResolvedPlan | null {
-  for (const t of ALL_TIERS) {
-    if (planCode(t.base, 'monthly') === code) {
-      return {
-        code,
-        base: t.base,
-        name: t.name,
-        amount: t.monthly,
-        interval: 'monthly',
-        clearance: t.clearance,
-      };
-    }
-    if (planCode(t.base, 'yearly') === code) {
-      return {
-        code,
-        base: t.base,
-        name: t.name,
-        amount: t.yearly,
-        interval: 'yearly',
-        clearance: t.clearance,
-      };
-    }
-  }
-  return null;
-}
-
-export function tribunalOffer(
-  base: string,
-  interval: 'yearly' | 'monthly'
-): { code: string; amount: number } | null {
-  const normalizedBase = base.replace('_clearance', '');
-  const monthlyRate = TRIBUNAL_ADDON.monthlyByBase[normalizedBase];
-  if (monthlyRate === undefined) return null;
-  const multiplier = interval === 'yearly' ? 10 : 1;
+export function resolvePlan(code: string | null | undefined): ResolvedPlan | null {
+  if (!code || !VALID_COMMIT_CODES.has(code)) return null
+  const interval: BillingInterval = code.endsWith('-yearly') ? 'yearly' : 'monthly'
+  const base = code.replace(/-(monthly|yearly)$/, '')
+  const t = ALL_TIERS.find((x) => x.base === base)
+  if (!t) return null
   return {
-    code: planCode('tribunal_observe', interval),
-    amount: monthlyRate * multiplier,
-  };
+    code,
+    base,
+    name: t.name,
+    interval,
+    amount: interval === 'yearly' ? t.yearly : t.monthly,
+    fit: t.fit,
+    interceptor: t.interceptor,
+  }
 }
 
+// Tribunal: the agent-runtime layer. Sold as an add-on on Firm and Enterprise
+// plans (Record or Clearance), billed as its own Lago subscription
+// (tribunal-monthly / tribunal-yearly), and included with Sovereign.
+// Priced per month by tier (Firm / Enterprise); yearly is twelve months.
+export const TRIBUNAL_ADDON: {
+  base: 'tribunal'
+  name: string
+  fit: string
+  monthlyByBase: Readonly<Record<string, number>>
+  eligible: readonly string[]
+  included: readonly string[]
+} = {
+  base: 'tribunal',
+  name: 'Tribunal',
+  fit: 'Governs what your AI agents do: every tool call, data access and autonomous action is sealed into Record with its full causal chain.',
+  monthlyByBase: { firm: 3500, enterprise: 5000 },
+  eligible: ['firm', 'firm-plus', 'enterprise', 'enterprise-plus'],
+  included: ['sovereign', 'sovereign-plus'],
+}
+
+const tribunalMonthly = (base: string): number | null => TRIBUNAL_ADDON.monthlyByBase[base.replace(/-plus$/, '')] ?? null
+
+/** Lowest TRIBUNAL price ("from"), for listings that are not tied to one tier. */
+export function tribunalPrice(interval: BillingInterval): { code: string; amount: number } | null {
+  const m = Math.min(...Object.values(TRIBUNAL_ADDON.monthlyByBase))
+  if (!Number.isFinite(m)) return null
+  return { code: planCode(TRIBUNAL_ADDON.base, interval), amount: interval === 'yearly' ? m * 12 : m }
+}
+
+/** The add-on price for this base plan, or null when it cannot be added to it. */
+export function tribunalOffer(base: string, interval: BillingInterval): { code: string; amount: number } | null {
+  const m = TRIBUNAL_ADDON.eligible.includes(base) ? tribunalMonthly(base) : null
+  if (m === null) return null
+  return { code: planCode(TRIBUNAL_ADDON.base, interval), amount: interval === 'yearly' ? m * 12 : m }
+}
+
+/** Yearly-priced modules; `included` tiers get them at no charge. Monthly is yearly / 12. */
 export const MODULE_ADDONS = [
   {
     base: 'forensic',
-    name: 'Forensic Discovery Module',
+    name: 'Forensic Module',
     fit: 'Incident reconstruction and chain-of-custody tooling.',
-    monthly: 2000,
     yearly: 20000,
-    eligible: ['firm', 'enterprise', 'sovereign'],
-    included: ['enterprise', 'sovereign'],
+    eligible: ['firm', 'firm-plus'],
+    included: ['enterprise', 'enterprise-plus', 'sovereign', 'sovereign-plus'],
   },
   {
     base: 'dedicated-infra',
-    name: 'Dedicated Single-Tenant Infrastructure',
+    name: 'Dedicated Infrastructure',
     fit: 'Your Record service on infrastructure no other customer shares.',
-    monthly: 4500,
     yearly: 45000,
-    eligible: ['enterprise', 'sovereign'],
-    included: ['sovereign'],
+    eligible: ['enterprise', 'enterprise-plus'],
+    included: ['sovereign', 'sovereign-plus'],
   },
-  {
-    base: 'internal-branding',
-    name: 'Custom Internal Branding',
-    fit: 'Your internal domain and logo on the EXFCT portal and exports. Not for resale.',
-    monthly: 2000,
-    yearly: 20000,
-    eligible: ['practice', 'firm', 'enterprise', 'sovereign'],
-    included: [],
-  },
-];
+] as const
 
+/** Usage-priced terms that apply to every tier. */
 export const USAGE_TERMS = {
-  activeStorageOveragePerGbMonth: 5,
-  extendedRetentionPerMillionTokensYear: 0.005,
-  postTerminationEscrowPerGbYear: 5,
-  postTerminationEscrowMinYearly: 2500,
-  alertThresholdPercent: 80,
-  pauseThresholdPercent: 150,
-  gracePeriodDays: 30,
-  zeroDeletionPolicy: true,
-};
+  tokenOveragePer1m: 0.02,
+  retentionExtensionPer1mTokensPerYear: 0.005,
+  annualBucketEligible: ['enterprise', 'enterprise-plus', 'sovereign', 'sovereign-plus'],
+  warningPercent: 80,
+  suspensionPercent: 150,
+  suspensionGraceDays: 30,
+} as const
 
-export const CLEARANCE_ADDON = {
-  base: 'clearance',
-  name: 'Clearance',
-  fit: 'Real-time perimeter gateway enforcement.',
-  monthlyByBase: {
-    emergent: 2000,
-    practice: 3500,
-    firm: 6500,
-    enterprise: 12000,
-    sovereign: 15000,
-  } as Record<string, number>,
-};
+export const tribunalIncluded = (base: string) => TRIBUNAL_ADDON.included.includes(base)
 
-export function yearlyOf(monthly: number): number {
-  return monthly * 10;
+export const formatUSD = (n: number) => `$${n.toLocaleString('en-US')}`
+
+// Yearly-vs-monthly discount math (spec §III pricing). The `yearly` figure is the
+// discounted annual commitment; monthly billed 12× is the un-discounted baseline.
+export interface YearlyDiscount {
+  /** Effective per-month cost when billed yearly (yearly / 12). */
+  monthlyEquivalent: number
+  /** Total charged once per year. */
+  yearlyTotal: number
+  /** What 12 months at the monthly rate would cost (the baseline). */
+  monthlyAnnualized: number
+  /** Absolute dollars saved by choosing yearly over monthly. */
+  savings: number
+  /** Savings as a whole-number percentage of the monthly baseline. */
+  savingsPct: number
+}
+
+export function yearlyDiscount(tier: { monthly: number; yearly: number }): YearlyDiscount {
+  const monthlyAnnualized = tier.monthly * 12
+  const savings = Math.max(0, monthlyAnnualized - tier.yearly)
+  const savingsPct = monthlyAnnualized > 0 ? Math.round((savings / monthlyAnnualized) * 100) : 0
+  return {
+    monthlyEquivalent: Math.round(tier.yearly / 12),
+    yearlyTotal: tier.yearly,
+    monthlyAnnualized,
+    savings,
+    savingsPct,
+  }
 }

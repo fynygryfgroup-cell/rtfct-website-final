@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { ContextRule } from '@/components/standard'
 import type {
   BriefBlock,
   BriefCell,
@@ -155,7 +154,6 @@ export function BriefUseCaseSection({ useCase }: { useCase: BriefUseCase }): JSX
 export function BriefCtaSection({ cta }: { cta: BriefCta }): JSX.Element {
   return (
     <div className="rft-brief-inner">
-      <ContextRule className="mb-16" />
       <h2>{cta.heading}</h2>
       {cta.body.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>

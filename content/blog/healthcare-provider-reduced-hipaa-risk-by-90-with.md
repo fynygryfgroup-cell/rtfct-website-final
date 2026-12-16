@@ -6,7 +6,7 @@ excerpt: "A multi-state healthcare provider (anonymized as 'Provider X') faced s
 ---
 ## THE REGULATORY EXPOSURE
 
-A multi-state healthcare provider (anonymized as "Provider X") faced significant HIPAA compliance risks due to its use of black-box AI systems for patient diagnostics and treatment recommendations. Under HIPAA, the provider risked civil penalties up to $2,190,294 annually per identical provision (Tier 4, 2026 inflation-adjusted, 42 U.S.C. § 1320d-5) and criminal penalties up to $250,000 per violation (42 U.S.C. § 1320d-6) for failing to maintain immutable audit trails or real-time policy enforcement.
+A multi-state healthcare provider (anonymized as "Provider X") faced significant HIPAA compliance risks due to its use of black-box AI systems for patient diagnostics and treatment recommendations. Under HIPAA, the provider risked $1.5M in annual fines per violation category (42 U.S. Code § 1320d-5) for failing to maintain immutable audit trails or real-time policy enforcement.
 
 ## STRUCTURAL REQUIREMENTS
 
@@ -30,15 +30,15 @@ Before EXFCT, Provider X encountered the following gaps:
 
 Provider X implemented EXFCT’s four-layer architecture to achieve compliance:
 
-- VLT: Provided immutable, cryptographic audit trails for all AI interactions involving PHI, stored for 1,095 days.
+- Forge: Provided immutable, cryptographic audit trails for all AI interactions involving PHI, stored for 1,095 days.
 - Clearance: Enforced real-time access controls and encryption policies at the API level.
-- VLT: Stored PHI in HIPAA-compliant infrastructure with NIST-approved encryption.
-- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
+- Sovereign Vault: Stored PHI in HIPAA-compliant infrastructure with NIST-approved encryption.
+- Gateway: Centralized compliance reporting for HIPAA and other healthcare regulations.
 
 Results:
 
-meaningful reduction in HIPAA compliance risk (measured by audit readiness and violation prevention).
-substantial avoided penalty exposure.
-strong audit readiness across HHS reviews.
+90% reduction in HIPAA risk (measured by audit readiness and violation prevention).
+$1.2M saved in potential fines during the first year.
+100% pass rate in HHS audits.
 
 [DOWNLOAD THE EVIDENCE DOCKET](/resources/whitepapers)

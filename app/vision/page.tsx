@@ -1,8 +1,8 @@
 import { PageBanner } from '@/components/templates'
 import type { Metadata } from 'next'
-import FutureOfRtfct from '@/components/marketing/FutureOfRtfct'
+import FutureOfExfct from '@/components/marketing/FutureOfExfct'
 import PricingCta from '@/components/marketing/PricingCta'
-import WhatIsRtfct from '@/components/marketing/WhatIsRtfct'
+import WhatIsExfct from '@/components/marketing/WhatIsExfct'
 
 export const metadata: Metadata = {
   title: 'Vision — What EXFCT Is and What It Will Become — EXFCT',
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function VisionPage() {
   return (
     <main className="bg-[#050505] text-white font-montserrat min-h-full">
-      <PageBanner size="section" eyebrow={"Vision"} title={"What EXFCT is, and what it will become"} />
+      <PageBanner size="sub" eyebrow={"Vision"} title={"What EXFCT is, and what it will become"} />
       <section className="px-8 lg:px-20 pt-16 pb-10 max-w-5xl">
         
         
@@ -24,8 +24,8 @@ export default function VisionPage() {
         </p>
       </section>
 
-      <WhatIsRtfct />
-      <FutureOfRtfct />
+      <WhatIsExfct />
+      <FutureOfExfct />
 
       <PricingCta
         heading="Every tier carries the whole standard. Choose the volume."

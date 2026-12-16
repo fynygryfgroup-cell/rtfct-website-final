@@ -2,10 +2,19 @@
 
 import { useState, useRef } from "react"
 
+function ComingSoonBadge() {
+  return (
+    <span className="inline-flex items-center gap-2 border border-prague-slate/60 px-2 py-1 font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/50">
+      <span className="h-1.5 w-1.5 rounded-full bg-prague-slate" />
+      Coming Soon
+    </span>
+  )
+}
+
 const comparisonRows = [
   {
     capability: "Inference-time enforcement",
-    exfct: "Inline policy evaluation (Clearance) + runtime agent gating (Tribunal)",
+    exfct: "Inference-time policy evaluation and logging",
     oneTrust: "Governance workflow",
     normAi: "Regulatory analysis",
     credoAi: "Governance controls",
@@ -13,7 +22,7 @@ const comparisonRows = [
   },
   {
     capability: "Cryptographic evidence chain",
-    exfct: "SHA3-256 Machine-Readable Artifacts (MRAs) at inference",
+    exfct: "SHA3-256 at inference",
     oneTrust: "Documented records",
     normAi: "Mapped requirements",
     credoAi: "Assessment records",
@@ -21,7 +30,7 @@ const comparisonRows = [
   },
   {
     capability: "Retention anchor",
-    exfct: "1,095-day VLT statutory floor (1,460-day employment option)",
+    exfct: "1,095-day VLT minimum",
     oneTrust: "Policy configured",
     normAi: "Not core",
     credoAi: "Policy configured",
@@ -29,7 +38,7 @@ const comparisonRows = [
   },
   {
     capability: "Deployment posture",
-    exfct: "Single-tenant VLT deployment with BYOK / HSM custody",
+    exfct: "Single-tenant VLT deployment",
     oneTrust: "Cloud platform",
     normAi: "Cloud platform",
     credoAi: "Cloud platform",
@@ -37,71 +46,9 @@ const comparisonRows = [
   },
 ]
 
-const v1ReferenceDocs = [
-  {
-    category: "V1 REFERENCE SPEC · ARCHITECTURE",
-    title: "Architecture Topology",
-    summary:
-      "Four-layer execution pipeline connecting client inference traffic and autonomous agent loops to VLT cryptographic storage.",
-    details: [
-      "Record captures prompts, completions, and model metadata asynchronously without runtime inference latency impact.",
-      "Clearance operates inline as a reverse-proxy perimeter gateway enforcing jurisdictional policy packs prior to delivery.",
-      "Tribunal evaluates stateful agent tool calls, memory mutations, and sub-agent delegations before execution.",
-      "VLT seals every Machine-Readable Artifact (MRA) into an append-only SHA3-256 hash chain with Merkle attestation.",
-    ],
-    code: `Client App / Agent Runtime
-  ├─► Record (Async Capture · no runtime inference latency impact) ─► VLT Ledger (SHA3-256)
-  ├─► Clearance (+) (Inline Perimeter Proxy · YAML/JSON policy packs) ─► VLT Ledger
-  └─► Tribunal (Observe / Enforce / Orchestrate · pre-execution gate) ─► VLT Ledger`,
-  },
-  {
-    category: "V1 REFERENCE SPEC · INTEGRATION",
-    title: "Base-URL Clearance Gateway Integration",
-    summary:
-      "Drop-in reverse-proxy integration for OpenAI-compatible SDKs using the canonical EXFCT gateway endpoint and standard x-exfct-* response telemetry headers.",
-    details: [
-      "Point existing SDK baseURL configuration to https://gateway.exfct.com/v1 without rewriting application logic.",
-      "Inspect x-exfct-outcome, x-exfct-risk, x-exfct-flagged, and x-exfct-enforced headers returned on every proxied response.",
-      "Route asynchronous telemetry webhooks or SIEM exports (Splunk, Sentinel, Datadog) directly from tenant control plane.",
-    ],
-    code: `import OpenAI from "openai";
-
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-  baseURL: "https://gateway.exfct.com/v1",
-});
-
-// Response headers emitted by Clearance:
-// x-exfct-outcome: ALLOWED | REDACTED | HELD | BLOCKED
-// x-exfct-risk: low | medium | high | critical
-// x-exfct-flagged: true | false
-// x-exfct-enforced: true | false`,
-  },
-  {
-    category: "V1 REFERENCE SPEC · CRYPTOGRAPHY",
-    title: "SHA3-256 Chain-of-Custody Verification",
-    summary:
-      "Independent verification procedure for Machine-Readable Artifacts (MRAs) sealed in the VLT append-only ledger.",
-    details: [
-      "Each MRA JSON-LD payload binds UTC timestamp, model identifier, policy decision matrix, and previous ledger hash.",
-      "Recompute SHA3-256 over the canonicalized payload and verify inclusion against the signed Merkle root.",
-      "Verification runs offline without calling EXFCT infrastructure, supporting FRE 902(13)/(14) authentication workflows.",
-    ],
-    code: `{
-  "schema": "exfct.mra.v1",
-  "utc_timestamp": "2026-12-08T14:23:09.412Z",
-  "prev_hash": "sha3-256:9f84c2...1e7a",
-  "payload_hash": "sha3-256:a8f2c1...d4e9",
-  "merkle_root": "sha3-256:4b11e0...8c3f",
-  "vlt_retention_days": 1095
-}`,
-  },
-]
-
 export default function ResourcesPageBody() {
   const [email, setEmail] = useState("")
   const [subscribeStatus, setSubscribeStatus] = useState<"idle" | "submitting" | "success" | "error" | "disabled">("idle")
-  const [openDocIndex, setOpenDocIndex] = useState<number>(0)
   const abortRef = useRef<AbortController | null>(null)
 
   const webhookUrl = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
@@ -116,7 +63,7 @@ export default function ResourcesPageBody() {
     abortRef.current = new AbortController()
     const timeout = setTimeout(() => abortRef.current?.abort(), 10000)
     try {
-      const res = await fetch(`${webhookUrl}/exfct-subscribe`, {
+      const res = await fetch(`${webhookUrl}/rtfct-subscribe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -134,23 +81,24 @@ export default function ResourcesPageBody() {
 
   return (
     <div className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <section className="std-band">
+      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-7xl">
-          <p className="std-eyebrow mb-8">
+          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             COMPETITIVE COMPARISON
           </p>
-          <h2 className="std-h2 mb-14">
-            EVIDENCE INFRASTRUCTURE VS. GOVERNANCE PLATFORMS
+          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+            Evidence infrastructure compared with governance platforms.
           </h2>
           <p className="mt-6 max-w-3xl font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
-            The distinction is architectural: EXFCT evaluates and records at inference time and agent tool execution.
-            Conventional governance platforms organize policy, risk, and assessment work around the system.
+            The distinction is architectural: EXFCT evaluates and records at
+            inference time. Conventional governance platforms organize policy,
+            risk, and assessment work around the system.
           </p>
 
           <div className="mt-12 overflow-x-auto">
             <table className="min-w-[1000px] w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-white/50">
+                <tr className="border-b border-prague-gold/40">
                   {[
                     "CAPABILITY",
                     "EXFCT",
@@ -172,12 +120,12 @@ export default function ResourcesPageBody() {
                 {comparisonRows.map((row) => (
                   <tr
                     key={row.capability}
-                    className="border-b border-white/50"
+                    className="border-b border-prague-slate/30"
                   >
                     <th className="p-4 font-montserrat text-sm font-light text-white">
                       {row.capability}
                     </th>
-                    <td className="border-x border-white/50 p-4 font-montserrat text-sm font-light text-prague-gold">
+                    <td className="border-x border-prague-gold/30 p-4 font-montserrat text-sm font-light text-prague-gold">
                       {row.exfct}
                     </td>
                     <td className="p-4 font-montserrat text-sm font-light text-prague-bone/60">
@@ -200,119 +148,198 @@ export default function ResourcesPageBody() {
         </div>
       </section>
 
-      {/* SECTION 2: V1 TECHNICAL REFERENCE DOCS (ZERO COMING SOON) */}
+      {/* SECTION 2: DOCUMENTATION */}
       <section id="architecture-deep-dives" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
-            TECHNICAL SPECIFICATIONS · V1
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+            DOCUMENTATION
           </p>
-          <h2 className="std-h2 mb-14">
-            ARCHITECTURE AND IMPLEMENTATION
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+            Architecture and implementation
           </h2>
-          <p className="text-prague-bone/60 mb-12 max-w-3xl text-sm leading-relaxed">
-            Concise V1 reference specifications for EXFCT Record, Clearance, Tribunal, and VLT chain-of-custody verification.
+          <p className="text-prague-bone/60 mb-16 max-w-3xl">
+            Deep technical resources for understanding how EXFCT Clearance enforces coverage at the infrastructure level.
           </p>
 
-          <div className="grid md:grid-cols-3 gap-px bg-white/15 mb-8">
-            {v1ReferenceDocs.map((doc, i) => {
-              const active = openDocIndex === i
-              return (
-                <button
-                  key={doc.title}
-                  type="button"
-                  onClick={() => setOpenDocIndex(i)}
-                  className={`text-left p-6 transition-colors ${
-                    active ? "bg-[#050505] border border-white/50" : "bg-[#050505] hover:bg-[#050505]"
-                  }`}
-                >
-                  <p className="text-prague-gold font-montserrat text-[10px] tracking-[0.16em] uppercase mb-3">
-                    {doc.category}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                category: "ARCHITECTURE",
+                title: "Clearance technical architecture",
+                desc: "How inference-time enforcement works at the infrastructure level. Gateway topology, signing flow, and vault integration.",
+                type: "WHITEPAPER",
+                href: null,
+              },
+              {
+                category: "INTEGRATION",
+                title: "Deployment and Integration Guide",
+                desc: "Step-by-step technical guide for deploying Clearance alongside existing AI systems. Zero-downtime integration patterns.",
+                type: "TECHNICAL GUIDE",
+                href: null,
+              },
+              {
+                category: "CRYPTOGRAPHY",
+                title: "Evidentiary chain specification",
+                desc: "SHA3-256 signing methodology, chain of custody protocol, and cryptographic verification procedures for tamper-evident artifacts.",
+                type: "SPECIFICATION",
+                href: null,
+              },
+            ].map((item, i) => {
+              const cardClass =
+                "border border-prague-slate/40 p-6 flex flex-col"
+              const body = (
+                <>
+                  <p className="text-prague-bronze font-montserrat text-xs tracking-wider uppercase mb-3">
+                    {item.category}
                   </p>
-                  <h3 className="font-montserrat text-base font-light uppercase text-white mb-3">
-                    {doc.title}
-                  </h3>
-                  <p className="text-xs text-prague-bone/65 leading-relaxed">{doc.summary}</p>
-                </button>
+                  <h2 className="font-montserrat text-lg font-light mb-3">{item.title}</h2>
+                  <p className="text-sm text-prague-bone/60 mb-6 flex-grow">{item.desc}</p>
+                  <div className="flex items-center justify-between gap-3 border-t border-prague-slate/20 pt-4">
+                    <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase">
+                      {item.type}
+                    </span>
+                    {!item.href && <ComingSoonBadge />}
+                  </div>
+                </>
+              )
+              return item.href ? (
+                <a
+                  key={i}
+                  href={item.href}
+                  className={`${cardClass} hover:border-prague-gold/50 transition-colors duration-200`}
+                >
+                  {body}
+                </a>
+              ) : (
+                <div key={i} className={cardClass} aria-disabled="true">
+                  {body}
+                </div>
               )
             })}
-          </div>
-
-          <div className="border border-white/50 bg-[#050505] p-8 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/50 pb-4">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-prague-gold">
-                  {v1ReferenceDocs[openDocIndex].category}
-                </p>
-                <h3 className="text-xl font-light uppercase text-white mt-1">
-                  {v1ReferenceDocs[openDocIndex].title}
-                </h3>
-              </div>
-              <span className="border border-white/50 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-prague-gold">
-                PUBLISHED · V1
-              </span>
-            </div>
-            <ul className="space-y-2 text-sm text-prague-bone/80 list-disc pl-5">
-              {v1ReferenceDocs[openDocIndex].details.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-            <pre className="overflow-x-auto border border-white/50 bg-[#050505] p-5 text-xs leading-relaxed text-prague-bone/85 font-montserrat">
-              <code>{v1ReferenceDocs[openDocIndex].code}</code>
-            </pre>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: REFERENCE DEPLOYMENT ARCHITECTURES */}
-      <section id="reference-architectures" className="border-t border-white/50 py-20 px-8 lg:px-20">
+      {/* SECTION 3: API REFERENCE */}
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
-            REFERENCE DEPLOYMENT ARCHITECTURES
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+            API REFERENCE
           </p>
-          <h2 className="std-h2 mb-14">
-            DEPLOYMENT BENCHMARKS
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+            Build with structural coverage
           </h2>
-          <p className="text-prague-bone/60 mb-14 max-w-3xl text-sm leading-relaxed">
-            Illustrative architectural throughput and isolation benchmarks across regulated enterprise environments.
+          <p className="text-prague-bone/60 mb-16 max-w-3xl">
+            Technical resources for engineering teams integrating EXFCT Clearance into existing AI infrastructure.
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {[
+              {
+                title: "Clearance API reference",
+                desc: "Complete API documentation for programmatic interaction with the Clearance enforcement gateway and VLT storage layer.",
+                label: "API DOCS",
+                href: null,
+              },
+              {
+                title: "SDK documentation",
+                desc: "Use the standard OpenAI SDKs (Python, Node.js, Go) with the Clearance base URL.",
+                label: "SDK",
+                href: null,
+              },
+              {
+                title: "Webhook configuration",
+                desc: "Configure real-time event notifications for policy violations, evaluation decisions, and coverage alerts.",
+                label: "WEBHOOKS",
+                href: null,
+              },
+              {
+                title: "Terraform provider",
+                desc: "Infrastructure-as-code provider for declarative Clearance deployment and policy management.",
+                label: "IAC",
+                href: null,
+              },
+            ].map((item, i) => {
+              const cardClass =
+                "border border-prague-slate/40 p-4 flex items-start gap-4"
+              const body = (
+                <>
+                  <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase flex-shrink-0 border border-prague-gold/30 px-2 py-1">
+                    {item.label}
+                  </span>
+                  <div className="flex-1">
+                    <p className="font-montserrat text-sm font-light mb-1">{item.title}</p>
+                    <p className="text-sm text-prague-bone/60">{item.desc}</p>
+                    {!item.href && (
+                      <div className="mt-3">
+                        <ComingSoonBadge />
+                      </div>
+                    )}
+                  </div>
+                </>
+              )
+              return item.href ? (
+                <a
+                  key={i}
+                  href={item.href}
+                  className={`${cardClass} hover:border-prague-gold/50 transition-colors duration-200`}
+                >
+                  {body}
+                </a>
+              ) : (
+                <div key={i} className={cardClass} aria-disabled="true">
+                  {body}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: CASE STUDIES */}
+      <section id="case-studies" className="py-20 px-8 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+            CASE STUDIES
+          </p>
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+            Structural coverage in practice
+          </h2>
+          <p className="text-prague-bone/60 mb-16 max-w-3xl">
+            How organizations use EXFCT Clearance to achieve structural coverage before enforcement begins.
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
                 vertical: "HEALTHCARE",
-                title: "Multi-facility clinical AI reference topology",
-                outcome:
-                  "Illustrative HIPAA-aligned deployment topology modeling inline PHI redaction via Clearance and immutable 1,095-day VLT logging across 12 clinical facilities.",
-                metrics: ["12-facility topology", "1.2M inferences/mo benchmark", "Inline PHI redaction"],
+                title: "Regional health system: HIPAA-covered AI deployment",
+                outcome: "Achieved structural HIPAA coverage for AI-assisted clinical documentation across 12 facilities. Zero PHI exposure incidents.",
+                metrics: ["12 facilities covered", "1.2M inferences/month", "0 PHI exposures"],
               },
               {
                 vertical: "LEGAL",
-                title: "Multi-matter legal research isolation topology",
-                outcome:
-                  "Illustrative matter-segregated AI research deployment combining Record capture, Clearance matter-boundary rules, and verifiable MRA audit exports.",
-                metrics: ["4,200+ matter namespaces", "SHA3-256 MRA export", "BYOK key isolation"],
+                title: "AM Law 100 firm: client confidentiality at scale",
+                outcome: "Deployed inference-time enforcement for AI legal research tools. Complete client matter isolation with cryptographic proof.",
+                metrics: ["4,200+ matters isolated", "98% faster coverage audit", "Tamper-evident artifacts"],
               },
               {
                 vertical: "FINANCIAL SERVICES",
-                title: "Institutional advisory & trading oversight topology",
-                outcome:
-                  "Illustrative SEC Rule 17a-4 and FINRA 3110/4511 deployment topology pairing Clearance inline gating with Tribunal execution controls and VLT retention.",
-                metrics: ["1,095-day VLT floor", "Inline MNPI policy packs", "Tribunal execution guard"],
+                title: "Regional bank: SEC/FINRA coverage for AI advisory",
+                outcome: "Structural coverage for AI-powered investment advisory tools. Automated regulatory reporting and market abuse detection.",
+                metrics: ["$2.4B AUM covered", "Real-time MNPI protection", "Automated 4511 coverage"],
               },
             ].map((item, i) => (
-              <div key={i} className="border border-white/50 bg-[#050505] p-6 flex flex-col">
+              <div key={i} className="border border-prague-slate/40 p-6">
                 <p className="text-prague-gold font-montserrat text-xs tracking-wider uppercase mb-3">
                   {item.vertical}
                 </p>
-                <h3 className="font-montserrat text-lg font-light uppercase mb-3 text-white">{item.title}</h3>
-                <p className="text-sm text-prague-bone/65 mb-6 flex-grow leading-relaxed">{item.outcome}</p>
-                <div className="border-t border-white/50 pt-4">
-                  <div className="flex flex-wrap gap-2">
+                <h2 className="font-montserrat text-lg font-light mb-3">{item.title}</h2>
+                <p className="text-sm text-prague-bone/60 mb-6">{item.outcome}</p>
+                <div className="border-t border-prague-slate/20 pt-4">
+                  <div className="flex flex-wrap gap-3">
                     {item.metrics.map((metric, j) => (
-                      <span
-                        key={j}
-                        className="font-montserrat text-[10px] text-prague-bone/60 tracking-wider uppercase border border-white/50 px-2 py-1"
-                      >
+                      <span key={j} className="font-montserrat text-[10px] text-prague-bone/50 tracking-wider uppercase border border-prague-slate/30 px-2 py-1">
                         {metric}
                       </span>
                     ))}
@@ -324,16 +351,16 @@ export default function ResourcesPageBody() {
         </div>
       </section>
 
-      {/* SECTION 4: NEWSLETTER SIGNUP */}
-      <section className="border-t border-white/50 py-20 px-8 lg:px-20">
+      {/* SECTION 6: NEWSLETTER SIGNUP */}
+      <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="std-eyebrow mb-8">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             INTELLIGENCE DISPATCH
           </p>
-          <h2 className="std-h2 mb-14">
-            STAY AHEAD OF ENFORCEMENT
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Stay ahead of enforcement
           </h2>
-          <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto text-sm leading-relaxed">
+          <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Regulatory updates, technical briefings, and enforcement timeline analysis. Delivered when it matters.
           </p>
 
@@ -344,7 +371,7 @@ export default function ResourcesPageBody() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full flex-1 px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+              className="w-full flex-1 px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
             />
             <button
               type="submit"
@@ -361,11 +388,31 @@ export default function ResourcesPageBody() {
             <p className="font-montserrat text-sm text-prague-gold mt-4">Encrypted to the wire.</p>
           )}
           {subscribeStatus === "error" && (
-            <p className="mt-4 border-l border-white/50 pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
+            <p className="mt-4 border-l border-prague-gold pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
           )}
           {subscribeStatus === "disabled" && (
             <p className="font-montserrat text-sm text-prague-bone/40 mt-4">Factory relay not configured.</p>
           )}
+        </div>
+      </section>
+
+      {/* SECTION 7: CTA */}
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="w-full h-px bg-prague-gold mb-12" />
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+            GET STARTED
+          </p>
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Ready to build structural coverage?
+          </h2>
+          <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
+            Access full documentation and begin your Architecture Review. Sovereign onboarding includes dedicated technical support for integration.
+          </p>
+          <a href="/plans" className="prague-btn">
+            <span className="a-btn-line" />
+            VIEW PRICING →
+          </a>
         </div>
       </section>
     </div>

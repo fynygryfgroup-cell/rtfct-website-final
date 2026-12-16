@@ -21,7 +21,7 @@ The result? **A compliance puzzle with no clear solution.** Most global firms ei
 
 EXFCT is the **only platform** designed for **global legal compliance**. Here’s how we do it:
 
-**VLT** lets you **store client data in region-specific infrastructure** (US, EU, APAC), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so you can show you’re meeting **eDiscovery rules, GDPR, or privilege requirements**. And **VLT**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you practice**.
+**Sovereign Vault** lets you **store client data in region-specific infrastructure** (US, EU, APAC), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so you can show you’re meeting **eDiscovery rules, GDPR, or privilege requirements**. And **Forge**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you practice**.
 
 No more **juggling** multiple systems. No more **hoping** you’re covered. With EXFCT, you **know**.
 

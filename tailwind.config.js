@@ -7,7 +7,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // RTFCT.NET definitive palette (July 2026). Prague tokens are remapped
+        // EXFCT.COM definitive palette (July 2026). Prague tokens are remapped
         // onto this palette so legacy `prague-*` utilities inherit it globally.
         institutional: "#1A1A1A",
         gold: "#C9A227",
@@ -15,9 +15,9 @@ module.exports = {
         "bronze-deep": "#C9A227",
         // Spec palette tokens.
         void: "#050505",
-        "rtfct-gold": "#C9A227",
-        "rtfct-orange": "#CC5500",
-        "rtfct-lime": "#8AFF00",
+        "exfct-gold": "#C9A227",
+        "exfct-orange": "#CC5500",
+        "exfct-lime": "#8AFF00",
         "warm-white": "#F0F0F0",
         "card-ink": "#0A0A1A",
         hairline: "#1A1A1A",

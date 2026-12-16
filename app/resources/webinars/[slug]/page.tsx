@@ -49,7 +49,7 @@ export default async function WebinarPage({ params }: PageProps) {
       <div className="px-8 pb-24 lg:px-20">
         <div className="max-w-4xl">
           {webinar.videoUrl ? (
-            <div className="aspect-video w-full border border-white/50">
+            <div className="aspect-video w-full border border-white/15">
               <iframe
                 src={webinar.videoUrl}
                 title={webinar.title}
@@ -59,7 +59,7 @@ export default async function WebinarPage({ params }: PageProps) {
               />
             </div>
           ) : (
-            <div className="flex aspect-video w-full flex-col items-center justify-center border border-white/50 bg-[#050505] px-6 text-center">
+            <div className="flex aspect-video w-full flex-col items-center justify-center border border-white/15 bg-[#0A0A1A] px-6 text-center">
               <p className="text-[10px] font-light uppercase tracking-[0.25em] text-[#CC5500]">Video in production</p>
               <p className="mt-4 max-w-md text-sm font-normal leading-relaxed text-white/50">
                 The recorded session is being produced. The full slide script is published below and the deck is
@@ -73,12 +73,12 @@ export default async function WebinarPage({ params }: PageProps) {
           </div>
 
           <section className="mt-12">
-            <h2 className="mb-6 border-t border-white/50 pt-6 text-sm font-light uppercase tracking-[0.18em] text-[#C9A227]">
+            <h2 className="mb-6 border-t border-[#C9A227]/35 pt-6 text-sm font-light uppercase tracking-[0.18em] text-[#C9A227]">
               Slide script
             </h2>
-            <div className="border-t border-white/50">
+            <div className="border-t border-white/15">
               {webinar.slides.map((slide) => (
-                <details key={slide.number} className="group border-b border-white/50">
+                <details key={slide.number} className="group border-b border-white/15">
                   <summary className="flex cursor-pointer list-none items-center gap-4 py-4 text-left">
                     <span className="text-[10px] font-light uppercase tracking-[0.2em] text-white/35">
                       {slide.number}

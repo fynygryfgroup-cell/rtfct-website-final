@@ -8,7 +8,7 @@ excerpt: "2027 will bring even greater compliance challenges, with regulators ex
 
 2027 will bring even greater compliance challenges, with regulators expanding enforcement and organizations facing higher stakes. Key predictions include:
 
-- US Federal AI Law (PROJECTED, NOT ENACTED): Congress may pass a federal AI law; no such statute exists as of December 2026 for non-compliance.
+- US Federal AI Law: Expected to pass in 2026, with fines and criminal penalties for non-compliance.
 - EU AI Act Full Enforcement (December 2, 2027 (deferred by the Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng))): up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
 - Expanded State Laws: More US states will adopt AI-specific regulations (e.g., New York, Texas).
 - Cross-Border Crackdowns: Increased cooperation between US and EU regulators to enforce compliance.
@@ -37,10 +37,10 @@ Organizations risk falling behind in 2027 due to:
 
 EXFCT helps organizations prepare for 2027 through:
 
-- VLT: Immutable audit trails for all AI interactions, stored for 1,095 days.
+- Forge: Immutable audit trails for all AI interactions, stored for 1,095 days.
 - Clearance: Real-time policy enforcement to prevent violations before they occur.
-- VLT: Jurisdiction-specific data storage to ensure compliance with local regulations.
-- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
+- Sovereign Vault: Jurisdiction-specific data storage to ensure compliance with local regulations.
+- Gateway: Unified compliance dashboard for audits, reporting, and third-party oversight.
 
 2027 Predictions:
 

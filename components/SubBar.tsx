@@ -1,7 +1,4 @@
-'use client';
-
-import { SevenStageMenuBar } from "@/components/SevenStageMenuBar";
-import React, { Fragment } from 'react'
+"use client"
 import { usePathname } from 'next/navigation'
 import { FRAME, HAIRLINE } from '@/lib/frame'
 import { useHomeView } from './HomeViewContext'
@@ -23,18 +20,10 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
       <nav className="rft-subbar" aria-label="System control">
         {/* Left: the MegaMenu trigger alone, so the panel below can hang off its
             left edge. */}
-        <div className="rft-subbar-left" style={{ display: 'flex', alignItems: 'center' }}>
+        <div className="rft-subbar-left">
           <button type="button" onClick={onConsoleOpen} className="rft-console-trigger" aria-label="Open menu">
             <span className="rft-console-hamburger" aria-hidden="true">☰</span>
             <span>MENU</span>
-          
-          {(pathname === '/plans' || pathname === '/plans/capabilities') && (
-            <SevenStageMenuBar
-              mode="site"
-              hairlineColor={HAIRLINE}
-              activeStage={pathname === '/plans/capabilities' ? 'capabilities' : 'foundation'}
-            />
-          )}
           </button>
         </div>
 

@@ -1,19 +1,17 @@
 import { render, screen } from '@testing-library/react'
-import ProductRtfctPage from '@/app/product/exfct/page'
+import ProductExfctPage from '@/app/product/exfct/page'
 import HowToPortalPage from '@/app/how-to/portal/page'
 
 describe('Product dossier', () => {
   it('renders the dossier structure without navigation links', () => {
-    const { container } = render(<ProductRtfctPage />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/rtfct: The Attestation/i)
+    const { container } = render(<ProductExfctPage />)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/exfct: The Attestation/i)
     expect(screen.getByText('Machine-Readable Artifact')).toBeInTheDocument()
     for (const heading of ['What It Is', 'Overview', 'Evidentiary Use Cases']) {
       expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
     }
     expect(screen.getByText('Self-Verifying Structure')).toBeInTheDocument()
-    const links = Array.from(container.querySelectorAll('a'))
-    expect(links.filter((a) => !a.closest('.replay-container'))).toHaveLength(0)
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/contact', '/plans'])
+    expect(container.querySelectorAll('a')).toHaveLength(0)
   })
 })
 

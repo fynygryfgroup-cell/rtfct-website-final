@@ -73,7 +73,7 @@ export default function GlobalSidebar({ collapsed, onToggle }: GlobalSidebarProp
   return (
     <>
       {/* Desktop Left Frame — fixed 240px */}
-      <aside className="hidden md:flex flex-col fixed top-top-frame left-0 bottom-bottom-frame w-left-frame z-40 bg-prague-slate/20 border-r border-white/50">
+      <aside className="hidden md:flex flex-col fixed top-top-frame left-0 bottom-bottom-frame w-left-frame z-40 bg-prague-slate/20 border-r border-prague-slate/30">
         <div className="flex flex-col h-full pt-6">
           {navContent}
           <div className="mx-4 mb-4 h-[1px] bg-prague-slate/25" />
@@ -93,7 +93,7 @@ export default function GlobalSidebar({ collapsed, onToggle }: GlobalSidebarProp
       {mobileOpen && (
         <div className="md:hidden fixed inset-0 z-[55]">
           <div className="absolute inset-0 bg-prague-obsidian/80" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute top-top-frame left-0 bottom-0 w-left-frame bg-prague-slate/95 border-r border-white/50 overflow-y-auto">
+          <aside className="absolute top-top-frame left-0 bottom-0 w-left-frame bg-prague-slate/95 border-r border-prague-slate/30 overflow-y-auto">
             <div className="flex flex-col h-full pt-6">
               {navContent}
             </div>

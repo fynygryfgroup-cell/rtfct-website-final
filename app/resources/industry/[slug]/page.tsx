@@ -46,7 +46,7 @@ export default async function IndustryVerticalPage({ params }: PageProps) {
           {vertical.regions.length > 0 ? (
             <RegionToggle regions={vertical.regions} />
           ) : (
-            <div className="border border-white/50 bg-[#050505] p-8">
+            <div className="border border-white/15 bg-[#0A0A1A] p-8">
               <p className="mb-4 text-[10px] font-light uppercase tracking-[0.25em] text-[#CC5500]">Coming Soon</p>
               <p className="max-w-2xl text-sm font-normal leading-relaxed text-white/60">
                 The {vertical.name.toLowerCase()} briefing is in preparation. The whitepaper library covers the

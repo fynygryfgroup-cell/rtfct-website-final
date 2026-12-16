@@ -7,7 +7,7 @@ const NEXTCLOUD_FORM_URL =
   "https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"
 
 // Same-origin proxy — forwards server-side to the n8n Factory Relay
-// (exfct-vanguard). Avoids mixed-content / CSP `connect-src` blocking (RFT-95).
+// (rtfct-vanguard). Avoids mixed-content / CSP `connect-src` blocking (RFT-95).
 const PROXY_URL = "/api/webhook-proxy"
 
 // Tertiary fallback inbox when both the proxy and the secure form are
@@ -201,7 +201,7 @@ export default function VanguardPage() {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               { num: "07", label: "FOUNDING SEATS", desc: "Maximum of seven General Counsels and CISOs. Each seat represents one organization. No more will be added." },
-              { num: "SV", label: "VLT REQUIRED", desc: "Vanguard membership requires the Sovereign tier. This ensures dedicated infrastructure and the highest level of isolation." },
+              { num: "SV", label: "SOVEREIGN VAULT REQUIRED", desc: "Vanguard membership requires the Sovereign tier. This ensures dedicated infrastructure and the highest level of isolation." },
               { num: "00", label: "NO ADDITIONAL COST", desc: "Vanguard membership is included with Sovereign. There are no additional fees, no premium pricing, no upsells." },
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">

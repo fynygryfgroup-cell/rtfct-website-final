@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
-import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "European Union — The EU AI Act: Global Standard-Setter | EXFCT",
@@ -118,17 +117,17 @@ export default function JurisdictionsEuropeanUnionPage() {
       </section>
 
       {/* Implementation Timeline */}
-      <section className="std-band">
+      <section className="px-8 lg:px-20 py-24">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
             Phased Implementation
           </p>
-          <h2 className="std-h2 mb-14 text-center">
+          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
             EU AI Act Timeline
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
             {IMPLEMENTATION_TIMELINE.map((phase) => (
-              <article key={phase.phase} className="border border-white/50 p-8 flex flex-col">
+              <article key={phase.phase} className="border border-white/10 p-8 flex flex-col">
                 <p className="text-xs font-light tracking-[0.18em] uppercase mb-4 text-white/60">
                   {phase.date}
                 </p>
@@ -144,17 +143,17 @@ export default function JurisdictionsEuropeanUnionPage() {
       </section>
 
       {/* High-Risk Systems */}
-      <section className="std-band">
+      <section className="px-8 lg:px-20 py-24 bg-black/20">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
             Annex III
           </p>
-          <h2 className="std-h2 mb-14 text-center">
+          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
             High-Risk AI Systems
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {HIGH_RISK_SYSTEMS.map((system) => (
-              <article key={system.category} className="border border-white/50 p-8 flex flex-col">
+              <article key={system.category} className="border border-white/10 p-8 flex flex-col">
                 <h3 className="text-xl font-light uppercase mb-4 leading-tight">{system.category}</h3>
                 <p className="text-sm text-white/70 leading-relaxed mt-auto">
                   {system.description}
@@ -166,17 +165,17 @@ export default function JurisdictionsEuropeanUnionPage() {
       </section>
 
       {/* Compliance Requirements */}
-      <section className="std-band">
+      <section className="px-8 lg:px-20 py-24">
         <div className="max-w-6xl mx-auto">
-          <p className="std-eyebrow mb-8">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
             Mandatory Obligations
           </p>
-          <h2 className="std-h2 mb-14 text-center">
+          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
             Compliance Requirements for High-Risk AI
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {COMPLIANCE_REQUIREMENTS.map((req) => (
-              <article key={req.requirement} className="border border-white/50 p-8 flex flex-col">
+              <article key={req.requirement} className="border border-white/10 p-8 flex flex-col">
                 <h3 className="text-lg font-light uppercase mb-4 leading-tight">{req.requirement}</h3>
                 <p className="text-sm text-white/70 leading-relaxed mt-auto">
                   {req.description}
@@ -188,13 +187,12 @@ export default function JurisdictionsEuropeanUnionPage() {
       </section>
 
       {/* EXFCT Solution */}
-      <section className="std-band">
+      <section className="px-8 lg:px-20 py-24">
         <div className="max-w-4xl mx-auto text-center">
-          <ContextRule className="mb-16" />
-          <p className="std-eyebrow mb-8">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
             The Only Structural Solution
           </p>
-          <h2 className="std-h2 mb-14">
+          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
             EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">

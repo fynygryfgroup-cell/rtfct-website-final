@@ -15,5 +15,5 @@ export const FRAME = {
   desktopMin: 1024,
 } as const
 
-/** 1px white hairline at 50% opacity — frames every chrome edge and every structural divider. */
-export const HAIRLINE = 'rgba(255,255,255,0.5)'
+/** 1px white hairline at 15% opacity — frames every chrome edge. */
+export const HAIRLINE = 'rgba(255,255,255,0.15)'

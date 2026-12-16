@@ -47,7 +47,7 @@ const partnerLevels = [
     access: "Invitation only",
     billing: "Prepaid annual commitment, drawn down per sub-client",
     includes:
-      "A deeper partner discount, a dedicated sovereign node for your client tenants, and wholesale resale rights for Tribunal and the forensic export module.",
+      "A deeper partner discount, a dedicated sovereign node for your client tenants, and wholesale resale rights for Tribunal and the Forensic Module.",
   },
   {
     name: "Global Partner",
@@ -298,7 +298,7 @@ export default function LicensingPage() {
             Partner are by invitation.
           </p>
           <a
-            href="/contact"
+            href="/contact?interest=partner"
             className="prague-btn mt-10"
           >
             <span className="a-btn-line" aria-hidden="true" />

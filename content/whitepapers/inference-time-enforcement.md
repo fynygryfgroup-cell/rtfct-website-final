@@ -4,7 +4,7 @@ subtitle: "The architecture of active compliance versus passive monitoring"
 order: 3
 published: 2026-07-28
 abstract: |
-  AI compliance architectures fall into two postures. Passive Monitoring, implemented as a Sidecar, logs the input and output after the model has already executed the query, and relies on a later audit to detect violations. Active Enforcement, implemented as a Clearance, evaluates the query against policy before it reaches the model, blocks or allows it in real time, and writes cryptographic evidence of the decision.
+  AI compliance architectures fall into two postures. Passive Monitoring, implemented as a Sidecar, logs the input and output after the model has already executed the query, and relies on a later audit to detect violations. Active Enforcement, implemented as an Clearance, evaluates the query against policy before it reaches the model, blocks or allows it in real time, and writes cryptographic evidence of the decision.
 
   This paper compares the two architectures on data flow, latency, failure modes, evidentiary weight, and total cost, and sets out the migration path from sidecar logging to inference-time enforcement.
 ---
@@ -17,13 +17,13 @@ abstract: |
 ### Overview
 AI compliance and security architectures fall into two fundamental postures: **Passive Monitoring** and **Active Enforcement**. The distinction lies in when and how compliance is evaluated relative to the AI inference process.
 
-Passive Monitoring, typically implemented as a Sidecar, operates after the AI model has executed a query. It logs the input, output, and metadata for later review, relying on human or automated audits to detect violations. Active Enforcement, implemented as a Clearance, operates before the query reaches the model. It evaluates the query against pre-defined policies and either blocks or allows it in real time, with cryptographic evidence of the decision.
+Passive Monitoring, typically implemented as a Sidecar, operates after the AI model has executed a query. It logs the input, output, and metadata for later review, relying on human or automated audits to detect violations. Active Enforcement, implemented as an Clearance, operates before the query reaches the model. It evaluates the query against pre-defined policies and either blocks or allows it in real time, with cryptographic evidence of the decision.
 
 ### Architectural Descriptions
 
 #### Passive Monitoring (Sidecar Posture)
 - **Data Flow**:
-  Application sends query to AI model → AI model executes query → The sidecar agent captures input/output and logs to a database → Audit process reviews logs for compliance violations.
+  Application sends query to AI model → AI model executes query → Sidecar captures input/output and logs to a database → Audit process reviews logs for compliance violations.
 
 - **Latency Impact**: Minimal to none, as logging occurs asynchronously after execution.
 - **Failure Modes**:
@@ -168,7 +168,7 @@ The Clearance posture uses cryptographic signing to create tamper-proof evidence
 The Sidecar posture is suitable for:
 - **Non-Regulated Use Cases**: Where compliance is not a legal requirement (e.g., internal R&D, non-sensitive data).
 - **Debugging and Analytics**: Capturing input/output for model improvement or debugging.
-- **Legacy Systems**: Where modifying the application to integrate a Clearance is not feasible.
+- **Legacy Systems**: Where modifying the application to integrate an Clearance is not feasible.
 
 ### When to Use Clearance (Active Enforcement Posture)
 The Clearance posture is required for:
@@ -177,7 +177,7 @@ The Clearance posture is required for:
 - **High-Risk Queries**: Queries that could cause harm if executed (e.g., biased outputs, data leaks).
 
 ### The Upgrade Path
-Organizations can start with a Sidecar posture for non-critical use cases and upgrade to a Clearance posture as compliance requirements evolve:
+Organizations can start with a Sidecar posture for non-critical use cases and upgrade to an Clearance posture as compliance requirements evolve:
 1. **Phase 1**: Deploy Sidecar for logging and analytics.
 2. **Phase 2**: Integrate Clearance for high-risk queries or regulated data.
 3. **Phase 3**: Keep passive Sidecar logging only for debugging and route all queries through the Clearance.

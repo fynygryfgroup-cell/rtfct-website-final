@@ -3,74 +3,73 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PricingCta from '@/components/marketing/PricingCta'
 import ResourcesPageBody from '@/components/marketing/ResourcesPageBody'
-import {
-  IntelligenceDisclaimerBanner,
-  RegulationRegistryBanner,
-  ResourceCard,
-} from '@/components/resources/ResourceChrome'
+import { ResourceCard } from '@/components/resources/ResourceChrome'
 import {
   formatDate,
   getBlogPosts,
-  getDocketEntries,
+  getVerticals,
   getWebinars,
   getWhitepapers,
   readingMinutes,
 } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'Intelligence — EXFCT',
+  title: 'Resources — EXFCT',
   description:
-    'EXFCT Intelligence: white papers & briefings, the unified enforcement docket, engineering & analysis, and reference deployment architectures.',
+    'The EXFCT intelligence archive: whitepapers, industry briefings by jurisdiction, recorded webinars, and regulatory commentary.',
 }
 
 export default function ResourcesPage() {
   const whitepapers = getWhitepapers()
-  const briefings = getWebinars()
-  const docketEntries = getDocketEntries()
-  const allPosts = getBlogPosts()
-  const posts = allPosts.slice(0, 3)
+  const verticals = getVerticals()
+  const webinars = getWebinars()
+  const posts = getBlogPosts().slice(0, 3)
 
   const archive = [
     {
       href: '/resources/whitepapers',
-      title: 'White Papers & Briefings',
-      description:
-        'Long-form architectural and regulatory analyses available for executive review and PDF download.',
-      meta: `${whitepapers.length + briefings.length} PUBLICATIONS`,
+      title: 'Whitepapers',
+      description: 'Long-form regulatory and technical analysis, published from markdown and downloadable as PDF.',
+      meta: `${whitepapers.length} PAPERS`,
     },
     {
-      href: '/resources/docket',
-      title: 'Enforcement Docket',
-      description:
-        'Primary-source statutory autopsies paired with VLT proof-pack specifications and retention anchors.',
-      meta: `${docketEntries.length} AUTOPS${docketEntries.length === 1 ? 'Y' : 'IES'}  ·  PROOF PACK`,
+      href: '/resources/industry',
+      title: 'Industry',
+      description: 'Sector briefings with United States, European Union, and global jurisdiction views.',
+      meta: `${verticals.length} VERTICALS`,
+    },
+    {
+      href: '/resources/webinars',
+      title: 'Webinars',
+      description: 'Recorded briefings with the full slide script and downloadable deck.',
+      meta: `${webinars.length} SESSION${webinars.length === 1 ? '' : 'S'}`,
     },
     {
       href: '/resources/blog',
-      title: 'Engineering & Analysis',
+      title: 'Blog',
       description: 'Regulatory analysis and engineering notes, in chronological order.',
-      meta: `${allPosts.length} POSTS`,
+      meta: `${getBlogPosts().length} POSTS`,
     },
   ]
 
   return (
     <main className="min-h-full bg-prague-obsidian font-montserrat text-prague-bone">
-      <PageBanner size="section" eyebrow="Intelligence" title="Intelligence Archive" />
-      <IntelligenceDisclaimerBanner />
-
-      <section className="std-band">
+      <PageBanner size="section" eyebrow={"Resources"} title={"Intelligence archive"} />
+      <section className="px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mx-auto mb-16 max-w-3xl text-center text-xl font-light leading-relaxed text-prague-bone/60 lg:text-2xl">
-            Technical documentation, enforcement analysis, and reference architectures for organizations deploying
-            structural AI accountability.
+          
+          
+          <p className="mx-auto text-center mb-16 max-w-3xl text-xl font-light leading-relaxed text-prague-bone/60 lg:text-2xl">
+            Technical documentation, regulatory analysis, and architectural guidance for organizations building
+            structural AI coverage.
           </p>
 
-          <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2 lg:grid-cols-4">
             {archive.map((item) => (
               <ResourceCard
                 key={item.href}
                 href={item.href}
-                kicker="Intelligence"
+                kicker="Section"
                 title={item.title}
                 description={item.description}
                 meta={item.meta}
@@ -80,14 +79,10 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="white-papers" className="border-t border-white/50 px-8 py-20 lg:px-20">
+      <section id="white-papers" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="std-eyebrow mb-8">
-            WHITE PAPERS &amp; BRIEFINGS
-          </p>
-          <h2 className="std-h2 mb-14">
-            REGULATORY INTELLIGENCE
-          </h2>
+          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Whitepapers</p>
+          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">Regulatory intelligence</h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2">
             {whitepapers.map((paper) => (
               <ResourceCard
@@ -99,28 +94,55 @@ export default function ResourcesPage() {
                 meta={`${formatDate(paper.published)}  ·  ${readingMinutes(paper.words)} MIN READ`}
               />
             ))}
-            {briefings.map((briefing) => (
+          </div>
+        </div>
+      </section>
+
+      <section id="sector-briefs" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Sector briefs</p>
+          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">
+            Enforcement intelligence by operating sector.
+          </h2>
+          <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2 lg:grid-cols-3">
+            {verticals.map((vertical) => (
               <ResourceCard
-                key={briefing.slug}
-                href={`/resources/webinars/${briefing.slug}`}
-                kicker="SLIDE BRIEFING"
-                title={briefing.title}
-                description={briefing.subtitle}
-                meta={`${formatDate(briefing.date)}  ·  ${briefing.slides.length} SLIDES`}
+                key={vertical.slug}
+                href={`/resources/industry/${vertical.slug}`}
+                kicker="Vertical"
+                title={vertical.name}
+                description={vertical.summary}
+                badge={vertical.status === 'pending' ? 'Coming Soon' : undefined}
+                meta={vertical.regions.map((region) => region.flag).join('  ·  ')}
               />
             ))}
           </div>
         </div>
       </section>
 
-      <section id="latest" className="border-t border-white/50 px-8 py-20 lg:px-20">
+      <section id="webinars" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="std-eyebrow mb-8">
-            ENGINEERING &amp; ANALYSIS
-          </p>
-          <h2 className="std-h2 mb-14">
-            LATEST DISPATCHES
-          </h2>
+          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Webinars</p>
+          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">Recorded briefings</h2>
+          <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2">
+            {webinars.map((webinar) => (
+              <ResourceCard
+                key={webinar.slug}
+                href={`/resources/webinars/${webinar.slug}`}
+                kicker="Briefing"
+                title={webinar.title}
+                description={webinar.subtitle}
+                meta={`${formatDate(webinar.date)}  ·  ${webinar.slides.length} SLIDES`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="latest" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Latest analysis</p>
+          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">From the blog</h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-3">
             {posts.map((post) => (
               <ResourceCard
@@ -136,7 +158,7 @@ export default function ResourcesPage() {
           <div className="mt-10">
             <Link href="/resources/blog" className="prague-btn">
               <span className="a-btn-line" aria-hidden="true" />
-              ALL POSTS →
+              All posts
             </Link>
           </div>
         </div>
@@ -144,12 +166,10 @@ export default function ResourcesPage() {
 
       <ResourcesPageBody />
 
-      <RegulationRegistryBanner />
-
       <PricingCta
-        heading="The intelligence archive is open. Structural coverage starts here."
-        label="Licensing & Plans"
-        secondary={{ label: 'Map Your Exposure', href: '/exposure' }}
+        heading="The archive is free. The coverage it describes starts here."
+        label="See Pricing"
+        secondary={{ label: 'Get Started', href: '/plans' }}
       />
     </main>
   )

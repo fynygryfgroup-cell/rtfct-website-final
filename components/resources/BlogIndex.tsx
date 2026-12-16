@@ -23,9 +23,9 @@ export default function BlogIndex({ page }: { page: number }) {
       />
 
       <section className="px-8 pb-16 lg:px-20">
-        <div className="max-w-4xl border-t border-white/50">
+        <div className="max-w-4xl border-t border-white/15">
           {posts.map((post) => (
-            <article key={post.slug} className="border-b border-white/50 py-8">
+            <article key={post.slug} className="border-b border-white/15 py-8">
               <p className="mb-3 text-[10px] font-light uppercase tracking-[0.2em] text-white/35">
                 {formatDate(post.date)}
                 {'  ·  '}

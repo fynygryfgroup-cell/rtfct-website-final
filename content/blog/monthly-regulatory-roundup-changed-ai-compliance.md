@@ -45,7 +45,7 @@ EXFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
 July 2026 Updates:
 
 - Colorado SB 26-189 (ADMT): Effective January 1, 2027.
-- EU AI Act: High-risk enforcement is scheduled for December 2, 2027 (deferred by Regulation (EU) 2026/1744).
+- EU AI Act: Enforcement begins for high-risk AI systems.
 - FTC Guidance: New rules for AI transparency and bias mitigation.
 - HHS Audits: Expanded to include AI systems in healthcare.
 

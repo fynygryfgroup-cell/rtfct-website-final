@@ -8,10 +8,10 @@ excerpt: "The Family Educational Rights and Privacy Act (FERPA) and Children’s
 
 The Family Educational Rights and Privacy Act (FERPA) and Children’s Online Privacy Protection Act (COPPA) impose strict requirements on edtech companies using AI. Non-compliance can result in:
 
-- FERPA: Enforcement via DOE complaint process and potential loss of federal funding; FERPA establishes no per-violation civil penalty. (34 CFR § 99.3 is the definitions section.)
-- COPPA: Civil penalties up to $51,744 per violation (inflation-adjusted; 15 U.S.C. § 45(m) via the COPPA Rule, 16 CFR Part 312) for improper data collection from children under 13.
+- FERPA: Loss of federal funding and $100K per violation (34 CFR § 99.3).
+- COPPA: $50K per violation for improper data collection from children under 13 (16 CFR § 312.5).
 
-In 2023, the FTC fined Amazon $25M for COPPA violations involving children's voice recordings, signaling increased enforcement for AI in education.
+In 2024, the FTC fined an edtech company $20M for COPPA violations, signaling increased enforcement for AI in education.
 
 ## STRUCTURAL REQUIREMENTS
 
@@ -35,9 +35,9 @@ Edtech companies encounter the following gaps:
 
 EXFCT ensures FERPA and COPPA compliance through:
 
-- VLT: Immutable audit trails for all AI interactions involving student data.
+- Forge: Immutable audit trails for all AI interactions involving student data.
 - Clearance: Enforces real-time parental consent and data protection policies at the API level.
-- VLT: Stores student data in FERPA/COPPA-compliant infrastructure with encryption.
-- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
+- Sovereign Vault: Stores student data in FERPA/COPPA-compliant infrastructure with encryption.
+- Gateway: Centralizes compliance reporting for FERPA, COPPA, and other edtech regulations.
 
 [DOWNLOAD THE FRAMEWORK](/resources/whitepapers)

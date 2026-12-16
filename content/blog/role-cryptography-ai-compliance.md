@@ -34,7 +34,7 @@ Traditional logging systems fail due to:
 
 ## EXFCT MECHANISM
 
-EXFCT’s VLT layer uses cryptography to ensure compliance:
+EXFCT’s Forge layer uses cryptography to ensure compliance:
 
 - Immutable Audit Trails: All AI interactions are cryptographically logged and hash-chained for 1,095 days.
 - Trusted Timestamping: Events are timestamped using NIST-approved time sources.

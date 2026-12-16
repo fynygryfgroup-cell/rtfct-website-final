@@ -32,6 +32,3 @@ yarn-error.log*
 .env
 # Generated download artifacts (rebuilt from /content by scripts/build-pdfs.mjs)
 /public/downloads/
-
-audit-packets/
-t08_sovereign-retention.local/

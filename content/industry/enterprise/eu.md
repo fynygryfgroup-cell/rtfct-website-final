@@ -19,7 +19,7 @@ If you think **GDPR was bad**, wait until you see the **EU AI Act + sectoral law
 
 EXFCT is the **only platform** built for **EU enterprise compliance**. Here’s how we protect you:
 
-**VLT** ensures your **data stays in EU-based, sector-compliant infrastructure**, so your **GDPR and AI Act data-residency evidence** is always at hand. **Clearance** enforces **all applicable EU policies in real time**, so every AI interaction is **logged, encrypted, and auditable**. And **VLT**? That’s your **tamper-proof evidence** that you’ve met **every EU requirement**—no matter your industry.
+**Sovereign Vault** ensures your **data stays in EU-based, sector-compliant infrastructure**, so your **GDPR and AI Act data-residency evidence** is always at hand. **Clearance** enforces **all applicable EU policies in real time**, so every AI interaction is **logged, encrypted, and auditable**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every EU requirement**—no matter your industry.
 
 No more **hoping** your AI is compliant. With EXFCT, you **prove** it.
 

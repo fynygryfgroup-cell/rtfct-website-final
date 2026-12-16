@@ -5,13 +5,12 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/product/interceptor', destination: '/product/clearance', permanent: true },
+      { source: '/interceptor', destination: '/clearance', permanent: true },
       { source: '/product/rtfct', destination: '/product/exfct', permanent: true },
       { source: '/why-rtfct', destination: '/why-exfct', permanent: true },
-      { source: '/verticals/human-resources', destination: '/verticals/hr', permanent: true },
       { source: '/resources/blog/rtfct-saves-you-10x-4000x-its-cost', destination: '/resources/blog/exfct-saves-you-10x-4000x-its-cost', permanent: true },
-      { source: '/resources/blog/most-ai-compliance-tools-fail-rtfct-fixes', destination: '/resources/blog/most-ai-compliance-tools-fail-exfct-fixes', permanent: true },
       { source: '/resources/blog/real-time-policy-enforcement-rtfcts-interceptor-works', destination: '/resources/blog/real-time-policy-enforcement-exfcts-interceptor-works', permanent: true },
-      { source: '/interceptor', destination: '/clearance', permanent: true },
+      { source: '/resources/blog/most-ai-compliance-tools-fail-rtfct-fixes', destination: '/resources/blog/most-ai-compliance-tools-fail-exfct-fixes', permanent: true },
       {
         source: '/product/roadmap-3-civitas-heart',
         destination: '/product',

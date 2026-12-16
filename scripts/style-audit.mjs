@@ -17,7 +17,7 @@ import { join, relative } from 'node:path'
 
 const ROOT = process.cwd()
 
-// The locked palette (RTFCT.NET definitive spec, July 2026).
+// The locked palette (EXFCT.COM definitive spec, July 2026).
 // Lowercased, both #rgb and #rrggbb forms.
 const ALLOWED_HEX = new Set([
   '#050505', // Void / Bar Black — background + universal chrome bars

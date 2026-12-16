@@ -37,9 +37,9 @@ Structural compliance requires:
 
 EXFCT replaces "reasonable effort" with structural compliance through:
 
-- VLT: Immutable audit trails for all AI interactions, stored for 1,095 days.
+- Forge: Immutable audit trails for all AI interactions, stored for 1,095 days.
 - Clearance: Real-time policy enforcement to prevent violations before they occur.
-- VLT: Jurisdiction-specific data storage to ensure compliance with local regulations.
-- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
+- Sovereign Vault: Jurisdiction-specific data storage to ensure compliance with local regulations.
+- Gateway: Unified compliance dashboard for audits, reporting, and third-party oversight.
 
 [ACCESS THE REGULATORY FEED](/resources/whitepapers)

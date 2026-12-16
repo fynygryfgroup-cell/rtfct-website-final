@@ -31,7 +31,7 @@ Traditional logging systems fail due to:
 
 ## EXFCT MECHANISM
 
-EXFCT’s VLT layer provides immutable audit trails through:
+EXFCT’s Forge layer provides immutable audit trails through:
 
 - Cryptographic Hashing: Each event is hash-chained to the previous event, creating a tamper-proof ledger.
 - Trusted Timestamping: All events are timestamped using NIST-approved time sources.

@@ -9,9 +9,9 @@ const LETTERS = [
   { char: 'C', weight: 300 },
   { char: 'T', weight: 400 },
 ]
-// The E-X-F-C-T section curtain, slowed into the opening title card:
-// 5 × 480 + 1200 + 1200 = 4.8s, against the curtain's 1.6s.
-const FIRST_VISIT = { letter: 480, hold: 1200, exit: 1200 } as const
+// One slow, deliberate pass — the letters write themselves once rather than
+// flickering through three fast sweeps.
+const FIRST_VISIT = { letter: 340, hold: 700, exit: 900 } as const
 // Returning visitors have seen the wordmark. The sweep stays as the load cover
 // but runs at a third of the length, so it reads as a curtain, not a title card.
 const RETURNING = { letter: 100, hold: 180, exit: 420 } as const
@@ -76,7 +76,7 @@ export default function Preloader({ onComplete }: Props) {
               fontWeight: l.weight,
               color: i <= lit ? '#FFFFFF' : '#050505',
               textShadow: i <= lit ? '0 0 60px rgba(255,255,255,0.18)' : 'none',
-              transition: 'color 420ms ease, text-shadow 420ms ease',
+              transition: 'color 260ms ease, text-shadow 260ms ease',
             }}
           >
             {l.char}

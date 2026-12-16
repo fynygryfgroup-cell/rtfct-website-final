@@ -3,7 +3,7 @@ title: "Health & AI: The Compliance Time Bomb"
 subtitle: "Why 2027 will be too late to start"
 date: 2026-07-24
 duration: "15–20 minutes"
-presenter: "Anthony Leavitt, CIVITAS GROUP LLC d/b/a EXFCT"
+presenter: "Anthony Leavitt, FYNYGRYF GROUP"
 videoUrl: ""
 ---
 Healthcare is adopting AI faster than it is adopting the controls that AI requires. This pre-recorded briefing sets out the laws in force today, the enforcement cliff arriving in 2027, and the architecture that produces evidence of compliance rather than assertions of it.
@@ -21,7 +21,7 @@ Narration:
 ## SLIDE 02 — The AI Revolution in Healthcare
 
 - **Stats**:
-  - Healthcare providers increasingly deploy AI across clinical and administrative workflows.
+  - 80% of healthcare providers use AI for diagnostics or treatment (McKinsey, 2024).
   - AI in healthcare market: **$20B in 2025**, projected to hit **$140B by 2029** (Grand View Research).
   - **Use Cases**: Predictive analytics, chatbots, robotic surgery, drug discovery.
 
@@ -93,13 +93,13 @@ Narration:
 
 ## SLIDE 08 — EXFCT’s Solution
 
-- **VLT**: Dedicated, **region-specific infrastructure** for PHI (US/EU).
+- **Sovereign Vault**: Dedicated, **region-specific infrastructure** for PHI (US/EU).
 - **Clearance**: **Real-time policy enforcement** at inference time.
-- **VLT**: **Immutable audit trails** for all AI-PHI interactions.
-- **Tribunal**: Evaluates high-risk and contested outputs against your governance policies before release.
+- **Forge**: **Immutable audit trails** for all AI-PHI interactions.
+- **Gateway**: **Unified compliance** across all jurisdictions.
 
 Narration:
-> "EXFCT provides the structural evidence layer for compliance. Our **VLT** ensures your PHI stays in the right region, under the right laws. **Clearance** enforces your policies **in real time**, so you never process data improperly. **VLT** creates **immutable, cryptographic proof** of every AI interaction. And **Tribunal** evaluates contested outputs before release, so you’re **covered no matter where you operate**."
+> "EXFCT doesn’t just **help** with compliance—it **guarantees** it. Our **Sovereign Vault** ensures your PHI stays in the right region, under the right laws. **Clearance** enforces your policies **in real time**, so you never process data improperly. **Forge** creates **immutable, cryptographic proof** of every AI interaction. And **Gateway** ties it all together, so you’re **covered no matter where you operate**."
 
 ## SLIDE 09 — The EXFCT Advantage
 

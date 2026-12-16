@@ -13,7 +13,7 @@ export default function HowToIntegrationPathPage() {
     <HowToPage
       eyebrow="Pipeline Integration Path"
       subtitle="Technical Integration"
-      title="Clearance Gateway Architecture & Inference Pipelines"
+      title="Gateway Architecture & Inference Pipelines"
       source="/how-to/integration-path"
     >
       <HowToSection heading="Overview">
@@ -25,7 +25,7 @@ export default function HowToIntegrationPathPage() {
         <PipelineInspector />
       </HowToSection>
 
-      <HowToSection heading="Why A Clearance Gateway">
+      <HowToSection heading="Why A Gateway">
         <HowToTerms
           items={[
             {

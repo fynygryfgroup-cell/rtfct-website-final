@@ -5,12 +5,12 @@ import type { CSSProperties } from 'react'
 //
 // The wordmark uses a canonical set of graduated per-letter weights that is
 // deliberately OUTSIDE the site-wide 100–400 typography rule (these values are
-// specific to the wordmark and print activities): R 140, first T 220, F 300,
-// C 380, second T 460. Rendering these arbitrary axis values requires the
+// specific to the wordmark and print activities): E 140, X 220, F 300,
+// C 380, T 460. Rendering these arbitrary axis values requires the
 // Montserrat variable font (loaded in app/layout.tsx without a fixed weight set).
 const LETTERS: { char: string; weight: number }[] = [
-  { char: 'R', weight: 140 },
-  { char: 'T', weight: 220 },
+  { char: 'E', weight: 140 },
+  { char: 'X', weight: 220 },
   { char: 'F', weight: 300 },
   { char: 'C', weight: 380 },
   { char: 'T', weight: 460 },

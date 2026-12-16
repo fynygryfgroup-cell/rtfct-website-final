@@ -32,19 +32,19 @@ const brief: VerticalBriefData = {
               "Competence (AI-assisted work)",
               "ABA Model Rule 1.1",
               "State bars issuing AI ethics opinions (e.g., CA State Bar 2024, NY State Bar 2025); malpractice exposure for AI-hallucinated briefs",
-              "Clearance flags AI outputs requiring human verification before client delivery; VLT documents the human-AI review chain",
+              "Clearance flags AI outputs requiring human verification before client delivery; Forge documents the human-AI review chain",
             ],
             [
               "Confidentiality",
               "ABA Model Rule 1.6",
               "Client confidentiality extends to AI inputs; transmitting client data to third-party LLMs without consent may violate Rule 1.6",
-              "VLT isolates client matter data in single-tenant environments with no shared infrastructure; Clearance blocks unauthorized data egress",
+              "Sovereign Vault isolates client matter data in single-tenant environments with no shared infrastructure; Clearance blocks unauthorized data egress",
             ],
             [
               "Supervision",
               "ABA Model Rule 5.1, 5.3",
               "Partners responsible for AI output of subordinates; failure to supervise AI-assisted work is emerging malpractice theory",
-              "VLT creates immutable supervision logs: who reviewed what AI output, when, and what changes were made",
+              "Forge creates immutable supervision logs: who reviewed what AI output, when, and what changes were made",
             ],
             [
               "Candor to Tribunal",
@@ -82,7 +82,7 @@ const brief: VerticalBriefData = {
                 penalty:
                   "Administrative penalties up to $1,000 per violation; AG civil penalties up to $5,000 per violation; potential license implications",
               },
-              "Clearance enforces NYDFS access controls; VLT provides breach notification documentation",
+              "Clearance enforces NYDFS access controls; Forge provides breach notification documentation",
             ],
             [
               "California",
@@ -120,7 +120,7 @@ const brief: VerticalBriefData = {
               "GDPR",
               { pill: "Active", tone: "active" },
               { penalty: "Up to EUR 20M or 4% global turnover" },
-              "VLT EU data residency; Clearance enforces Article 32 security controls",
+              "Sovereign Vault EU data residency; Clearance enforces Article 32 security controls",
             ],
             [
               "UK",
@@ -157,9 +157,9 @@ const brief: VerticalBriefData = {
       },
       {
         number: "02",
-        title: "VLT: The Immutable Record for Malpractice Defense",
+        title: "Forge: The Immutable Record for Malpractice Defense",
         blocks: [
-          "When a malpractice claim alleges that AI output caused client harm, the firm must produce evidence of the human-AI review chain. VLT creates a cryptographically signed record of every AI-assisted task:",
+          "When a malpractice claim alleges that AI output caused client harm, the firm must produce evidence of the human-AI review chain. Forge creates a cryptographically signed record of every AI-assisted task:",
           [
             "The prompt sent to the AI",
             "The model used and its version",
@@ -171,9 +171,9 @@ const brief: VerticalBriefData = {
       },
       {
         number: "03",
-        title: "VLT: Matter-by-Matter Data Isolation",
+        title: "Sovereign Vault: Matter-by-Matter Data Isolation",
         blocks: [
-          "Law firm data cannot commingle. A single shared database across clients creates conflicts, confidentiality risks, and malpractice exposure. VLT deploys single-tenant environments per matter or per client, ensuring that no client data shares infrastructure with another. This is not a feature. It is a structural requirement for firms handling competing clients or regulated industries.",
+          "Law firm data cannot commingle. A single shared database across clients creates conflicts, confidentiality risks, and malpractice exposure. Sovereign Vault deploys single-tenant environments per matter or per client, ensuring that no client data shares infrastructure with another. This is not a feature. It is a structural requirement for firms handling competing clients or regulated industries.",
         ],
       },
     ],
@@ -202,8 +202,8 @@ const brief: VerticalBriefData = {
         blocks: [
           [
             "Clearance routes contract-review AI requests only to approved models with verified legal training data.",
-            "VLT captures the full review chain: AI output, associate review timestamp, partner approval signature, and final client memo. Every step is cryptographically signed.",
-            "VLT isolates the healthcare client's data in a single-tenant environment, ensuring no commingling with other client matters.",
+            "Forge captures the full review chain: AI output, associate review timestamp, partner approval signature, and final client memo. Every step is cryptographically signed.",
+            "Sovereign Vault isolates the healthcare client's data in a single-tenant environment, ensuring no commingling with other client matters.",
             "When the malpractice claim is filed, the firm produces the forensic package in hours, demonstrating reasonable care in AI supervision.",
           ],
         ],
@@ -230,17 +230,17 @@ const brief: VerticalBriefData = {
         [
           "Malpractice (AI-hallucinated work product)",
           "Actual cases: Mata ($5K sanctions), Park (disciplinary referral), multiple 2024 sanctions",
-          "VLT documents human-AI review chain; Clearance flags outputs requiring verification",
+          "Forge documents human-AI review chain; Clearance flags outputs requiring verification",
         ],
         [
           "Ethics violation (client data to unauthorized LLM)",
           "State bar discipline; potential malpractice; privilege waiver",
-          "Clearance blocks unauthorized AI data egress; VLT isolates client data",
+          "Clearance blocks unauthorized AI data egress; Sovereign Vault isolates client data",
         ],
         [
           "GDPR (EU client data)",
           "Actual: up to EUR 20M or 4% global turnover (EU GDPR); up to £17.5M or 4% global annual turnover (UK GDPR, enforced by the ICO)",
-          "VLT EU residency; VLT provides Article 32 evidence",
+          "Sovereign Vault EU residency; Forge provides Article 32 evidence",
         ],
         [
           "CCPA/CPRA (California clients)",
@@ -250,7 +250,7 @@ const brief: VerticalBriefData = {
         [
           "BIPA (biometric data in e-discovery)",
           "$1,000-$5,000 per violation + attorney fees",
-          "VLT encrypts biometric data; VLT provides consent audit trails",
+          "Sovereign Vault encrypts biometric data; Forge provides consent audit trails",
         ],
       ],
     },
@@ -270,12 +270,12 @@ const brief: VerticalBriefData = {
           "Blocked unauthorized data egress; preserved attorney-client privilege",
         ],
         [
-          "VLT",
+          "Sovereign Vault",
           "Matter-by-matter data isolation",
           "No commingling; conflicts-proof infrastructure",
         ],
         [
-          "VLT",
+          "Forge",
           "Immutable AI review chain",
           "Cryptographic malpractice defense; ethics compliance evidence",
         ],
@@ -290,7 +290,7 @@ const brief: VerticalBriefData = {
   cta: {
     heading: "Next Step",
     body: [
-      "In 72 hours, our VLT probe generates cryptographically signed proof of your firm's AI exposure — SHA3-256 sealed under FRE 902(13). Civitas Group LLC compliance analysts translate the technical findings into an Executive Risk Memorandum mapping your posture against ABA Model Rules 1.1, 1.6, and 5.3, the AI ethics opinions of your admission jurisdictions, and the FRCP 37(e) defensibility standard. Full delivery: 5-7 business days.",
+      "In 72 hours, our Sovereign Vault probe generates cryptographically signed proof of your firm's AI exposure — SHA3-256 sealed under FRE 902(13). Civitas Group LLC attorneys translate the technical findings into an Executive Risk Memorandum mapping your posture against ABA Model Rules 1.1, 1.6, and 5.3, the AI ethics opinions of your admission jurisdictions, and the FRCP 37(e) defensibility standard. Full delivery: 5-7 business days.",
       "We map your AI deployment against ABA Model Rules 1.1 (technology competence), 1.6 (confidentiality), and 5.3 (supervision), as interpreted by AI ethics opinions from your firm's admission jurisdictions (e.g., California Bar Op. 11-2024, Florida Op. 24-1, New York State Bar Op. 1240), and deliver cryptographically signed attestation under FRE 902(13) and 902(14).",
     ],
     action: { label: "Request Diagnostic", href: "/contact" },

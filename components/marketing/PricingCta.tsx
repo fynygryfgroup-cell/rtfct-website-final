@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { ContextRule } from '@/components/standard'
 
 export interface PricingCtaProps {
   /** Sentence above the buttons. Every surface states its own reason to price. */
@@ -15,12 +14,12 @@ export interface PricingCtaProps {
 export default function PricingCta({ heading, label = 'See Pricing', secondary }: PricingCtaProps) {
   return (
     <section className="px-8 lg:px-20 pb-24 pt-4">
-      <div className="mx-auto max-w-5xl text-center">
-        <ContextRule className="mb-16" />
-        <h2 className="mx-auto max-w-3xl uppercase font-light leading-tight mb-12 text-[clamp(1.4rem,2.6vw,2.1rem)]">
+      <div className="max-w-5xl">
+        <div className="w-full h-px bg-[#C9A227] mb-10" />
+        <h2 className="uppercase font-light leading-tight mb-8 text-[clamp(1.4rem,2.6vw,2.1rem)]">
           {heading}
         </h2>
-        <div className="std-actions flex flex-col items-center justify-center gap-[50px] sm:flex-row">
+        <div className="flex flex-col sm:flex-row gap-4">
           <Link href="/plans" className="prague-btn">
             <span className="a-btn-line" />
             {label}
