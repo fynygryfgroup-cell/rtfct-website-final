@@ -5,7 +5,7 @@ import { SUITE_LINKS } from '@/components/ProductCtaStrip'
 import { Wide } from '@/components/templates'
 
 export const metadata: Metadata = {
-  title: 'exfct: The Attestation — Cryptographic Attestation Record — EXFCT',
+  title: 'exfct: The Attestation — Machine-Readable Artifact — EXFCT',
   description:
     'The native cryptographic record format underlying VLT, Record, Clearance, and Tribunal. Not a dashboard. Not a feature. It is the proof.',
 }
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ProductExfctPage() {
   return (
     <ProductDossier
-      subtitle="Cryptographic Attestation Record (CAR)"
+      subtitle="Machine-Readable Artifact (MRA)"
       title="exfct: The Attestation"
       statusLabel="The Cryptographic Standard"
       breadcrumb={[
@@ -27,7 +27,7 @@ export default function ProductExfctPage() {
           Every AI interaction and autonomous agent action leaves a verifiable mark. exfct captures the complete
           execution state — input payload, output response, model version, Clearance policy evaluation matrix,
           Tribunal tool-call adjudication, precise UTC timestamp, and SHA3-256 cryptographic hash — in a unified
-          Cryptographic Attestation Record (CAR) that proves its own structural integrity. It cannot be altered,
+          Machine-Readable Artifact (MRA) that proves its own structural integrity. It cannot be altered,
           retrofitted, or deleted without invalidating the entire hash chain. When an enterprise must present its
           operational state to a court, regulator, or internal audit committee, exfct compiles into The
           Attestation — the tamper-evident, human-readable presentation layer.
@@ -48,7 +48,7 @@ export default function ProductExfctPage() {
         },
         {
           term: 'Immutable Append-Only Filing',
-          body: 'Once a Cryptographic Attestation Record (CAR) is compiled and sealed into the VLT, it enters an append-only state with zero post-generation editing or deletion vectors.',
+          body: 'Once a Machine-Readable Artifact (MRA) is compiled and sealed into the VLT, it enters an append-only state with zero post-generation editing or deletion vectors.',
         },
         {
           term: 'The Attestation Export',

@@ -24,7 +24,7 @@ const COMPARISON_ROWS: {
   {
     dimension: 'Evidentiary Integrity',
     saas: 'Editable database rows & CSV exports',
-    exfct: 'Append-only SHA3-256 VLT ledger & self-verifying CARs',
+    exfct: 'Append-only SHA3-256 VLT ledger & self-verifying MRAs',
   },
   {
     dimension: 'Cryptographic Custody',
@@ -57,7 +57,7 @@ export default function HowToArchitecturePage() {
           Managed Service Architecture). Record captures telemetry out-of-band without runtime
           inference latency impact; Clearance (+) evaluates prompts and responses inline at the
           perimeter; Tribunal governs autonomous tool execution; and VLT persists SHA3-256
-          hash-chained Cryptographic Attestation Records (CARs) under customer-managed custody.
+          hash-chained Machine-Readable Artifacts (MRAs) under customer-managed custody.
         </p>
         <ArchitectureDiagram />
       </HowToSection>

@@ -87,7 +87,7 @@ const EVOLUTION = [
   },
   {
     term: 'Extended Edge & Endpoint Attestation',
-    body: 'Extending Cryptographic Attestation Record (CAR) signing and offline-first VLT filing to dedicated enterprise edge environments.',
+    body: 'Extending Machine-Readable Artifact (MRA) signing and offline-first VLT filing to dedicated enterprise edge environments.',
   },
 ]
 
@@ -105,7 +105,7 @@ export default function ProductSections() {
             <h2 className={H2}>One standard. Capture, store, gate, adjudicate.</h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto leading-relaxed">
               Every interaction, policy decision, and agent action across the EXFCT platform is sealed as a
-              self-verifying <Link href="/product/exfct" className="text-[#E6CE7E] hover:text-white">Cryptographic Attestation Record (CAR)</Link> —
+              self-verifying <Link href="/product/exfct" className="text-[#E6CE7E] hover:text-white">Machine-Readable Artifact (MRA)</Link> —
               cryptographically chained so no record can be altered or deleted without invalidating the proof.
             </p>
           </div>

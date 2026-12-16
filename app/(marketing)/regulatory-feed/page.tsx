@@ -37,7 +37,7 @@ const FEED_ITEMS: FeedItem[] = [
     status: "IN FORCE · WAVE 2",
     title: "EU AI Act Article 50 — Transparency & Watermarking Obligations",
     summary:
-      "Mandatory disclosure for AI systems interacting directly with natural persons and Cryptographic Attestation Record provenance marking for synthetic outputs.",
+      "Mandatory disclosure for AI systems interacting directly with natural persons and machine-readable provenance marking for synthetic outputs.",
     controls: "Clearance (+) Inline Provenance Tagging + VLT Attestation",
     href: "/coverage/eu",
   },

@@ -110,7 +110,7 @@ const SNIPPETS: Record<StackId, Record<ModeId, string>> = {
     record: `- mcpServer.setTransport(defaultTransport)
 + mcpServer.setTransport({
 +   endpoint: "https://gateway.exfct.com/v1",
-+   token: process.env.EXFCT_API_KEY, // Record CAR capture
++   token: process.env.EXFCT_API_KEY, // Record MRA capture
 + })`,
     clearance: `- mcpServer.setTransport(defaultTransport)
 + mcpServer.setTransport({
@@ -237,7 +237,7 @@ export default function QuickstartWorkbench() {
           setReceiptResult({
             source: 'live-clearance-demo',
             receipt: {
-              'receipt-id': `car-${Date.now()}`,
+              'receipt-id': `mra-${Date.now()}`,
               'gateway-endpoint': 'https://gateway.exfct.com/v1',
               'stack-profile': stack,
               'execution-mode': mode,
@@ -262,7 +262,7 @@ export default function QuickstartWorkbench() {
     setReceiptResult({
       source: 'sample-simulated',
       receipt: {
-        'receipt-id': `car-sample-${Date.now()}`,
+        'receipt-id': `mra-sample-${Date.now()}`,
         'gateway-endpoint': 'https://gateway.exfct.com/v1',
         'stack-profile': stack,
         'execution-mode': mode,
@@ -403,7 +403,7 @@ export default function QuickstartWorkbench() {
             {testing ? 'EXECUTING CALL...' : 'TEST LIVE CALL'}
           </button>
           <span className="text-xs font-normal text-white/60">
-            Routes a test payload through /api/exposure-demo and formats a SHA3-256 CAR receipt.
+            Routes a test payload through /api/exposure-demo and formats a SHA3-256 MRA receipt.
           </span>
         </div>
 
@@ -412,8 +412,8 @@ export default function QuickstartWorkbench() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/50 pb-2.5">
               <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C9A227]">
                 {receiptResult.source === 'live-clearance-demo'
-                  ? 'LIVE CLEARANCE DEMO · SHA3-256 CAR RECEIPT'
-                  : 'SAMPLE CAR RECEIPT (SIMULATED)'}
+                  ? 'LIVE CLEARANCE DEMO · SHA3-256 MRA RECEIPT'
+                  : 'SAMPLE MRA RECEIPT (SIMULATED)'}
               </span>
               <span className="text-[10px] uppercase tracking-[0.14em] text-white/50">
                 {receiptResult.source === 'live-clearance-demo'

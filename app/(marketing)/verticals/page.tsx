@@ -56,7 +56,7 @@ const VERTICALS: VerticalConfig[] = [
       global: [
         "Cross-border clinical AI data residency & single-tenant isolation",
         "Dual US HIPAA + EU AI Act Annex III evidence harmonization",
-        "Multi-jurisdiction SHA3-256 Cryptographic Attestation Record (CAR) export",
+        "Multi-jurisdiction SHA3-256 Machine-Readable Artifact (MRA) export",
       ],
     },
     products: {
@@ -89,7 +89,7 @@ const VERTICALS: VerticalConfig[] = [
       global: [
         "Cross-border institutional books-and-records alignment",
         "Real-time MNPI perimeter gating across global desks",
-        "Offline-verifiable SHA3-256 CAR packages for multi-regulator exams",
+        "Offline-verifiable SHA3-256 MRA packages for multi-regulator exams",
       ],
     },
     products: {
@@ -203,7 +203,7 @@ const VERTICALS: VerticalConfig[] = [
     label: "Enterprise & AI",
     href: "/resources",
     summary:
-      "Cross-industry enterprise, education (FERPA/COPPA), and AI-native platform deployments requiring multi-jurisdiction policy packs and verifiable CAR proof chains.",
+      "Cross-industry enterprise, education (FERPA/COPPA), and AI-native platform deployments requiring multi-jurisdiction policy packs and verifiable MRA proof chains.",
     retentionDays: "1,095 days (3-yr VLT statutory floor)",
     recommendedTier: "Practice ($4,800/mo) to Enterprise + Clearance ($30,000/mo)",
     plansQuery: "/plans?tier=practice&clearance=true",
@@ -221,7 +221,7 @@ const VERTICALS: VerticalConfig[] = [
       global: [
         "Single base-URL integration (https://gateway.exfct.com/v1) across LLM providers",
         "Multi-region policy-pack governance without per-model custom engineering",
-        "Continuous CAR signing for enterprise buyer security questionnaires",
+        "Continuous MRA signing for enterprise buyer security questionnaires",
       ],
     },
     products: {

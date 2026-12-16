@@ -58,7 +58,7 @@ const COVERAGE_POSTURE = [
   {
     domain: "Legal & eDiscovery",
     frameworks: "FRE 902(13)/(14), ABA Formal Op. 512",
-    architecture: "VLT + The Attestation (CAR Export)",
+    architecture: "VLT + The Attestation (MRA Export)",
     status: "Generally Available",
   },
   {

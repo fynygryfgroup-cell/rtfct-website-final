@@ -39,7 +39,7 @@ SWEEP_RULES = [
     ("NM-01", re.compile(r"CIVITAS GROUP LLC \(doing business as RTFCT\)"), "CIVITAS GROUP LLC d/b/a EXFCT"),
     ("NM-02", re.compile(r"CIVITAS: Verified legal intelligence"), "Regulation Registry: Statutory intelligence with citations to primary sources"),
     ("NM-03", re.compile(r"Civitas Registry"), "Regulation Registry"),
-    ("NM-04", re.compile(r"Open Evidence Standard \(OES\)"), "exfct Cryptographic Attestation Record (CAR) standard"),
+    ("NM-04", re.compile(r"Open Evidence Standard \(OES\)"), "exfct Machine-Readable Artifact (MRA) standard"),
     ("NM-05", re.compile(r"Sidecar Capture"), "Record capture"),
     ("NM-06", re.compile(r"Verified Ledger Technology"), "Verified Ledger Trail"),
     ("NM-07", re.compile(r"rtfct-policy-wave"), "exfct-policy-wave"),

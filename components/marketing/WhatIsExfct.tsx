@@ -7,7 +7,7 @@ const HAIRLINE = 'rgba(255,255,255,0.5)'
 const PILLARS: { name: string; term: string; body: string }[] = [
   {
     name: 'exfct',
-    term: 'Cryptographic Attestation Record',
+    term: 'Machine-Readable Artifact',
     body: 'The lead product: cryptographic proof of every interaction. The record is self-verifying, so it does not rely on the word of the party producing it. Sidecar is how exfct operates \u2014 it runs alongside the AI system rather than inside it, so the model stack does not have to change.',
   },
   {
@@ -28,7 +28,7 @@ const PILLARS: { name: string; term: string; body: string }[] = [
 ]
 
 const INCLUDED = [
-  'exfct — the Cryptographic Attestation Record',
+  'exfct — the machine-readable artifact',
   'VLT — jurisdiction-aware vault and retention',
   'Policy Packs for all jurisdictions',
   'Tamper-evident attestations',

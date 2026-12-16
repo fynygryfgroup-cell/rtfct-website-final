@@ -103,7 +103,7 @@ export function MasterServicesAgreementSections(props: { primitives: LegalPrimit
         </DocP>
         <DocP>
           <Strong>1.3 &quot;CIVITAS Materials&quot;</Strong> means the Products, software, source and object code, APIs,
-          SDKs, Documentation, system architecture, Cryptographic Attestation Record (CAR) schemas, policy-pack frameworks,
+          SDKs, Documentation, system architecture, Machine-Readable Artifact (MRA) schemas, policy-pack frameworks,
           templates, methodologies, reports, and improvements supplied or developed by CIVITAS or its licensors.
         </DocP>
         <DocP>
@@ -169,7 +169,7 @@ export function MasterServicesAgreementSections(props: { primitives: LegalPrimit
           <Strong>2.2 Use Restrictions.</Strong> Client shall not, and shall not permit any third party to: (a) resell,
           sublicense, rent, lease, white-label, or provide sub-tenant access to the Services except under a separately
           executed EXFCT Channel &amp; Reseller Partner Agreement; (b) reverse engineer, decompile, disassemble, or attempt to
-          derive source code, cryptographic schemas, CAR formats, or enforcement algorithms; (c) circumvent security
+          derive source code, cryptographic schemas, MRA formats, or enforcement algorithms; (c) circumvent security
           controls, tenant isolation boundaries, or usage limits; (d) use the Services to build, train, or benchmark a
           competing product or conduct unauthorized penetration testing; (e) transmit malware or harmful code; or (f)
           use the Services in violation of applicable law or third-party rights.
@@ -194,7 +194,7 @@ export function MasterServicesAgreementSections(props: { primitives: LegalPrimit
           <Strong>3.2 CIVITAS Intellectual Property.</Strong> CIVITAS and its licensors retain all right, title, and
           interest in the Products, Services, CIVITAS Materials, Usage Data, and all derivative works thereof. Where
           CIVITAS translates Client policies into technical manifests, Client owns its underlying business policy text,
-          while CIVITAS retains ownership of reusable rule-engine templates, policy-pack frameworks, CAR schemas, and
+          while CIVITAS retains ownership of reusable rule-engine templates, policy-pack frameworks, MRA schemas, and
           implementation methodologies.
         </DocP>
         <DocP>
@@ -236,7 +236,7 @@ export function MasterServicesAgreementSections(props: { primitives: LegalPrimit
           Confidential Information using at least reasonable care and use it solely to perform under this Agreement.
           Standard exclusions apply for public, prior-known, independently developed, or rightfully third-party-received
           information. Confidentiality obligations survive for five (5) years, except that trade secrets (including
-          source code, CAR formats, cryptographic schemas, and deployment methodologies) remain protected for so long as
+          source code, MRA formats, cryptographic schemas, and deployment methodologies) remain protected for so long as
           they qualify as trade secrets under applicable law.
         </DocP>
       </section>
@@ -323,7 +323,7 @@ export function MasterServicesAgreementSections(props: { primitives: LegalPrimit
         <SectionH2>11. MANAGED SERVICE MODEL &amp; PARTNER CHANNELS</SectionH2>
         <DocP>
           <Strong>11.1 Managed Infrastructure &amp; Attribution.</Strong> All Products are delivered as managed services;
-          Client receives outputs and attestations but acquires no right to inspect source code or CAR internals. Resale
+          Client receives outputs and attestations but acquires no right to inspect source code or MRA internals. Resale
           or white-label sub-tenant provisioning requires a separate EXFCT Channel &amp; Reseller Partner Agreement and mandatory
           display of the canonical &quot;Powered by EXFCT&quot; attribution mark.
         </DocP>

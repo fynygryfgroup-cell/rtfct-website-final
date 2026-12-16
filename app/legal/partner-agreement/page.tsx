@@ -15,7 +15,7 @@ const SECTIONS: { heading: string; body: string }[] = [
   },
   {
     heading: "2. Cryptographic Perimeter",
-    body: "The Cryptographic Attestation Record never leaves the EXFCT cryptographic perimeter. The Partner's clients see the Partner's brand; EXFCT operates the process. This is cooperative distribution, not infrastructure licensing and not an air-gapped deployment.",
+    body: "The Machine-Readable Artifact never leaves the EXFCT cryptographic perimeter. The Partner's clients see the Partner's brand; EXFCT operates the process. This is cooperative distribution, not infrastructure licensing and not an air-gapped deployment.",
   },
   {
     heading: "3. Co-Brand Lock",

@@ -6,7 +6,7 @@ import QuickstartWorkbench from '@/components/how-to/QuickstartWorkbench'
 export const metadata: Metadata = {
   title: 'Interactive Quickstart — How To — EXFCT',
   description:
-    'Three-stage interactive EXFCT integration flow: stack selection, Record / Clearance / Tribunal configuration diff with live CAR receipt test, and 7-day automated provisioning timeline.',
+    'Three-stage interactive EXFCT integration flow: stack selection, Record / Clearance / Tribunal configuration diff with live MRA receipt test, and 7-day automated provisioning timeline.',
 }
 
 export default function HowToQuickstartPage() {
@@ -20,7 +20,7 @@ export default function HowToQuickstartPage() {
       <HowToSection heading="Integration Workbench">
         <p className="mb-6 text-sm font-normal leading-relaxed text-white/75">
           Select your runtime stack, switch between Record, Clearance (+), and Tribunal execution
-          modes, test a call to inspect a SHA3-256 Cryptographic Attestation Record (CAR) receipt, and
+          modes, test a call to inspect a SHA3-256 Machine-Readable Artifact (MRA) receipt, and
           review the Statement of Work (§ 2) provisioning milestones from namespace creation through
           Day 10 production cutover.
         </p>

@@ -111,7 +111,7 @@ export function AcceptableUseSections(props: { primitives: LegalPrimitives }): J
           </li>
           <li>
             <Strong>(d) Reverse Engineer or Benchmark:</Strong> Decompile, disassemble, decode, or reverse engineer any
-            EXFCT Product, Cryptographic Attestation Record (CAR) schema, cryptographic signing pipeline, or policy engine, or
+            EXFCT Product, Machine-Readable Artifact (MRA) schema, cryptographic signing pipeline, or policy engine, or
             publish unauthorized competitive benchmarks;
           </li>
           <li>

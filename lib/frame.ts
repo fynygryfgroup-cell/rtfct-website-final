@@ -1,26 +1,19 @@
-/** EXFCT unified frame geometry across all three sites. */
+// Canonical Prague frame dimensions (px). Every fixed chrome surface derives
+// its geometry from these constants so the frame can never drift out of spec.
 export const FRAME = {
   top: 96,
   bottom: 120,
+  /** Bottom bar collapses below the desktop breakpoint. */
   bottomMobile: 64,
+  /** Rails and sub-bar are the spec dimensions reduced by 25%. */
   left: 54,
   right: 54,
   subBar: 36,
+  /** Rail buttons are identical on both sides: seven slots of equal height. */
+  railSlots: 7,
+  /** Desktop breakpoint at which the left/right rails appear. */
   desktopMin: 1024,
-} as const;
+} as const
 
-/** EXFCT color palette (spec Section 3) */
-// Void #050505 - page background
-// Card Ink #0A0A1A - card/panel/summary card backgrounds
-export const VOID = "#050505";
-export const CARD_INK = "#0A0A1A";
-// Hairline #1A1A1A - borders, dividers, inactive dots, toggle track
-export const HAIRLINE = "#1A1A1A";
-// Gold #C9A227 - buttons, links, accents, funnel-stage active word highlight, MENU/site-section active pill
-export const GOLD = "#C9A227";
-// Burnt Orange #CC5500 - hero spark, active-page marker, tags
-export const BURNT_ORANGE = "#CC5500";
-// Warm White #F0F0F0 - secondary text
-export const WARM_WHITE = "#F0F0F0";
-// White #FFFFFF - primary text and pill type
-export const WHITE = "#FFFFFF";
+/** 1px white hairline at 50% opacity — frames every chrome edge and every structural divider. */
+export const HAIRLINE = 'rgba(255,255,255,0.5)'

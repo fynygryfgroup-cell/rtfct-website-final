@@ -26,7 +26,7 @@ export default function ProductTribunalPage() {
           Clearance governs a single turn at the perimeter. Tribunal governs the multi-step, stateful agent loop.
           It is engineered around three escalating governance layers matched to agent autonomy and causal chain
           depth — Observe, Enforce, and Orchestrate — and runs in three modes: Retrospective, Real-time, and
-          Pre-execution. Every adjudication is sealed as a Cryptographic Attestation Record (CAR) into the VLT.
+          Pre-execution. Every adjudication is sealed as a Machine-Readable Artifact (MRA) into the VLT.
         </p>
       }
       features={[

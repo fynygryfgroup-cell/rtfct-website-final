@@ -22,8 +22,8 @@ export default function ProductRecordPage() {
       overview={
         <p>
           Record runs out of band. It never sits in the request path, so production response times are untouched
-          while every prompt, completion, model version, and lineage proof is sealed as a Cryptographic Attestation Record (CAR)
-          into the VLT. Built for continuous audit trails without touching production response
+          while every prompt, completion, model version, and lineage proof is sealed as a Machine-Readable
+          Artifact (MRA) into the VLT. Built for continuous audit trails without touching production response
           times. Record is the core base product across all tiers (Emergent through Sovereign); add Clearance (+)
           when you need inline gating and Tribunal when autonomous agents act on your behalf.
         </p>
@@ -39,7 +39,7 @@ export default function ProductRecordPage() {
         },
         {
           term: 'Sealed Into VLT',
-          body: 'Every capture is compiled into a SHA3-256 hash-chained Cryptographic Attestation Record (CAR) and filed append-only into the VLT.',
+          body: 'Every capture is compiled into a SHA3-256 hash-chained Machine-Readable Artifact (MRA) and filed append-only into the VLT.',
         },
         {
           term: 'Model Lineage',

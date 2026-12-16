@@ -13,7 +13,7 @@ const comparisonRows = [
   },
   {
     capability: "Cryptographic evidence chain",
-    exfct: "SHA3-256 Cryptographic Attestation Records (CARs) at inference",
+    exfct: "SHA3-256 Machine-Readable Artifacts (MRAs) at inference",
     oneTrust: "Documented records",
     normAi: "Mapped requirements",
     credoAi: "Assessment records",
@@ -47,7 +47,7 @@ const v1ReferenceDocs = [
       "Record captures prompts, completions, and model metadata asynchronously without runtime inference latency impact.",
       "Clearance operates inline as a reverse-proxy perimeter gateway enforcing jurisdictional policy packs prior to delivery.",
       "Tribunal evaluates stateful agent tool calls, memory mutations, and sub-agent delegations before execution.",
-      "VLT seals every Cryptographic Attestation Record (CAR) into an append-only SHA3-256 hash chain with Merkle attestation.",
+      "VLT seals every Machine-Readable Artifact (MRA) into an append-only SHA3-256 hash chain with Merkle attestation.",
     ],
     code: `Client App / Agent Runtime
   ├─► Record (Async Capture · no runtime inference latency impact) ─► VLT Ledger (SHA3-256)
@@ -81,14 +81,14 @@ const client = new OpenAI({
     category: "V1 REFERENCE SPEC · CRYPTOGRAPHY",
     title: "SHA3-256 Chain-of-Custody Verification",
     summary:
-      "Independent verification procedure for Cryptographic Attestation Records (CARs) sealed in the VLT append-only ledger.",
+      "Independent verification procedure for Machine-Readable Artifacts (MRAs) sealed in the VLT append-only ledger.",
     details: [
-      "Each CAR JSON-LD payload binds UTC timestamp, model identifier, policy decision matrix, and previous ledger hash.",
+      "Each MRA JSON-LD payload binds UTC timestamp, model identifier, policy decision matrix, and previous ledger hash.",
       "Recompute SHA3-256 over the canonicalized payload and verify inclusion against the signed Merkle root.",
       "Verification runs offline without calling EXFCT infrastructure, supporting FRE 902(13)/(14) authentication workflows.",
     ],
     code: `{
-  "schema": "exfct.car.v1",
+  "schema": "exfct.mra.v1",
   "utc_timestamp": "2026-12-08T14:23:09.412Z",
   "prev_hash": "sha3-256:9f84c2...1e7a",
   "payload_hash": "sha3-256:a8f2c1...d4e9",
@@ -289,8 +289,8 @@ export default function ResourcesPageBody() {
                 vertical: "LEGAL",
                 title: "Multi-matter legal research isolation topology",
                 outcome:
-                  "Illustrative matter-segregated AI research deployment combining Record capture, Clearance matter-boundary rules, and verifiable CAR audit exports.",
-                metrics: ["4,200+ matter namespaces", "SHA3-256 CAR export", "BYOK key isolation"],
+                  "Illustrative matter-segregated AI research deployment combining Record capture, Clearance matter-boundary rules, and verifiable MRA audit exports.",
+                metrics: ["4,200+ matter namespaces", "SHA3-256 MRA export", "BYOK key isolation"],
               },
               {
                 vertical: "FINANCIAL SERVICES",

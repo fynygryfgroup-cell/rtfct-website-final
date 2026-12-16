@@ -1,8 +1,8 @@
-"use client";
-
-import { FRAME, HAIRLINE } from '@/lib/frame';
-import { usePathname } from 'next/navigation';
-import { useHomeView } from './HomeViewContext';
+"use client"
+import { usePathname } from 'next/navigation'
+import { FRAME, HAIRLINE } from '@/lib/frame'
+import { useHomeView } from './HomeViewContext'
+import { DECK_SLIDES } from './SubBar'
 
 /**
  * The lower sub-nav bar: the mirror of the upper one. It always carries the
@@ -11,8 +11,6 @@ import { useHomeView } from './HomeViewContext';
  * five seconds so they never sit on top of the reading experience — hovering or
  * tabbing brings them straight back.
  */
-const DECK_SLIDES = 12
-
 export default function SubBarBottom() {
   const pathname = usePathname()
   const isHome = pathname === '/'
@@ -24,7 +22,7 @@ export default function SubBarBottom() {
     <div className="rft-subbar-bottom-wrap">
       <nav className="rft-subbar-bottom" aria-label="Deck exits">
         <span className="rft-subbar-bottom-copy">
-          © 2026 FYNYGRYF GROUP, LLC. All Rights Reserved.
+          ©2026. FYNYGRYF GROUP LLC. All Rights Reserved.
         </span>
 
         {actionsVisible && (

@@ -9,9 +9,9 @@ const LETTERS = [
   { char: 'C', weight: 300 },
   { char: 'T', weight: 400 },
 ]
-// The E-X-F-C-T interstitial reveal, slowed to 5 seconds total.
-// 5 × 500 + 1000 + 1000 = 5000ms = 5s
-const FIRST_VISIT = { letter: 500, hold: 1000, exit: 1000 } as const
+// The E-X-F-C-T section curtain, slowed into the opening title card:
+// 5 × 480 + 1200 + 1200 = 4.8s, against the curtain's 1.6s.
+const FIRST_VISIT = { letter: 480, hold: 1200, exit: 1200 } as const
 // Returning visitors have seen the wordmark. The sweep stays as the load cover
 // but runs at a third of the length, so it reads as a curtain, not a title card.
 const RETURNING = { letter: 100, hold: 180, exit: 420 } as const

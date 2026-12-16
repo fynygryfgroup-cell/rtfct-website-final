@@ -6,7 +6,7 @@ describe('Product dossier', () => {
   it('renders the dossier structure without navigation links', () => {
     const { container } = render(<ProductRtfctPage />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/rtfct: The Attestation/i)
-    expect(screen.getByText('Cryptographic Attestation Record')).toBeInTheDocument()
+    expect(screen.getByText('Machine-Readable Artifact')).toBeInTheDocument()
     for (const heading of ['What It Is', 'Overview', 'Evidentiary Use Cases']) {
       expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
     }

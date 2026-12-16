@@ -19,7 +19,7 @@ const TABS: { id: PortalTabId; label: string; badge: string }[] = [
 
 const LEDGER_ROWS = [
   {
-    receiptId: 'car-2026-884102',
+    receiptId: 'mra-2026-884102',
     timestamp: '2026-12-08T16:42:11Z',
     jurisdiction: 'US · SEC 17a-4',
     model: 'gpt-4.1-enterprise',
@@ -28,7 +28,7 @@ const LEDGER_ROWS = [
     outcome: 'ALLOW',
   },
   {
-    receiptId: 'car-2026-884098',
+    receiptId: 'mra-2026-884098',
     timestamp: '2026-12-08T16:41:54Z',
     jurisdiction: 'EU · AI ACT ANNEX III',
     model: 'claude-3-7-sonnet',
@@ -37,7 +37,7 @@ const LEDGER_ROWS = [
     outcome: 'FLAGGED',
   },
   {
-    receiptId: 'car-2026-884089',
+    receiptId: 'mra-2026-884089',
     timestamp: '2026-12-08T16:40:19Z',
     jurisdiction: 'US-CA · ADMT / HR',
     model: 'gemini-2.5-pro',
@@ -46,7 +46,7 @@ const LEDGER_ROWS = [
     outcome: 'ENFORCED',
   },
   {
-    receiptId: 'car-2026-884074',
+    receiptId: 'mra-2026-884074',
     timestamp: '2026-12-08T16:38:03Z',
     jurisdiction: 'US · HIPAA CLINICAL',
     model: 'bedrock-claude-v3',
@@ -118,7 +118,7 @@ const TRIBUNAL_DECISIONS = [
     toolCall: 'query-matter-index',
     layer: 'OBSERVE (FIRM)',
     mode: 'RETROSPECTIVE',
-    verdict: 'RECORDED · CAR SEALED',
+    verdict: 'RECORDED · MRA SEALED',
   },
 ]
 
@@ -173,7 +173,7 @@ export default function PortalPreview() {
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-white">
-                VLT LEDGER EXPLORER — HASH-CHAINED CAR RECORDS
+                VLT LEDGER EXPLORER — HASH-CHAINED MRA RECORDS
               </h3>
               <span className="text-[11px] uppercase tracking-[0.14em] text-white/50">
                 ZERO-KNOWLEDGE BYOK CUSTODY · APPEND-ONLY
@@ -295,7 +295,7 @@ export default function PortalPreview() {
               {(
                 [
                   { id: 'pdf', label: 'SIGNED PDF DOSSIER' },
-                  { id: 'json-ld', label: 'JSON-LD CAR BUNDLE' },
+                  { id: 'json-ld', label: 'JSON-LD MRA BUNDLE' },
                   { id: 'csv', label: 'AUDITOR CSV LEDGER' },
                 ] as const
               ).map((fmt) => (
@@ -319,7 +319,7 @@ export default function PortalPreview() {
                 BUNDLE PREVIEW · FORMAT: {exportFormat.toUpperCase()}
               </p>
               <p className="mt-2">
-                Packages all VLT hash-chained Cryptographic Attestation Records (CARs), Clearance inline
+                Packages all VLT hash-chained Machine-Readable Artifacts (MRAs), Clearance inline
                 policy decisions, and Tribunal tool-call verdicts for the selected date range into a
                 single tamper-evident export with an independent SHA3-256 verification manifest.
               </p>

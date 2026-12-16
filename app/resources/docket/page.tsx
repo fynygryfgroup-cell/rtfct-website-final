@@ -20,7 +20,7 @@ const PROOF_PACK_SPECS = [
   },
   {
     heading: 'LEDGER SPECIFICATION',
-    body: 'SHA3-256 signing and append-only hash chaining over every captured inference event and agent execution decision, producing Cryptographic Attestation Records (CARs) whose integrity is independently verifiable offline.',
+    body: 'SHA3-256 signing and append-only hash chaining over every captured inference event and agent execution decision, producing Machine-Readable Artifacts (MRAs) whose integrity is independently verifiable offline.',
   },
   {
     heading: 'RETENTION ANCHOR',

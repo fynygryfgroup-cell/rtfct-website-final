@@ -46,7 +46,7 @@ const NODES: FlowNode[] = [
     subtitle: 'Autonomous Execution',
     placement: 'Agent Tool-Call Boundary · Observe / Enforce / Orchestrate',
     executionPosture: 'Retrospective, Real-time, and Pre-execution governance across multi-step agent tool calls',
-    cryptoPosture: 'Every causal step and tool invocation is sealed into a signed Cryptographic Attestation Record (CAR) linked to its parent decision.',
+    cryptoPosture: 'Every causal step and tool invocation is sealed into a signed Machine-Readable Artifact (MRA) linked to its parent decision.',
     headers: ['x-exfct-outcome', 'x-exfct-enforced'],
     detail:
       'Monitors and gates autonomous tool execution across Observe (Firm), Enforce (Enterprise), and Orchestrate (Sovereign) layers—preventing unauthorized state mutations, privilege escalation, or unapproved disclosures.',
@@ -58,7 +58,7 @@ const NODES: FlowNode[] = [
     subtitle: 'Evidentiary Persistence',
     placement: 'Append-Only Hash-Chained Vault',
     executionPosture: 'Asynchronous persistence without runtime inference latency impact',
-    cryptoPosture: 'SHA3-256 hash-chained, Merkle-attested Cryptographic Attestation Records (CARs) encrypted with customer-managed BYOK / HSM keys.',
+    cryptoPosture: 'SHA3-256 hash-chained, Merkle-attested Machine-Readable Artifacts (MRAs) encrypted with customer-managed BYOK / HSM keys.',
     headers: ['vlt-retention-floor: 1,095d / 1,460d'],
     detail:
       'Anchors every Record capture, Clearance decision, and Tribunal intervention into a tamper-evident ledger engineered to support statutory 1,095-day (3-year) and 1,460-day (4-year) retention floors.',

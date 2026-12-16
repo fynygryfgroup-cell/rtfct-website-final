@@ -38,9 +38,9 @@ This is the gap that kills AI governance programs: the moment when a regulator a
 
 ## What the Logs Should Have Shown
 
-If either firm had deployed forensic-grade inference logging — what EXFCT calls the exfct Cryptographic Attestation Record (CAR) standard — the SEC's examination would have looked different.
+If either firm had deployed forensic-grade inference logging — what EXFCT calls the exfct Machine-Readable Artifact (MRA) standard — the SEC's examination would have looked different.
 
-An exfct CAR-compliant log for an AI-driven investment recommendation includes:
+An exfct MRA-compliant log for an AI-driven investment recommendation includes:
 
 - **Input provenance:** What data fed the model? Market data, analyst reports, economic indicators? Where did it come from? When was it retrieved?
 - **Model identity:** Which model version generated the recommendation? What were its training parameters? Was it fine-tuned on proprietary data, or was it a general-purpose model?
@@ -49,7 +49,7 @@ An exfct CAR-compliant log for an AI-driven investment recommendation includes:
 - **Client delivery:** What was ultimately communicated to the client? How did it differ from the raw AI output?
 - **Cryptographic integrity:** Is the log tamper-evident? Can the firm prove the log was not altered after the fact?
 
-Under FRE 902(13) and (14), a properly maintained exfct CAR log is self-authenticating. The firm does not need a witness to testify to its accuracy. The cryptographic proof speaks for itself.
+Under FRE 902(13) and (14), a properly maintained exfct MRA log is self-authenticating. The firm does not need a witness to testify to its accuracy. The cryptographic proof speaks for itself.
 
 ## The Lesson for GCs and CISOs
 

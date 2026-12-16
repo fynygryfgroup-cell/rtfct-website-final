@@ -108,7 +108,7 @@ export function PartnerAgreementSections(props: { primitives: LegalPrimitives })
       <section className="space-y-4">
         <SectionH2>2. Cryptographic Perimeter &amp; Managed Service Integrity</SectionH2>
         <DocP>
-          The Cryptographic Attestation Record (CAR) formats, enforcement engines, and KMS/HSM cryptographic signing keys never
+          The Machine-Readable Artifact (MRA) formats, enforcement engines, and KMS/HSM cryptographic signing keys never
           leave CIVITAS&apos;s managed cryptographic perimeter. End Customers see Partner&apos;s brand; CIVITAS operates
           the sovereign VLT ledger as an independent third-party custodian. Partner shall not alter, strip, or
           misrepresent SHA3-256 hashes, Ed25519 signatures, per-tenant Merkle proofs, or Chain-of-Custody attestations.

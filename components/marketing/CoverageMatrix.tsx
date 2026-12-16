@@ -46,7 +46,7 @@ export const COVERAGE_RULES: CoverageRule[] = [
     yamlSnippet: `rule_id: sec-17a4-comms-archive
 enforcement: inline
 actions:
-  - seal_car: sha3-256
+  - seal_mra: sha3-256
   - vlt_retention_days: 1095
   - require_supervisory_metadata: true`,
   },
@@ -117,7 +117,7 @@ enforcement: pre-execution
 tribunal_mode: pre-execution
 actions:
   - require_clinician_approval: [ehr_write, order_rx]
-  - seal_car: sha3-256
+  - seal_mra: sha3-256
   - vlt_retention_days: 1095`,
   },
   {
@@ -223,7 +223,7 @@ enforcement: pre-execution
 tribunal_mode: pre-execution
 actions:
   - block_unsafe_tool_execution: true
-  - foia_producible_car: true
+  - foia_producible_mra: true
   - vlt_retention_days: 1095`,
   },
 ]

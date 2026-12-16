@@ -213,7 +213,7 @@ export function SecurityTrustSections(props: { primitives: LegalPrimitives }): J
         <DocP>
           <Strong>6.2 No Legal Advice; No Warranty of Judicial Admissibility (MSA § 7.4).</Strong> CIVITAS GROUP LLC
           d/b/a EXFCT is a technology infrastructure provider and does not provide legal, regulatory, or audit advice.
-          The admissibility, authentication, and evidentiary weight of any Cryptographic Attestation Record (CAR) or VLT record
+          The admissibility, authentication, and evidentiary weight of any Machine-Readable Artifact (MRA) or VLT record
           in any judicial, arbitral, or administrative proceeding are determined solely by the presiding tribunal under
           applicable rules of evidence.
         </DocP>

@@ -3,7 +3,7 @@ import ProductDossier from '@/components/ProductDossier'
 
 export const metadata: Metadata = {
   title: "White-Label — Partner Distribution — EXFCT",
-  description: "Cooperative distribution. Resell EXFCT under your brand; the Cryptographic Attestation Record never leaves our cryptographic perimeter.",
+  description: "Cooperative distribution. Resell EXFCT under your brand; the Machine-Readable Artifact never leaves our cryptographic perimeter.",
 }
 
 export default function ProductWhiteLabelPage() {
@@ -19,7 +19,7 @@ export default function ProductWhiteLabelPage() {
           Every surface — management portals, compliance reports, and client-facing dashboards —
           carries your logo, your custom color palette, and your domain. CIVITAS GROUP LLC manages the
           underlying execution layer: the inference interception, exfct compilation, VLT vault
-          filing, and attestation rendering. The Cryptographic Attestation Record never leaves our
+          filing, and attestation rendering. The Machine-Readable Artifact never leaves our
           cryptographic perimeter. Your clients see your brand. We manage the engine.
           &ldquo;Powered by EXFCT&rdquo; appears in the footer as a non-negotiable co-brand seal.
           You invoice your clients; we invoice you at wholesale rates.
@@ -55,7 +55,7 @@ export default function ProductWhiteLabelPage() {
         heading: 'Critical Architectural Requirement',
         body: (
           <p>
-            The exfct (Cryptographic Attestation Record) never leaves our vault perimeter under any
+            The exfct (Machine-Readable Artifact) never leaves our vault perimeter under any
             White-Label deployment. The partner retains 100% control over the client relationship,
             retail billing, and front-end experience. CIVITAS GROUP LLC retains exclusive custody over the
             interception engine, exfct generation, and VLT filing layer.
