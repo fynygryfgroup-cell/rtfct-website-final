@@ -44,7 +44,7 @@ const BARS_CSS = `
 body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero-intro .rft-subbar-wrap,body.rft-hero-intro .rft-subbar-bottom-wrap,body.rft-hero-intro .rft-leftrail,body.rft-hero-intro .rft-rightrail{opacity:0;pointer-events:none;}
 .rft-topbar-mark{display:inline-flex;align-items:center;align-self:flex-start;background:transparent;border:0;padding:0;cursor:pointer;}
 .rft-exfct-svg{height:0.65in;width:auto;display:block;}
-.rft-sigil{position:absolute;top:12px;right:12px;height:0.75in;width:0.75in;pointer-events:none;filter:drop-shadow(-3px 2px 3px rgba(0,0,0,0.9));}
+.rft-sigil{position:absolute;top:12px;right:12px;height:0.75in;width:0.75in;pointer-events:none;}
 .rft-civitas-svg{height:0.765in;max-height:100%;width:auto;max-width:60vw;object-fit:contain;display:block;align-self:flex-end;}
 @media (max-width:${FRAME.desktopMin - 1}px){
   .rft-bottombar{height:${FRAME.bottomMobile}px;padding-right:12px;}

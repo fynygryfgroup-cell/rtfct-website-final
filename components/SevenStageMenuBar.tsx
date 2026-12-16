@@ -67,7 +67,7 @@ export function SevenStageMenuBar(props: {
   hairlineColor?: string;
 }): React.JSX.Element {
   const [search, setSearch] = useState("");
-  const hairline = props.hairlineColor ?? "rgba(255, 255, 255, 0.14)";
+  const hairline = props.hairlineColor ?? "#1A1A1A";
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.location.search) {
@@ -80,7 +80,8 @@ export function SevenStageMenuBar(props: {
       aria-label="7-stage funnel navigation"
       style={{
         display: "flex",
-        flex: 1,
+        flex: "1 1 auto",
+        minWidth: 0,
         alignItems: "stretch",
         height: "100%",
         overflowX: "auto",
@@ -100,18 +101,17 @@ export function SevenStageMenuBar(props: {
             href={href}
             aria-current={isActive ? "step" : undefined}
             style={{
-              flex: 1,
-              minWidth: 0,
+              flex: "0 0 auto",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
               height: "100%",
-              padding: "0 10px",
+              padding: "0 14px",
               borderRight: `1px solid ${hairline}`,
               fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
-              fontSize: "10px",
+              fontSize: "9px",
               fontWeight: isActive ? 500 : 400,
-              letterSpacing: "0.2em",
+              letterSpacing: "0.14em",
               textTransform: "uppercase",
               textDecoration: "none",
               whiteSpace: "nowrap",
