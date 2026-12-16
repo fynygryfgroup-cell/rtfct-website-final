@@ -13,7 +13,7 @@ But here’s the **real problem**: **Most AI systems are black boxes.** You can�
 
 ## Why This Matters Now
 
-The US is **following the EU’s lead**. In 2024, the **White House issued an executive order** on AI safety, requiring **bias audits, explainability, and third-party testing** for high-risk AI systems. In 2025, **Congress is expected to pass a federal AI law**—with **fines and criminal penalties** for non-compliance.
+The US is **following the EU’s lead**. **Executive Order 14409 (June 2, 2026)** establishes a voluntary pre-release review framework for covered frontier models and prioritizes cyber defense for federal AI systems (it does not mandate bias audits). Meanwhile, Congress may pass a federal AI law, though no comprehensive federal statute exists as of December 2026.
 
 And it’s not just **government regulators**. **Customers** are starting to **demand AI compliance proofs** before signing contracts. **Investors** are asking for **AI risk assessments** before funding rounds. And **insurers**? They’re **excluding AI-related claims** if you can’t prove due diligence.
 
@@ -21,7 +21,7 @@ And it’s not just **government regulators**. **Customers** are starting to **d
 
 EXFCT is the **only platform** built for **AI compliance at scale**. Here’s how we protect you:
 
-**Sovereign Vault** stores your **AI training data and models in a compliant, auditable format**, so your **controls are enforced and evidenced**. **Clearance** enforces **your AI policies in real time**, ensuring every decision is **explainable, bias-free, and logged**. And **Forge**? That’s your **tamper-proof evidence** that your AI is **compliant, auditable, and defensible**.
+**VLT** stores your **AI training data and models in a compliant, auditable format**, so your **controls are enforced and evidenced**. **Clearance** enforces **your AI policies in real time**, ensuring every decision is **explainable, bias-free, and logged**. And **VLT**? That’s your **tamper-proof evidence** that your AI is **compliant, auditable, and defensible**.
 
 No more **hoping** your AI is compliant. With EXFCT, you **know**.
 

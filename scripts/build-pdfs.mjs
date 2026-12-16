@@ -143,7 +143,7 @@ async function renderPdf({ title, subtitle, meta, blocks, footer }) {
     }
   }
 
-  page.drawText('EXFCT', { x: MARGIN, y: cursor, size: 10, font: bold, color: GOLD })
+  page.drawText('RTFCT', { x: MARGIN, y: cursor, size: 10, font: bold, color: GOLD })
   cursor -= 28
   draw(title.toUpperCase(), { size: 20, color: INK, font: bold })
   if (subtitle) {
@@ -215,13 +215,13 @@ async function main() {
     {
       dir: path.join(CONTENT, 'whitepapers'),
       out: path.join(OUT, 'whitepapers'),
-      footer: 'EXFCT WHITEPAPER',
+      footer: 'RTFCT WHITEPAPER',
       lead: (doc) => (typeof doc.data.abstract === 'string' ? `## Abstract\n\n${doc.data.abstract}\n\n` : ''),
     },
     {
       dir: path.join(CONTENT, 'webinars'),
       out: path.join(OUT, 'webinars'),
-      footer: 'EXFCT WEBINAR SLIDES',
+      footer: 'RTFCT WEBINAR SLIDES',
       lead: () => '',
     },
   ]

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "Global Patchwork — Navigating Multi-Layered AI Regulation | EXFCT",
@@ -18,14 +19,14 @@ const REGULATION_LEVELS = [
         penalty: "$500 first violation • $1,500 subsequent",
       },
       {
-        name: "Chicago Municipal Code",
+        name: "Illinois AI Video Interview Act (820 ILCS 42)",
         description: "Requires consent and disclosures for AI video interview analysis.",
         penalty: "Statutory damages + class-action exposure",
       },
       {
         name: "San Francisco Facial Recognition Ban",
         description: "Prohibits municipal use of facial recognition and imposes transparency requirements for commercial AI.",
-        penalty: "Up to $10,000 per violation",
+        penalty: "Prohibits municipal use; no commercial penalty provision",
       },
     ],
   },
@@ -46,7 +47,7 @@ const REGULATION_LEVELS = [
       {
         name: "Texas TRAIGA",
         description: "Prohibits AI models designed to induce self-harm, deceive voters, or systematically discriminate.",
-        penalty: "Up to $10,000 per infraction",
+        penalty: "Up to $10,000–$200,000 per violation (HB 149)",
       },
     ],
   },
@@ -57,15 +58,15 @@ const REGULATION_LEVELS = [
       {
         name: "Executive Order 14409",
         description: "Establishes a federal framework for AI safety, security, and trustworthiness, including a voluntary 30-day pre-release review for covered frontier models.",
-        penalty: "Loss of federal contracts + debarment",
+        penalty: "Voluntary framework; non-participation carries no direct penalty, though federal procurement standards apply separately",
       },
       {
         name: "FTC Act (Section 5)",
         description: "Prosecutes 'unfair or deceptive practices' related to AI, including bias, unauthorized data scraping, and deepfakes.",
-        penalty: "Up to $53,088 per violation (16 CFR 1.98) + algorithmic disgorgement",
+        penalty: "Up to $53,088 per violation for rule violations (16 CFR 1.98); Section 5 actions typically result in consent orders and consumer redress + algorithmic disgorgement",
       },
       {
-        name: "EEOC Algorithmic Accountability",
+        name: "EEOC Title VII AI Enforcement",
         description: "Enforces Title VII against employers using AI hiring tools that result in disparate impact.",
         penalty: "Back pay + compensatory/punitive damages",
       },
@@ -104,7 +105,7 @@ const REGULATION_LEVELS = [
       {
         name: "UN AI Resolution",
         description: "Global consensus resolution calling for safe, secure, and trustworthy AI development.",
-        penalty: "Diplomatic pressure + trade restrictions",
+        penalty: "Non-binding; shapes diplomatic expectations and future treaty work",
       },
       {
         name: "OECD AI Principles",
@@ -160,22 +161,22 @@ export default function JurisdictionsGlobalPatchworkPage() {
       </section>
 
       {/* Regulation Levels */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             Five Layers of AI Governance
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             From Local Ordinances to Global Treaties
           </h2>
           <div className="space-y-24">
             {REGULATION_LEVELS.map((level) => (
-              <div key={level.level} className="border-t border-white/10 pt-12">
+              <div key={level.level} className="border-t border-white/50 pt-12">
                 <h3 className="text-2xl font-light uppercase mb-6">{level.level}</h3>
                 <p className="text-lg text-white/70 mb-8">{level.description}</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {level.examples.map((example) => (
-                    <article key={example.name} className="border border-white/10 p-6">
+                    <article key={example.name} className="border border-white/50 p-6">
                       <h4 className="text-lg font-light uppercase mb-3">{example.name}</h4>
                       <p className="text-sm text-white/70 mb-4">{example.description}</p>
                       <p className="text-xs text-[#C9A227] tracking-[0.06em] uppercase">
@@ -191,17 +192,17 @@ export default function JurisdictionsGlobalPatchworkPage() {
       </section>
 
       {/* Compliance Action Plan */}
-      <section className="px-8 lg:px-20 py-24 bg-black/20">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             Your Roadmap to Compliance
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             Global AI Compliance Action Plan
           </h2>
           <div className="space-y-8">
             {COMPLIANCE_ACTION_PLAN.map((step) => (
-              <div key={step.step} className="border border-white/10 p-8">
+              <div key={step.step} className="border border-white/50 p-8">
                 <h3 className="text-xl font-light uppercase mb-4">{step.step}</h3>
                 <p className="text-white/70">{step.description}</p>
               </div>
@@ -211,12 +212,13 @@ export default function JurisdictionsGlobalPatchworkPage() {
       </section>
 
       {/* EXFCT Solution */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
+          <ContextRule className="mb-16" />
+          <p className="std-eyebrow mb-8">
             The Only Structural Solution
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
+          <h2 className="std-h2 mb-14">
             EXFCT Covers Every Jurisdiction, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">

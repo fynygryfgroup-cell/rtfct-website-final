@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "United Kingdom — A Multi-Regulator Approach | EXFCT",
@@ -109,17 +110,17 @@ export default function JurisdictionsUnitedKingdomPage() {
       </section>
 
       {/* UK Regulators */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             Sector-Specific Enforcement
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             UK Regulators & Their Domains
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {UK_REGULATORS.map((regulator) => (
-              <article key={regulator.name} className="border border-white/10 p-8 flex flex-col">
+              <article key={regulator.name} className="border border-white/50 p-8 flex flex-col">
                 <h3 className="text-xl font-light uppercase mb-4 leading-tight">{regulator.name}</h3>
                 <p className="text-sm font-bold text-white/90 mb-2">{regulator.domain}</p>
                 <p className="text-sm text-white/70 leading-relaxed mb-4">
@@ -135,17 +136,17 @@ export default function JurisdictionsUnitedKingdomPage() {
       </section>
 
       {/* UK AI Principles */}
-      <section className="px-8 lg:px-20 py-24 bg-black/20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             Government Guidelines
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             UK AI Principles
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {UK_AI_PRINCIPLES.map((principle) => (
-              <article key={principle.principle} className="border border-white/10 p-8 flex flex-col">
+              <article key={principle.principle} className="border border-white/50 p-8 flex flex-col">
                 <h3 className="text-lg font-light uppercase mb-4 leading-tight">{principle.principle}</h3>
                 <p className="text-sm text-white/70 leading-relaxed mt-auto">
                   {principle.description}
@@ -157,17 +158,17 @@ export default function JurisdictionsUnitedKingdomPage() {
       </section>
 
       {/* Key Legislation */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             Legal Framework
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             Key UK Legislation Affecting AI
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
             {KEY_LEGISLATION.map((law) => (
-              <article key={law.name} className="border border-white/10 p-8 flex flex-col">
+              <article key={law.name} className="border border-white/50 p-8 flex flex-col">
                 <h3 className="text-xl font-light uppercase mb-4 leading-tight">{law.name}</h3>
                 <p className="text-sm text-white/70 leading-relaxed mt-auto">
                   {law.description}
@@ -179,12 +180,13 @@ export default function JurisdictionsUnitedKingdomPage() {
       </section>
 
       {/* EXFCT Solution */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
+          <ContextRule className="mb-16" />
+          <p className="std-eyebrow mb-8">
             The Only Structural Solution
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
+          <h2 className="std-h2 mb-14">
             EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">

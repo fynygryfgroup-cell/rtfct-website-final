@@ -38,7 +38,7 @@ export default function TerminalPanel() {
           <div className="w-3 h-3 rounded-full bg-[#1A1A1A]"/>
           <div className="w-3 h-3 rounded-full bg-[#C9A227]/60"/>
           <div className="w-3 h-3 rounded-full bg-[#CC5500] animate-pulse"/>
-          <span className="ml-3 font-montserrat text-[10px] text-white/25">exfct-interceptor — bash</span>
+          <span className="ml-3 font-montserrat text-[10px] text-white/25">exfct-clearance — bash</span>
         </div>
         <div className="p-5 font-montserrat text-[11px] leading-[1.65]">
           {lines.map((l, i) => (

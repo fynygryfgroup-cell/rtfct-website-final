@@ -28,7 +28,7 @@ const stages: Stage[] = [
     m2Title: "Mode",
     m2Value: "Watch-Only (New Tenant)",
     json: {
-      gateway: "exfct-interceptor",
+      gateway: "exfct-clearance",
       client_environment: "production-us-east-1",
       mode: "AUDIT",
       tenant: "example-tenant",
@@ -61,7 +61,7 @@ const stages: Stage[] = [
     description:
       "Allowed requests are forwarded by the gateway to your model provider. Held requests wait for a named human reviewer; blocked requests never reach the model.",
     m1Title: "Transport Layer",
-    m1Value: "TLS via Gateway",
+    m1Value: "TLS via Clearance Gateway",
     m2Title: "Overhead",
     m2Value: "Reported per Tenant",
     json: {
@@ -83,7 +83,7 @@ const stages: Stage[] = [
     m2Title: "Filing Mode",
     m2Value: "Async Background Queue",
     json: {
-      exfct_hash:
+      rtfct_hash:
         "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       signature_algorithm: "SHA3-256",
       vault_destination: "vlt_sovereign_primary",
@@ -326,7 +326,7 @@ const INSPECTOR_CSS = `
 
 .metric-card {
   background: #050505;
-  border: 1px solid #1A1A1A;
+  border: 1px solid rgba(255,255,255,0.5);
   padding: 10px;
   border-radius: 2px;
 }

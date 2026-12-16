@@ -60,7 +60,7 @@ export function HowToTerms({ items }: { items: HowToTerm[] }) {
   return (
     <dl>
       {items.map((i) => (
-        <div key={i.term} className="border-t py-5" style={{ borderColor: HAIRLINE }}>
+        <div key={i.term} className="border-t py-6 text-center" style={{ borderColor: HAIRLINE }}>
           <dt className="text-[13px] uppercase tracking-[0.12em] mb-2" style={{ color: GOLD }}>
             {i.term}
           </dt>

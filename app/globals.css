@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* EXFCT.COM definitive palette (July 2026). Prague tokens remapped onto it. */
+  /* RTFCT.NET definitive palette (July 2026). Prague tokens remapped onto it. */
   --prague-obsidian: 5 5 5;
   --prague-slate: 26 26 26;
   --prague-gold: 201 162 39;
@@ -12,33 +12,33 @@
   --prague-bronze-deep: 201 162 39;
 
   /* Spec palette. */
-  --exfct-void: 5 5 5;
-  --exfct-gold: 201 162 39;
-  --exfct-orange: 204 85 0;
-  --exfct-lime: 138 255 0;
-  --exfct-warm-white: 240 240 240;
-  --exfct-white: 255 255 255;
-  --exfct-hairline: 26 26 26;
-  --exfct-card: 10 10 26;
+  --rtfct-void: 5 5 5;
+  --rtfct-gold: 201 162 39;
+  --rtfct-orange: 204 85 0;
+  --rtfct-lime: 138 255 0;
+  --rtfct-warm-white: 240 240 240;
+  --rtfct-white: 255 255 255;
+  --rtfct-hairline: 26 26 26;
+  --rtfct-card: 10 10 26;
 
   /* Spacing scale. */
-  --exfct-space-1: 4px;
-  --exfct-space-2: 8px;
-  --exfct-space-3: 16px;
-  --exfct-space-4: 24px;
-  --exfct-space-5: 40px;
-  --exfct-space-6: 64px;
-  --exfct-space-7: 96px;
+  --rtfct-space-1: 4px;
+  --rtfct-space-2: 8px;
+  --rtfct-space-3: 16px;
+  --rtfct-space-4: 24px;
+  --rtfct-space-5: 40px;
+  --rtfct-space-6: 64px;
+  --rtfct-space-7: 96px;
 
   /* Type scale. */
-  --exfct-font: var(--font-montserrat), Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --exfct-header-xl-size: clamp(32px, 4vw, 52px);
-  --exfct-header-lg-size: clamp(24px, 3vw, 36px);
-  --exfct-header-md-size: clamp(18px, 2vw, 24px);
-  --exfct-body-lg-size: 18px;
-  --exfct-body-md-size: 15px;
-  --exfct-body-sm-size: 13px;
-  --exfct-eyebrow-size: 11px;
+  --rtfct-font: var(--font-montserrat), Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --rtfct-header-xl-size: clamp(32px, 4vw, 52px);
+  --rtfct-header-lg-size: clamp(24px, 3vw, 36px);
+  --rtfct-header-md-size: clamp(18px, 2vw, 24px);
+  --rtfct-body-lg-size: 18px;
+  --rtfct-body-md-size: 15px;
+  --rtfct-body-sm-size: 13px;
+  --rtfct-eyebrow-size: 11px;
 
   /* shadcn-compatible mappings */
   --background: 5 5 5;
@@ -73,7 +73,7 @@ html,
 body {
   background: #050505;
   color: #FFFFFF;
-  font-family: var(--exfct-font);
+  font-family: var(--rtfct-font);
   font-weight: 400;
   line-height: 1.6;
   margin: 0;
@@ -117,73 +117,73 @@ h6 {
 }
 
 /* Display / hero headlines: weight 300. */
-.exfct-display {
+.rtfct-display {
   font-weight: 300 !important;
 }
 
 /* ---------------------------------------------------------------------------
-   EXFCT typography system — shared classes for eyebrows, headers, and body
+   RTFCT typography system — shared classes for eyebrows, headers, and body
    copy so every surface pulls from the same scale instead of ad-hoc sizes.
    Eyebrows are gold; display text is uppercase Montserrat weight 300.
    --------------------------------------------------------------------------- */
-.exfct-eyebrow {
+.rtfct-eyebrow {
   color: #C9A227;
-  font-family: var(--exfct-font);
-  font-size: var(--exfct-eyebrow-size);
+  font-family: var(--rtfct-font);
+  font-size: var(--rtfct-eyebrow-size);
   font-weight: 400;
   letter-spacing: 0.3em;
   line-height: 1.4;
   text-transform: uppercase;
 }
 
-.exfct-header-xl,
-.exfct-header-lg,
-.exfct-header-md {
+.rtfct-header-xl,
+.rtfct-header-lg,
+.rtfct-header-md {
   color: #FFFFFF;
-  font-family: var(--exfct-font);
+  font-family: var(--rtfct-font);
   font-weight: 300;
   line-height: 1.15;
   text-transform: uppercase;
 }
 
-.exfct-header-xl {
-  font-size: var(--exfct-header-xl-size);
+.rtfct-header-xl {
+  font-size: var(--rtfct-header-xl-size);
   letter-spacing: 0.04em;
 }
 
-.exfct-header-lg {
-  font-size: var(--exfct-header-lg-size);
+.rtfct-header-lg {
+  font-size: var(--rtfct-header-lg-size);
   letter-spacing: 0.05em;
 }
 
-.exfct-header-md {
-  font-size: var(--exfct-header-md-size);
+.rtfct-header-md {
+  font-size: var(--rtfct-header-md-size);
   letter-spacing: 0.06em;
 }
 
-.exfct-body-lg,
-.exfct-body-md,
-.exfct-body-sm {
+.rtfct-body-lg,
+.rtfct-body-md,
+.rtfct-body-sm {
   color: #F0F0F0;
-  font-family: var(--exfct-font);
+  font-family: var(--rtfct-font);
   font-weight: 400;
   line-height: 1.6;
 }
 
-.exfct-body-lg {
-  font-size: var(--exfct-body-lg-size);
+.rtfct-body-lg {
+  font-size: var(--rtfct-body-lg-size);
 }
 
-.exfct-body-md {
-  font-size: var(--exfct-body-md-size);
+.rtfct-body-md {
+  font-size: var(--rtfct-body-md-size);
 }
 
-.exfct-body-sm {
-  font-size: var(--exfct-body-sm-size);
+.rtfct-body-sm {
+  font-size: var(--rtfct-body-sm-size);
 }
 
 /* Brand marks always render uppercase. */
-.exfct-brand {
+.rtfct-brand {
   text-transform: uppercase !important;
 }
 
@@ -225,7 +225,7 @@ nav button {
   box-sizing: border-box;
   color: #FFFFFF;
   display: inline-flex;
-  font-family: var(--exfct-font);
+  font-family: var(--rtfct-font);
   font-size: 11px;
   font-weight: 400;
   height: 42px;
@@ -312,65 +312,67 @@ nav button {
 }
 
 /* Scroll-triggered entrance: the rectangle draws in, then the cross lines. */
-.prague-btn::after,
-.prague-btn::before,
-.prague-btn-bone::after,
-.prague-btn-bone::before,
-.prague-btn-light::after,
-.prague-btn-light::before {
+.prague-btn.anima::after,
+.prague-btn.anima::before,
+.prague-btn-bone.anima::after,
+.prague-btn-bone.anima::before,
+.prague-btn-light.anima::after,
+.prague-btn-light.anima::before {
   height: 100%;
   width: 100%;
 }
 
-.prague-btn::after,
-.prague-btn-light::after {
+.prague-btn.anima::after,
+.prague-btn-light.anima::after {
   border-right-color: #FFFFFF;
   border-top-color: #FFFFFF;
-  transition: width .3s ease-out, height .3s ease-out .3s;
+  transition: width .45s ease-out, height .45s ease-out .45s;
 }
 
-.prague-btn::before,
-.prague-btn-light::before {
+.prague-btn.anima::before,
+.prague-btn-light.anima::before {
   border-bottom-color: #FFFFFF;
   border-left-color: #FFFFFF;
-  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+  transition: border-color 0s ease-out .6s, width .45s ease-out .9s, height .45s ease-out 1.35s;
 }
 
-.prague-btn .a-btn-line::after,
-.prague-btn .a-btn-line::before,
-.prague-btn-bone .a-btn-line::after,
-.prague-btn-bone .a-btn-line::before,
-.prague-btn-light .a-btn-line::after,
-.prague-btn-light .a-btn-line::before {
-  transition: width .3s ease-out 1.2s, background-color .3s ease-in;
+.prague-btn.anima .a-btn-line::after,
+.prague-btn.anima .a-btn-line::before,
+.prague-btn-bone.anima .a-btn-line::after,
+.prague-btn-bone.anima .a-btn-line::before,
+.prague-btn-light.anima .a-btn-line::after,
+.prague-btn-light.anima .a-btn-line::before {
+  transition: width .45s ease-out 1.8s, background-color .3s ease-in;
   width: 18px;
 }
 
-/* Hover: blood-orange copy ONLY. The white box and cross-rails hold. */
+/* Hover: yellow-gold copy ONLY. The white box and cross-rails hold. */
 .prague-btn:hover,
 .prague-btn-bone:hover,
 .prague-btn-light:hover {
   background-color: transparent;
-  color: #CC5500;
+  color: #C9A227;
   text-decoration: none;
 }
 
-.prague-btn-bone::after {
+.prague-btn-bone.anima::after {
   border-right-color: #fff;
   border-top-color: #fff;
-  transition: width .3s ease-out, height .3s ease-out .3s;
+  transition: width .45s ease-out, height .45s ease-out .45s;
 }
 
-.prague-btn-bone::before {
+.prague-btn-bone.anima::before {
   border-bottom-color: #fff;
   border-left-color: #fff;
-  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+  transition: border-color 0s ease-out .6s, width .45s ease-out .9s, height .45s ease-out 1.35s;
 }
 
-/* Standard 20px spacing between prague buttons so the 18px cross lines do not touch or intersect. */
+/* Standard 30px spacing between prague buttons so the 18px cross lines do not touch or intersect. */
 [class^='prague-btn']+[class^='prague-btn'] {
-  margin-left: 20px;
+  margin-left: 30px;
 }
+/* Inside a flex row the gap carries the spacing, so the pair stays centred. */
+.std-actions > [class^='prague-btn'] { margin-left: 0; }
 
 /* ---------------------------------------------------------------------------
    RESOURCES — rendered markdown (RFT-127 Wave 02).
@@ -400,7 +402,7 @@ nav button {
 }
 
 .rft-prose h2 {
-  border-top: 1px solid rgba(201, 162, 39, 0.35);
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
   font-size: 1.05rem;
   letter-spacing: 0.08em;
   margin: 3rem 0 1.25rem;
@@ -483,7 +485,7 @@ nav button {
 }
 
 .rft-prose blockquote {
-  border-left: 1px solid rgba(201, 162, 39, 0.5);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
   color: rgba(255, 255, 255, 0.62);
   margin: 0 0 1.25rem;
   padding: 0.25rem 0 0.25rem 1.25rem;
@@ -491,20 +493,20 @@ nav button {
 
 .rft-prose hr {
   border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
   margin: 2.5rem 0;
 }
 
 .rft-prose code {
   background: #0A0A1A;
-  border: 1px solid #1A1A1A;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   font-size: 0.85em;
   padding: 0.1rem 0.35rem;
 }
 
 .rft-prose pre {
   background: #0A0A1A;
-  border: 1px solid #1A1A1A;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   overflow-x: auto;
   padding: 1rem;
 }
@@ -530,7 +532,7 @@ nav button {
 
 .rft-prose th,
 .rft-prose td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
   font-weight: 400;
   padding: 0.65rem 1.25rem 0.65rem 0;
   text-align: left;
@@ -592,7 +594,7 @@ nav button {
   }
 }
 /* ---------------------------------------------------------------------------
-   PAGE BRIEF SYSTEM (EXFCT Page Component Style Guide, Aug 2026).
+   PAGE BRIEF SYSTEM (RTFCT Page Component Style Guide, Aug 2026).
 
    The vertical intelligence pages, the Docket, and the Cost of Inaction brief
    share one set of primitives: hero, regulatory terrain tables, state matrices
@@ -602,8 +604,8 @@ nav button {
 --------------------------------------------------------------------------- */
 .rft-brief {
   --brief-void: #050505;
-  --brief-void-light: #0A0A0A;
-  --brief-void-lift: #111111;
+  --brief-void-light: #050505;
+  --brief-void-lift: #050505;
   --brief-gold: #C9A227;
   --brief-gold-light: #E6CE7E;
   --brief-gold-muted: #8A7020;
@@ -614,7 +616,7 @@ nav button {
   --brief-dim: #666666;
   --brief-red: #C94A4A;
   --brief-green: #4A9A6A;
-  --brief-hairline: #1A1A1A;
+  --brief-hairline: rgba(255, 255, 255, 0.5);
   --brief-measure: 1200px;
   --brief-narrow: 800px;
   background: var(--brief-void);
@@ -685,10 +687,11 @@ nav button {
 }
 
 .rft-brief-label {
-  color: var(--brief-gold);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  color: #E6CE7E;
+  font-family: var(--font-just-outline), var(--font-montserrat), sans-serif;
+  font-size: 16pt;
+  line-height: 1;
+  letter-spacing: 0.14em;
   margin-bottom: 1.5rem;
   text-transform: uppercase;
 }
@@ -864,7 +867,7 @@ nav button {
 /* --------------------------------------------------- architectural argument */
 .rft-brief-card {
   background: var(--brief-void-lift);
-  border-left: 3px solid var(--brief-gold);
+  border-left: 1px solid var(--brief-hairline);
   display: flex;
   gap: 2rem;
   margin-bottom: 2rem;
@@ -1084,7 +1087,7 @@ nav button {
 
 .rft-brief-table tr.rft-row-total {
   background: rgba(138, 112, 32, 0.1);
-  border-top: 2px solid var(--brief-gold);
+  border-top: 1px solid var(--brief-hairline);
 }
 
 .rft-brief-table td.rft-col-expected {
@@ -1132,7 +1135,7 @@ nav button {
 }
 
 .rft-brief-disclaimer {
-  border-top: 1px solid rgba(153, 153, 153, 0.2);
+  border-top: 1px solid var(--brief-hairline);
   margin-top: 2.5rem;
   padding-top: 1.5rem;
   text-align: left;
@@ -1188,7 +1191,7 @@ nav button {
 }
 
 .rft-docket-enforcement {
-  border: 1px solid rgba(53, 86, 99, 0.3);
+  border: 1px solid var(--brief-hairline);
   color: var(--brief-blue-light);
   display: inline-block;
   font-size: 0.875rem;
@@ -1201,7 +1204,7 @@ nav button {
 }
 
 .rft-docket-body blockquote {
-  border-left: 3px solid var(--brief-gold);
+  border-left: 1px solid var(--brief-hairline);
   color: var(--brief-gold-light);
   font-size: 1.5rem;
   font-style: italic;
@@ -1321,4 +1324,62 @@ nav button {
   .rft-brief-cta-btn {
     transition: none;
   }
+}
+
+/* Standard T3 document column. */
+.std-prose { color: rgba(255,255,255,0.72); font-size: 0.95rem; line-height: 1.8; }
+.std-prose h2, .std-prose h3, .std-prose h4, .std-prose h5, .std-prose h6 { text-align: center; }
+.std-prose h2 { color: #FFFFFF; font-weight: 300; text-transform: uppercase; letter-spacing: 0.08em; font-size: 1.05rem; border-top: 1px solid rgba(255,255,255,0.5); margin: 3rem 0 1.25rem; padding-top: 1.5rem; scroll-margin-top: 160px; }
+.std-prose h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.std-prose p { margin-bottom: 1.1rem; }
+.std-prose strong { color: #C9A227; font-weight: 400; }
+.std-prose ul { list-style: none; padding: 0; margin-bottom: 1.1rem; }
+.std-prose li { position: relative; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+.std-prose li::before { content: ''; position: absolute; left: 0; top: 0.85em; width: 0.6rem; height: 1px; background: #FFFFFF; }
+
+/* EXFCT standard: every heading below the banner is centred, on every template. */
+.rft-content :is(h2, h3, h4, h5, h6) {
+  text-align: center;
+}
+
+/* ---------------------------------------------------- standard body modules */
+.std-band {
+  position: relative;
+  padding: 7rem 2rem;
+  background: #050505;
+}
+@media (min-width: 1024px) {
+  .std-band { padding-left: 5rem; padding-right: 5rem; }
+}
+.std-band + .std-band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 4rem), 62rem);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+}
+@media (min-width: 1024px) {
+  .std-band + .std-band::before { width: min(calc(100% - 10rem), 62rem); }
+}
+.std-band:has(.std-context-rule)::before { display: none; }
+.std-eyebrow {
+  font-family: var(--font-just-outline), var(--font-montserrat), sans-serif;
+  font-size: 16pt;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  color: #E6CE7E;
+}
+.std-h2 {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.12;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
 }

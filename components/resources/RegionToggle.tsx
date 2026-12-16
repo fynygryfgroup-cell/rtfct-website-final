@@ -37,7 +37,7 @@ export default function RegionToggle({ regions }: { regions: VerticalRegion[] })
       <div
         role="tablist"
         aria-label="Jurisdiction"
-        className="flex flex-wrap border-y border-white/15"
+        className="flex flex-wrap border-y border-white/50"
       >
         {regions.map((region) => {
           const selected = region.key === current.key
@@ -49,8 +49,8 @@ export default function RegionToggle({ regions }: { regions: VerticalRegion[] })
               aria-selected={selected}
               aria-controls={`region-${region.key}`}
               onClick={() => select(region.key)}
-              className={`flex-1 border-r border-white/15 px-4 py-4 text-[10px] font-light uppercase tracking-[0.22em] last:border-r-0 ${
-                selected ? 'bg-[#0A0A1A] text-[#C9A227]' : 'text-white/45 hover:text-white/80'
+              className={`flex-1 border-r border-white/50 px-4 py-4 text-[10px] font-light uppercase tracking-[0.22em] last:border-r-0 ${
+                selected ? 'bg-[#050505] text-[#C9A227]' : 'text-white/45 hover:text-white/80'
               }`}
             >
               <span className="block">{region.flag}</span>

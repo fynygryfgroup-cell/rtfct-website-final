@@ -13,7 +13,7 @@ export default function TableOfContents({ entries }: { entries: TocEntry[] }) {
   if (entries.length === 0) return null
 
   return (
-    <nav aria-label="Table of contents" className="border-t border-white/15 pt-4 lg:sticky lg:top-8">
+    <nav aria-label="Table of contents" className="border-t border-white/50 pt-4 lg:sticky lg:top-8">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}

@@ -22,7 +22,7 @@ export default function ProductDemandAction({ action }: { action: DemandAction }
       const webhook = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
       if (webhook) {
         try {
-          await fetch(`${webhook}/interceptor-preorder`, {
+          await fetch(`${webhook}/clearance-preorder`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ plan_code: code, amount: 0, timestamp: new Date().toISOString() }),
@@ -86,7 +86,7 @@ export default function ProductDemandAction({ action }: { action: DemandAction }
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         className="flex-1 px-4 py-3 bg-transparent text-white text-sm"
-        style={{ border: "1px solid #1A1A1A" }}
+        style={{ border: "1px solid rgba(255,255,255,0.5)" }}
       />
       <button
         type="submit"

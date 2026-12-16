@@ -21,7 +21,7 @@ The result? **A compliance puzzle with no clear solution.** Most global governme
 
 EXFCT is the **only platform** designed for **global government compliance**. Here’s how we do it:
 
-**Sovereign Vault** lets you **store data in region-specific, compliant infrastructure** (US, EU, etc.), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so your **FedRAMP, GDPR, and NIS2 controls** are enforced and evidenced. And **Forge**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you operate**.
+**VLT** lets you **store data in region-specific, compliant infrastructure** (US, EU, etc.), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so your **FedRAMP, GDPR, and NIS2 controls** are enforced and evidenced. And **VLT**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you operate**.
 
 No more **juggling** multiple systems. No more **hoping** you’re covered. With EXFCT, you **know**.
 

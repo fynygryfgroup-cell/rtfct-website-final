@@ -2,6 +2,7 @@ import { PageBanner } from '@/components/templates'
 import Link from "next/link"
 import { RECORD_TIERS, RECORD_PLUS_TIERS, formatUSD } from "@/lib/plans"
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
+import { ContextRule } from '@/components/standard'
 
 export interface CoverageItem {
   title: string
@@ -69,7 +70,7 @@ export default function EnforcementDossierPage({
         <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70">{dossier.subtitle}</p>
       </section>
 
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
@@ -78,7 +79,7 @@ export default function EnforcementDossierPage({
             <p className="text-lg font-light leading-relaxed text-prague-bone/70">
               {dossier.context}
             </p>
-            <div className="mt-12 border-l border-prague-gold pl-6">
+            <div className="mt-12 border-l border-white/50 pl-6">
               <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
                 SCOPE
               </p>
@@ -101,7 +102,7 @@ export default function EnforcementDossierPage({
                 return (
                   <div
                     key={date}
-                    className="border border-prague-slate/50 p-4"
+                    className="border border-white/50 p-4"
                   >
                     <p className="text-xs font-light uppercase tracking-[0.15em] text-prague-gold">
                       {timing}
@@ -120,12 +121,12 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             {dossier.coverageHeading}
           </p>
-          <h2 className="max-w-4xl text-4xl font-light leading-tight text-white lg:text-5xl">
+          <h2 className="std-h2 mb-14 max-w-4xl">
             {dossier.coverageIntro}
           </h2>
 
@@ -133,7 +134,7 @@ export default function EnforcementDossierPage({
             {dossier.coverageItems.map((item) => (
               <article
                 key={item.title}
-                className="border border-prague-slate/50 p-6 lg:p-8"
+                className="border border-white/50 p-6 lg:p-8"
               >
                 <h2 className="text-xl font-light leading-snug text-white lg:text-2xl">
                   {item.title}
@@ -156,7 +157,7 @@ export default function EnforcementDossierPage({
                     </p>
                   </div>
                 </div>
-                <p className="mt-6 border-t border-prague-slate/30 pt-4 text-xs font-light uppercase tracking-[0.15em] text-prague-gold">
+                <p className="mt-6 border-t border-white/50 pt-4 text-xs font-light uppercase tracking-[0.15em] text-prague-gold">
                   COVERAGE: {item.coverage}
                 </p>
               </article>
@@ -165,19 +166,19 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             ADDITIONAL FEATURES
           </p>
-          <h2 className="text-4xl font-light leading-tight text-white lg:text-5xl">
+          <h2 className="std-h2 mb-14">
             Structural capabilities for the full evidentiary chain.
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {dossier.features.map((feature) => (
               <article
                 key={feature.title}
-                className="border border-prague-slate/50 p-6"
+                className="border border-white/50 p-6"
               >
                 <h2 className="text-sm font-light uppercase tracking-[0.12em] text-prague-gold">
                   {feature.title}
@@ -191,9 +192,9 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
-          <div className="border border-prague-gold/60 p-8 lg:p-10">
+          <div className="border border-white/50 p-8 lg:p-10">
             <p className="text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
               PRICING
             </p>
@@ -207,7 +208,7 @@ export default function EnforcementDossierPage({
             <div className="mt-8 overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-prague-slate/30">
+                  <tr className="border-b border-white/50">
                     {['Tier', 'Monthly', 'Annual', 'With Clearance', 'Fit'].map((head) => (
                       <th
                         key={head}
@@ -220,7 +221,7 @@ export default function EnforcementDossierPage({
                 </thead>
                 <tbody>
                   {RECORD_TIERS.map((tier, i) => (
-                    <tr key={tier.base} className="border-b border-prague-slate/15">
+                    <tr key={tier.base} className="border-b border-white/50">
                       <td className="px-4 py-3 text-sm font-light text-white">{tier.name}</td>
                       <td className="px-4 py-3 text-sm font-light text-prague-bone/60">
                         {formatUSD(tier.monthly)}/mo
@@ -237,7 +238,7 @@ export default function EnforcementDossierPage({
                 </tbody>
               </table>
             </div>
-            <p className="mt-8 border-t border-prague-slate/30 pt-5 text-xs font-light leading-relaxed text-prague-bone/50">
+            <p className="mt-8 border-t border-white/50 pt-5 text-xs font-light leading-relaxed text-prague-bone/50">
               {dossier.pricing.note} Yearly billing costs ten months of the monthly price.
             </p>
             <a href="/plans" className="prague-btn mt-8">
@@ -264,7 +265,7 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             {dossier.compliance.heading}
@@ -279,8 +280,9 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="px-8 py-20 lg:px-20">
-        <div className="mx-auto max-w-4xl border border-prague-gold/50 p-8 text-center lg:p-12">
+      <section className="std-band">
+        <ContextRule className="mx-auto mb-16 max-w-4xl" />
+        <div className="mx-auto max-w-4xl border border-white/50 p-8 text-center lg:p-12">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             {dossier.vanguard.heading}
           </p>
@@ -297,7 +299,7 @@ export default function EnforcementDossierPage({
       {dossier.callouts?.map((callout) => (
         <section
           key={callout.heading}
-          className="border-t border-prague-slate/30 px-8 py-20 lg:px-20"
+          className="border-t border-white/50 px-8 py-20 lg:px-20"
         >
           <div className="mx-auto max-w-4xl">
             <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
@@ -321,7 +323,7 @@ export default function EnforcementDossierPage({
         </section>
       ))}
 
-      <section className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-4xl">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             CUSTOM POLICY INGESTION
@@ -335,6 +337,15 @@ export default function EnforcementDossierPage({
           </Link>
         </div>
       </section>
+
+      <footer className="border-t border-white/50 bg-[#050505] px-8 py-6 lg:px-20">
+        <p className="mx-auto max-w-5xl text-xs font-normal leading-relaxed text-white/60">
+          INFORMATIONAL ARCHITECTURAL GUIDANCE ONLY: This enforcement dossier is provided for general informational
+          purposes under the EXFCT Website Terms of Use. CIVITAS GROUP LLC d/b/a EXFCT is not a law firm and does
+          not provide legal, audit, or regulatory compliance advice. Consult qualified legal counsel regarding your
+          organization&apos;s specific obligations.
+        </p>
+      </footer>
     </main>
   )
 }

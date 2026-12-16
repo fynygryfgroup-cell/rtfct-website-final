@@ -49,7 +49,7 @@ app.get("/openapi.json", (c) =>
       description:
         "Unified sovereign Connect service (RFT-98). Module routes are stubbed until Phase B integration.",
     },
-    servers: [{ url: "https://connect.exfct.com" }],
+    servers: [{ url: "https://connect.rtfct.net" }],
     paths: {
       "/health": {
         get: {

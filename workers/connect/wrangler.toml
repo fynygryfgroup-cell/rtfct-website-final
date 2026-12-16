@@ -8,20 +8,15 @@ compatibility_flags = ["nodejs_compat"]
 account_id = "a68c761a76c1510d93e855b68a989f9f"
 
 # Custom domain — Phase C. Cloudflare provisions the cert + DNS route.
-# Brand moved RTFCT -> EXFCT: the route is now connect.exfct.com. The
-# rtfct.net -> exfct.com 301 must ALSO be set as a Cloudflare Bulk Redirect on
-# the rtfct.net zone (account-level config, not deployable from this repo).
 routes = [
-  { pattern = "connect.exfct.com", custom_domain = true }
+  { pattern = "connect.rtfct.net", custom_domain = true }
 ]
 
 [vars]
-# Emitted on every response as X-RTFCT-Sovereign-Node (design constraint;
-# header name kept for existing clients after the EXFCT rebrand).
+# Emitted on every response as X-RTFCT-Sovereign-Node (design constraint).
 SOVEREIGN_NODE = "civitas-primary"
 
 # Shared D1 core — bound read/write to the unified Connect Worker.
-# D1/R2 names below are provisioned resources and keep their rtfct-* names.
 [[d1_databases]]
 binding = "DB"
 database_name = "rtfct-core"

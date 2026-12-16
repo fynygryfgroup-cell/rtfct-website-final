@@ -32,7 +32,7 @@ abstract: |
 
 **What Triggers Tier 4:** The failure to implement adequate access controls (45 CFR 164.312(a)) is the most common technical violation leading to Tier 4 findings. OCR's breach portal documents over 5,000 reported incidents since 2009. Most began with configured-but-unenforced access controls.
 
-**EXFCT Mitigation:** Clearance enforces access controls at the inference layer. Sovereign Vault isolates PHI. Forge provides 1,095 days of tamper-evident audit logs.
+**EXFCT Mitigation:** Clearance enforces access controls at the inference layer. VLT isolates PHI. VLT provides 1,095 days of tamper-evident audit logs.
 
 ### Financial Services: SEC, FTC, GLBA
 
@@ -47,7 +47,7 @@ abstract: |
 
 **What Triggers Enforcement:** The SEC's AI washing cases are not about model quality. They are about the provability of marketing claims. The BetterHelp case is not about AI specifically — it is about the unauthorized sharing of health data for advertising. The common thread is evidence: the firms could not produce logs showing what they claimed.
 
-**EXFCT Mitigation:** Clearance enforces disclosure tagging on AI-generated investment advice. Forge creates immutable logs of marketing-claim versus model-capability alignment. Sovereign Vault prevents unauthorized data sharing.
+**EXFCT Mitigation:** Clearance enforces disclosure tagging on AI-generated investment advice. VLT creates immutable logs of marketing-claim versus model-capability alignment. VLT prevents unauthorized data sharing.
 
 ### GLBA: Financial Institutions
 
@@ -58,18 +58,18 @@ abstract: |
 
 **Source:** [15 USC 6805](https://www.law.cornell.edu/uscode/text/15/6805)
 
-**EXFCT Mitigation:** Clearance enforces NPI access policies at inference time. Forge provides cryptographic proof of Safeguards Rule compliance.
+**EXFCT Mitigation:** Clearance enforces NPI access policies at inference time. VLT provides cryptographic proof of Safeguards Rule compliance.
 
 ### SOX: Public Companies
 
 | Section | Violation | Maximum Criminal Penalty |
 |---------|-----------|--------------------------|
 | 906 (18 USC 1350) | Willful false certification of financial reports | $5,000,000 and 20 years imprisonment |
-| 802 (18 USC 1526) | Knowing violation of recordkeeping | $1,000,000 and 10 years imprisonment |
+| 802 (18 U.S.C. § 1520) | Destruction or falsification of corporate audit records | Fines and up to 10 years imprisonment (18 U.S.C. § 1519 obstruction carries up to 20 years) |
 
 **Source:** [18 USC 1350](https://www.law.cornell.edu/uscode/text/18/1350)
 
-**EXFCT Mitigation:** Forge creates immutable AI decision logs for financial reporting audit trails. Cryptographic signing ensures tamper-evidence for ICFR documentation.
+**EXFCT Mitigation:** VLT creates immutable AI decision logs for financial reporting audit trails. Cryptographic signing ensures tamper-evidence for ICFR documentation.
 
 ## THE VERIFIED STATE EXPOSURE MODEL
 
@@ -89,7 +89,7 @@ abstract: |
 |--------------|-----|--------|-----------------|
 | European Union | EU AI Act (Regulation 2024/1689) | Prohibited practices active Feb 2025; Annex III high-risk obligations Dec 2, 2027 ([Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)) | EUR 35M or 7% global turnover (prohibited practices); EUR 15M or 3% (other violations) |
 | European Union | GDPR (Regulation 2016/679) | Active since May 2018 | EUR 20M or 4% global turnover (serious); EUR 10M or 2% (less serious) |
-| European Union | DORA (Regulation 2022/2554) | Fully applicable January 17, 2025 | EUR 10M or 10% of annual turnover |
+| European Union | DORA (Regulation 2022/2554) | Fully applicable January 17, 2025 | member-state regimes range from EUR 2M to EUR 20M or 5–10% of annual turnover (Article 53) |
 | United Kingdom | UK GDPR | Active | GBP 17.5M or 4% global turnover |
 | China | PIPL | Active since November 2021 | 50 million RMB or 5% of annual revenue |
 | China | Algorithm Recommendation Regulations | Active since 2022 | 10,000-100,000 RMB per violation |
@@ -115,9 +115,9 @@ EXFCT's architecture is designed to produce this evidence automatically. Not as 
 | Regulator Question | EXFCT Answer |
 |-------------------|--------------|
 | "What controls were in place?" | Clearance logs show every blocked unauthorized inference, with timestamp, policy, and user identity |
-| "Can you prove the controls worked?" | Forge provides cryptographic proof of policy enforcement, tamper-evident for the retention period |
-| "Where was the data?" | Sovereign Vault's single-tenant architecture provides contractual and technical proof of data residency |
-| "What did you know and when?" | Forge's 1,095-day immutable logs create a forensic timeline that answers before the question is asked |
+| "Can you prove the controls worked?" | VLT provides cryptographic proof of policy enforcement, tamper-evident for the retention period |
+| "Where was the data?" | VLT's single-tenant architecture provides contractual and technical proof of data residency |
+| "What did you know and when?" | VLT's 1,095-day immutable logs create a forensic timeline that answers before the question is asked |
 | "Did you take reasonable steps?" | The existence of a structural compliance platform demonstrates good-faith effort recognized across jurisdictions |
 
 ## THE NON-MONETARY COSTS
@@ -155,8 +155,8 @@ This is not a scare tactic. It is an actuarial estimate based on verified statut
 | Component | What It Prevents | Verified ROI |
 |-----------|-----------------|--------------|
 | Clearance | Unauthorized PHI access, AI washing, data minimization violations | Prevents Tier 4 HIPAA findings; supports SEC disclosure compliance |
-| Sovereign Vault | Data residency violations, privilege waiver, cross-border transfer breaches | Prevents GDPR Article 44-49 violations; ensures Schrems II compliance |
-| Forge | Inability to produce compliance evidence, tampering allegations, missing audit trails | Reduces investigation response time from weeks to hours; produces self-authenticating evidence under FRE 902(13)-(14) |
+| VLT | Data residency violations, privilege waiver, cross-border transfer breaches | Prevents GDPR Article 44-49 violations; ensures Schrems II compliance |
+| VLT | Inability to produce compliance evidence, tampering allegations, missing audit trails | Reduces investigation response time from weeks to hours; produces self-authenticating evidence under FRE 902(13)-(14) |
 
 ## NEXT STEP
 

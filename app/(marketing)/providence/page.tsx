@@ -13,7 +13,7 @@ export default function ProvidencePage(): JSX.Element {
       eyebrow="Dogfooding Transparency"
       status="PENDING"
       title="We run on our own substrate"
-      description="Providence is EXFCT's public compliance self-report — the structural coverage we generate for our own AI operations using the same enforcement gateway and Verified Ledger Technology we provide to customers. The full transparency dossier is being prepared."
+      description="Providence is EXFCT's public compliance self-report — the structural coverage we generate for our own AI operations using the same Clearance enforcement gateway and VLT we provide to customers. The full transparency dossier is being prepared."
       tags={["Self-report", "Structural coverage", "VLT-anchored"]}
     />
   )

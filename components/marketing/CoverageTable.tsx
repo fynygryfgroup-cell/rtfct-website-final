@@ -15,7 +15,7 @@ export default function CoverageTable({
     <div className={`w-full overflow-x-auto ${className}`}>
       <table className="w-full border-collapse">
         <thead>
-          <tr className="border-b border-prague-slate/40">
+          <tr className="border-b border-white/50">
             {headers.map((header, i) => (
               <th
                 key={i}
@@ -30,7 +30,7 @@ export default function CoverageTable({
           {rows.map((row, rowIndex) => (
             <tr
               key={rowIndex}
-              className="border-b border-prague-slate/20 last:border-b-0"
+              className="border-b border-white/50 last:border-b-0"
             >
               {row.map((cell, cellIndex) => (
                 <td

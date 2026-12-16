@@ -14,7 +14,7 @@ export default function DocketIndexPage() {
 
   return (
     <main className="rft-brief">
-      <PageBanner size="sub" eyebrow="Statutory Autopsy" title="The Docket" tagline="What the regulator asked, and what the evidence should have shown" />
+      <PageBanner size="section" eyebrow="Statutory Autopsy" title="The Docket" tagline="What the regulator asked, and what the evidence should have shown" />
       <section className="px-8 pt-16 text-center lg:px-20">
         <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-white/70">
             Each entry is a deep-dive analysis of an actual AI enforcement action, with

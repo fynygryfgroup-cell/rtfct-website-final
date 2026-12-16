@@ -32,8 +32,8 @@ describe('GlobalFrame', () => {
   it('renders the universal top/bottom bars on the homepage (slider), no side rails or sub-bar', () => {
     renderAt('/');
     expect(screen.getByTestId('child')).toBeInTheDocument();
-    // Bars are universal — EXFCT (top) + CIVITAS (bottom) wordmark SVGs.
-    expect(screen.getAllByAltText('EXFCT').length).toBeGreaterThan(0);
+    // Bars are universal — RTFCT (top) + CIVITAS (bottom) wordmark SVGs.
+    expect(screen.getAllByAltText('RTFCT').length).toBeGreaterThan(0);
     expect(screen.getByAltText('CIVITAS')).toBeInTheDocument();
     // No left/right rails and no sub-bar on the slider.
     expect(screen.queryByRole('link', { name: 'SuperMenu' })).not.toBeInTheDocument();
@@ -44,7 +44,7 @@ describe('GlobalFrame', () => {
   it('renders bars AND both frames on a static page', () => {
     renderAt('/product');
     expect(screen.getByTestId('child')).toBeInTheDocument();
-    expect(screen.getAllByAltText('EXFCT').length).toBeGreaterThan(0);
+    expect(screen.getAllByAltText('RTFCT').length).toBeGreaterThan(0);
     expect(screen.getByAltText('CIVITAS')).toBeInTheDocument();
   });
 
@@ -109,9 +109,9 @@ describe('GlobalFrame', () => {
     fireEvent.click(screen.getByRole('button', { name: 'SUPPORT', hidden: true }));
     const popup = screen.getByRole('dialog', { name: 'Support' });
     expect(popup).toBeInTheDocument();
-    expect(screen.getByText('info@exfct.com').closest('a')).toHaveAttribute(
+    expect(screen.getByText('info@rtfct.io').closest('a')).toHaveAttribute(
       'href',
-      expect.stringContaining('mailto:info@exfct.com')
+      expect.stringContaining('mailto:info@rtfct.io')
     );
     fireEvent.click(screen.getByLabelText('Close support'));
     expect(screen.queryByRole('dialog', { name: 'Support' })).not.toBeInTheDocument();
@@ -152,7 +152,7 @@ describe('GlobalFrame', () => {
 
   it('wraps the top-bar wordmark in a link to the homepage', () => {
     renderAt('/product');
-    const links = screen.getAllByLabelText('EXFCT home');
+    const links = screen.getAllByLabelText('RTFCT home');
     expect(links.some((el) => el.closest('a')?.getAttribute('href') === '/')).toBe(true);
   });
 });

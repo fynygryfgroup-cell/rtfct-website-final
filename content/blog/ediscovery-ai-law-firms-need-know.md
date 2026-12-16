@@ -36,9 +36,9 @@ Law firms and their clients encounter the following eDiscovery gaps:
 
 EXFCT ensures eDiscovery compliance through:
 
-- Forge: Provides immutable, searchable audit trails for all AI interactions, meeting FRCP Rule 37(e) requirements.
-- Sovereign Vault: Stores AI-generated data in a litigation-ready format, ensuring chain of custody.
+- VLT: Provides immutable, searchable audit trails for all AI interactions, meeting FRCP Rule 37(e) requirements.
+- VLT: Stores AI-generated data in a litigation-ready format, ensuring chain of custody.
 - Clearance: Enforces real-time logging policies, ensuring all interactions are recorded for eDiscovery.
-- Gateway: Centralizes data collection and production for litigation holds.
+- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
 
 [DOWNLOAD THE EVIDENCE DOCKET](/resources/whitepapers)

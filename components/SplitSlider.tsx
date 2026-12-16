@@ -84,7 +84,7 @@ const SLIDES: Slide[] = [
     id: 8,
     contentType: 'text-first',
     headline: 'TRUMP EO 14409: JUNE 2, 2026',
-    subhead: '"Voluntary" 30-day federal review. Your models are now in the permanent record.',
+    subhead: '"Voluntary" 30-day federal review. Submitted model documentation enters the federal record.',
     image: '/assets/slides/slide-08.webp',
     imageAlt: 'The US Capitol building with a clock overlay marking a countdown.',
     cta: { label: 'CALCULATE RISK', href: '/exposure' },
@@ -104,7 +104,7 @@ const SLIDES: Slide[] = [
     headline: 'THE EXFCT DIFFERENCE',
     subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
     image: '/assets/slides/slide-10.webp',
-    imageAlt: 'A 3D render of the EXFCT architecture: Sovereign Vault, Clearance, Forge, Gateway.',
+    imageAlt: 'A 3D render of the EXFCT architecture: VLT, Clearance, VLT, Clearance Gateway.',
     cta: { label: 'SEE PLANS', href: '/plans' },
   },
   {

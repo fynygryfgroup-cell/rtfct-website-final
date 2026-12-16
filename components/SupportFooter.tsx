@@ -3,7 +3,7 @@
 import { useState } from "react"
 
 const GOLD = "#C9A227"
-const HAIRLINE = "rgba(255,255,255,0.15)"
+const HAIRLINE = "rgba(255,255,255,0.5)"
 const FALLBACK_EMAIL = "info@exfct.com"
 
 // Required disclosure footer on every HOW TO page: an email + technical issue

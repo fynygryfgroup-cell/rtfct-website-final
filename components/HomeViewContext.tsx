@@ -7,6 +7,7 @@ import {
   useLayoutEffect,
   ReactNode,
 } from 'react'
+import { FRAME } from '@/lib/frame'
 import { hasVisited, markVisited } from '@/lib/visit'
 
 export type HomeView = 'deck' | 'executive'
@@ -38,11 +39,13 @@ export function HomeViewProvider({ children }: { children: ReactNode }) {
   const [returning, setReturning] = useState<boolean | null>(null)
   const [activeSlide, setActiveSlide] = useState(0)
 
-  // Every arrival lands on the split slider. The visit marker only decides how
-  // long the EXFCT intro runs: full theatre once, a short curtain thereafter.
-  // Resolved in a layout effect because reading the cookie during render of a
-  // prerendered page would be a hydration mismatch.
+  // Desktop arrivals land on the split slider; phones land on the executive
+  // brief, so the EXFCT intro lifts straight onto it. The visit marker only
+  // decides how long the intro runs: full theatre once, a short curtain
+  // thereafter. Resolved in a layout effect because reading the cookie or the
+  // viewport during render of a prerendered page would be a hydration mismatch.
   useLayoutEffect(() => {
+    if (window.matchMedia?.(`(max-width: ${FRAME.desktopMin - 1}px)`).matches) setView('executive')
     const seen = hasVisited()
     setReturning(seen)
     if (!seen) markVisited()

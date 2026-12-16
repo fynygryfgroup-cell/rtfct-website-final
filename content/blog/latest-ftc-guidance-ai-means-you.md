@@ -8,7 +8,7 @@ excerpt: "The Federal Trade Commission (FTC) has issued new guidance on AI, warn
 
 The Federal Trade Commission (FTC) has issued new guidance on AI, warning organizations that unfair or deceptive practices in AI systems may violate Section 5 of the FTC Act. Non-compliance can result in:
 
-- Fines: Up to $50,000 per violation (15 U.S. Code § 45).
+- Civil penalties up to $53,088 per violation for violations of FTC trade regulation rules (16 CFR 1.98, inflation-adjusted); Section 5 enforcement typically results in consent orders and consumer redress rather than standalone per-violation fines.
 - Cease-and-Desist Orders: Mandatory halt to non-compliant AI practices.
 - Reputational Damage: Loss of customer trust and contracts.
 
@@ -41,8 +41,8 @@ Organizations encounter the following gaps with FTC guidance:
 EXFCT ensures compliance with FTC guidance through:
 
 - Clearance: Enforces real-time transparency and bias mitigation policies at the API level.
-- Forge: Provides immutable audit trails for all AI interactions, including bias testing and risk monitoring.
-- Sovereign Vault: Stores documentation and data in a secure, FTC-compliant repository.
-- Gateway: Centralizes compliance reporting for FTC and other US regulations.
+- VLT: Provides immutable audit trails for all AI interactions, including bias testing and risk monitoring.
+- VLT: Stores documentation and data in a secure, FTC-compliant repository.
+- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
 
 [REVIEW THE PENALTY MATRIX](/resources/whitepapers)

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import JurisdictionsHero from '@/components/JurisdictionsHero'
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: 'Jurisdictions — EXFCT',
@@ -34,9 +35,9 @@ const JURISDICTIONS: Jurisdiction[] = [
     region: 'UNITED STATES · FEDERAL',
     law: 'Executive Order 14409',
     status: 'REVIEW WINDOW: JUN 2, 2026',
-    penalty: 'PERMANENT FEDERAL RECORD',
+    penalty: 'FEDERAL RECORD ON SUBMISSION',
     detail:
-      'The "voluntary" 30-day federal review places model documentation into the permanent record. Absence of history becomes evidence of negligence.',
+      'The voluntary 30-day federal review, when undertaken, places model documentation into the federal record. Organizations that cannot evidence their AI governance may face harder questions in procurement and enforcement contexts.',
     href: '/jurisdictions/united-states',
   },
   {
@@ -81,7 +82,7 @@ const JURISDICTIONS: Jurisdiction[] = [
 const UNIFIERS = [
   {
     title: 'ONE STRUCTURAL ANCHOR',
-    body: 'EXFCT enforces controls at inference time, not on paper. A single interceptor layer satisfies the strictest common denominator across every regime.',
+    body: 'EXFCT enforces controls at inference time, not on paper. A single Clearance layer satisfies the strictest common denominator across every regime.',
   },
   {
     title: '1,095-DAY EVIDENCE LEDGER',
@@ -98,6 +99,12 @@ export default function JurisdictionsPage() {
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
       {/* HERO — split composition (seamless hand-off from the opening slider). */}
       <JurisdictionsHero />
+      <section className="px-8 pt-20 pb-20 text-center lg:px-20">
+        <p className="mx-auto max-w-3xl text-base leading-relaxed text-white/70">
+          No two are the same — and none of them wait. This is the regulatory landscape, and how
+          EXFCT unifies compliance across it.
+        </p>
+      </section>
 
       {/* JURISDICTION GRID */}
       <section className="px-8 lg:px-20 pb-24">
@@ -107,7 +114,7 @@ export default function JurisdictionsPage() {
               key={j.region}
               href={j.href}
               className={`border p-8 flex flex-col h-full transition-colors hover:border-[#C9A227] ${
-                j.accent ? 'border-[#CC5500]' : 'border-[#1A1A1A]'
+                j.accent ? 'border-[#CC5500]' : 'border-white/50'
               }`}
               style={{ backgroundColor: 'rgba(26,26,26,0.12)' }}
             >
@@ -136,10 +143,10 @@ export default function JurisdictionsPage() {
       {/* HOW EXFCT UNIFIES */}
       <section className="px-8 lg:px-20 pb-24">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             One Structural Layer
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight text-center mb-16 max-w-4xl mx-auto">
+          <h2 className="std-h2 mb-14 text-center max-w-4xl mx-auto">
             EXFCT unifies the patchwork
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -157,8 +164,9 @@ export default function JurisdictionsPage() {
 
       {/* CTA */}
       <section className="px-8 lg:px-20 pb-32 text-center">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="uppercase font-light text-[clamp(1.6rem,3vw,2.5rem)] leading-tight mb-8">
+        <div className="max-w-5xl mx-auto">
+          <ContextRule className="mb-16" />
+          <h2 className="std-h2 mb-14">
             Map your exposure across every jurisdiction
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

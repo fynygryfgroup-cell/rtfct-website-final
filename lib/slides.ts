@@ -33,7 +33,7 @@ export const slides: Slide[] = [
     id: 2,
     label: "THE STRUCTURAL LAYER",
     headline: "We Built the Structural Layer for AI Compliance.",
-    body: `EXFCT's cryptographic substrate turns compliance from a suggestion into a mathematical certainty.`,
+    body: `RTFCT's cryptographic substrate turns compliance from a suggestion into a mathematical certainty.`,
     cta: {
       text: "See How It Works",
       href: "/product",
@@ -46,15 +46,15 @@ export const slides: Slide[] = [
   {
     id: 3,
     label: "WE USE IT OURSELVES",
-    headline: "We Use EXFCT Ourselves.",
-    body: "Every AI interaction on this site is logged by EXFCT - because we live by our own standards.",
+    headline: "We Use RTFCT Ourselves.",
+    body: "Every AI interaction on this site is logged by RTFCT - because we live by our own standards.",
     cta: {
       text: "See Our Transparency Report",
       href: "/transparency",
     },
     panel: {
       type: "image",
-      asset: "EXFCT dashboard screenshot with Verified watermark",
+      asset: "RTFCT dashboard screenshot with Verified watermark",
     },
   },
   {
@@ -75,7 +75,7 @@ export const slides: Slide[] = [
     id: 5,
     label: "ENFORCEMENT BY INDUSTRY",
     headline: "State law is the floor. Your industry is the enforcement layer.",
-    body: "Clearance Core covers all applicable US state AI laws beginning July 2026. Each vertical is pre-built, EXFCT-maintained, and cryptographically enforced. Stack what you need. Pay for what you use.",
+    body: "Clearance Core covers all applicable US state AI laws beginning July 2026. Each vertical is pre-built, RTFCT-maintained, and cryptographically enforced. Stack what you need. Pay for what you use.",
     cta: {
       text: "Explore Verticals",
       href: "/verticals",
@@ -103,7 +103,7 @@ export const slides: Slide[] = [
     id: 7,
     label: "JOIN THE REVOLUTION",
     headline: "Join the Compliance Revolution.",
-    body: "Be among the first to deploy EXFCT - and shape the future of AI governance.",
+    body: "Be among the first to deploy RTFCT - and shape the future of AI governance.",
     cta: {
       text: "Apply for Vanguard Access",
       href: "/vanguard",

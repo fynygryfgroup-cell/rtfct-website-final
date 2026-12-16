@@ -53,7 +53,7 @@ describe('WaveTimeline', () => {
 
   it('renders forensic coverage section', () => {
     render(<WaveTimeline />);
-    expect(screen.getByText('EXFCT FORENSIC COVERAGE')).toBeInTheDocument();
+    expect(screen.getByText('RTFCT FORENSIC COVERAGE')).toBeInTheDocument();
   });
 
   it('renders abbreviated date labels in the coverage bar', () => {

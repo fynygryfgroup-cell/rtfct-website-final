@@ -7,7 +7,7 @@ vertical: healthcare
 
 Healthcare AI is **saving lives**—but it's also **creating liabilities**.
 
-Start with **HIPAA**. A single violation—**one** improperly logged PHI interaction—can cost you **up to $2.19M per year**. And that's just the **federal fine**. Layer on **Colorado's SB 26-189 (ADMT)** (up to $20K per violation) or **California's CCPA** ($10K per incident), and you're staring down a **financial black hole**.
+Start with **HIPAA**. A single violation—**one** improperly logged PHI interaction—can cost you **up to $2.19M per year**. And that's just the **federal fine**. Layer on **Colorado's SB 26-189 (ADMT)** (up to $20K per violation) or **California's CCPA** ($2,663 per violation; $7,988 for intentional or minor-related violations), and you're staring down a **financial black hole**.
 
 But here's what most organizations miss: **It's not just about the fines.** It's the **class-action lawsuits** from patients whose data was mishandled. It's the **lost contracts** because you can't prove compliance to enterprise clients. It's the **reputational damage** that takes years to repair.
 
@@ -21,7 +21,7 @@ If you think you can **wait for clarity**, think again. By 2027, the **patchwork
 
 ## How EXFCT Fixes This
 
-EXFCT doesn't just **help** with healthcare compliance—it **guarantees** it. Here's how:
+EXFCT provides the structural evidence layer for healthcare compliance. Here's how:
 
 **VLT** isolates your **PHI in single-tenant, encrypted infrastructure**, so you reduce your exposure to **cross-border violations**. **Clearance** enforces your **HIPAA policies in real time**, blocking improper data use before it happens. And **exfct** provides **immutable, cryptographic proof** that you've met every requirement—**from patient consent to audit trails**.
 

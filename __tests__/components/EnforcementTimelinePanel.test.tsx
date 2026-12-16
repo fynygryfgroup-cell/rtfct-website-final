@@ -54,7 +54,7 @@ describe('EnforcementTimelinePanel', () => {
 
   it('renders the coverage bar section', () => {
     render(<EnforcementTimelinePanel />);
-    expect(screen.getByText('EXFCT FORENSIC COVERAGE')).toBeInTheDocument();
+    expect(screen.getByText('RTFCT FORENSIC COVERAGE')).toBeInTheDocument();
     expect(screen.getByText('NOW')).toBeInTheDocument();
     expect(screen.getByText('2028+')).toBeInTheDocument();
   });

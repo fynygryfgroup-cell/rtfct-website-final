@@ -52,7 +52,7 @@ export default function ProductHeroSlide() {
                 The infrastructure that makes AI accountability real.
               </h1>
               <p className="text-white/60 text-base lg:text-lg leading-relaxed font-light mb-9">
-                Gateway Capture. Verified Ledger. Tamper-evident artifacts.
+                Clearance Gateway Capture. Verified Ledger. Tamper-evident artifacts.
               </p>
               <button onClick={scrollToNext} className="prague-btn">
                 <span className="a-btn-line" />

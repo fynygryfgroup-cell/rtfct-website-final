@@ -15,14 +15,14 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
 
   return (
     <>
-      {/* TOP BAR — Tier 1: EXFCT wordmark only, sacred and uncluttered. */}
+      {/* TOP BAR — EXFCT wordmark upper-left, EXFCT sigil upper-right per spec. */}
       <header className="rft-topbar" style={{ background: '#050505' }}>
         <Link href="/" aria-label="EXFCT home" className="rft-topbar-mark">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/slides/EXFCT-wordmark-white.svg" alt="EXFCT" className="rft-exfct-svg" />
         </Link>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/slides/RFT-sigil.png" alt="" aria-hidden="true" className="rft-sigil" />
+        <img src="/assets/slides/RAD04-RTCFT_web-client-public.svg" alt="" aria-hidden="true" className="rft-sigil" />
       </header>
 
       {/* BOTTOM BAR — CIVITAS wordmark. The copyright now sits in the lower

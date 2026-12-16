@@ -9,9 +9,9 @@ const LETTERS = [
   { char: 'C', weight: 300 },
   { char: 'T', weight: 400 },
 ]
-// One slow, deliberate pass — the letters write themselves once rather than
-// flickering through three fast sweeps.
-const FIRST_VISIT = { letter: 340, hold: 700, exit: 900 } as const
+// The E-X-F-C-T interstitial reveal, slowed to 5 seconds total.
+// 5 × 500 + 1000 + 1000 = 5000ms = 5s
+const FIRST_VISIT = { letter: 500, hold: 1000, exit: 1000 } as const
 // Returning visitors have seen the wordmark. The sweep stays as the load cover
 // but runs at a third of the length, so it reads as a curtain, not a title card.
 const RETURNING = { letter: 100, hold: 180, exit: 420 } as const
@@ -76,7 +76,7 @@ export default function Preloader({ onComplete }: Props) {
               fontWeight: l.weight,
               color: i <= lit ? '#FFFFFF' : '#050505',
               textShadow: i <= lit ? '0 0 60px rgba(255,255,255,0.18)' : 'none',
-              transition: 'color 260ms ease, text-shadow 260ms ease',
+              transition: 'color 420ms ease, text-shadow 420ms ease',
             }}
           >
             {l.char}

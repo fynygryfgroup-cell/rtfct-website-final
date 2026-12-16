@@ -57,12 +57,12 @@ export default function RiskCalculator() {
   const isSovereign = plan.base === "sovereign"
 
   return (
-    <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+    <section className="std-band">
       <div className="max-w-4xl mx-auto">
-        <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
+        <p className="std-eyebrow mb-8">
           CONFIGURATION TOOL
         </p>
-        <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
+        <h2 className="std-h2 mb-14 text-center">
           Risk / Pricing Calculator
         </h2>
         <p className="text-prague-bone/60 mb-16 max-w-2xl mx-auto text-center">
@@ -105,7 +105,7 @@ export default function RiskCalculator() {
                 onClick={() => setBillingInterval("monthly")}
                 className={`flex-1 px-4 py-3 border font-montserrat text-sm tracking-wider uppercase transition-colors duration-200 ${billingInterval === "monthly"
                   ? "border-prague-gold text-prague-gold"
-                  : "border-prague-slate/40 text-prague-bone/50 hover:border-prague-bone/40"
+                  : "border-white/50 text-prague-bone/50 hover:border-prague-bone/40"
                   }`}
               >
                 Monthly
@@ -114,7 +114,7 @@ export default function RiskCalculator() {
                 onClick={() => setBillingInterval("yearly")}
                 className={`flex-1 px-4 py-3 border font-montserrat text-sm tracking-wider uppercase transition-colors duration-200 ${billingInterval === "yearly"
                   ? "border-prague-gold text-prague-gold"
-                  : "border-prague-slate/40 text-prague-bone/50 hover:border-prague-bone/40"
+                  : "border-white/50 text-prague-bone/50 hover:border-prague-bone/40"
                   }`}
               >
                 Yearly
@@ -125,7 +125,7 @@ export default function RiskCalculator() {
         </div>
 
         {/* Result Card */}
-        <div className="mt-12 border-2 border-prague-gold p-8">
+        <div className="mt-12 border border-white/50 p-8">
           <div className="flex items-center justify-between mb-6">
             <div>
               <p className="font-montserrat text-xs text-prague-gold tracking-wider uppercase mb-1">
@@ -141,7 +141,7 @@ export default function RiskCalculator() {
             </div>
           </div>
 
-          <div className="border-t border-prague-slate/20 pt-6 space-y-4">
+          <div className="border-t border-white/50 pt-6 space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="font-montserrat text-[10px] text-prague-bone/40 tracking-wider uppercase mb-1">

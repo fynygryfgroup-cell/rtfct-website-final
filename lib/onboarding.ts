@@ -1,11 +1,11 @@
 // Server-side client for the CIVITAS GROUP LLC Connect onboarding orchestrator.
 //
-// exfct.com is the only customer-facing surface: it captures the plan and
+// rtfct.net is the only customer-facing surface: it captures the plan and
 // contact details, then Connect owns the contract-first sequence
 // (sign -> invoice -> provision). The bearer token never reaches the browser,
 // so the /commit UI talks to same-origin API routes that proxy to Connect.
 
-const DEFAULT_CONNECT_BASE_URL = "https://connect.exfct.com"
+const DEFAULT_CONNECT_BASE_URL = "https://connect.rtfct.net"
 
 export interface OnboardingConfig {
   baseUrl: string

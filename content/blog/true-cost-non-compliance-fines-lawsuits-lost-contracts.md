@@ -11,7 +11,7 @@ Non-compliance with AI regulations carries direct and indirect costs that extend
 - HIPAA: criminal penalties under 42 U.S.C. § 1320d-6 range from $50,000/1 year (knowing violation) to $250,000/10 years (offenses for personal gain or malicious harm). Civil penalties (2026 inflation-adjusted) range from $145 to $73,011 per violation, with annual category caps up to $2,190,294.
 - GDPR: €20M or 4% of global annual turnover.
 - EU AI Act: up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
-- Colorado SB 26-189 (ADMT): Up to $20,000 per violation under the Colorado Consumer Protection Act, uncapped, with a 60-day cure period.
+- Colorado SB 26-189 (ADMT): Up to $20,000 per violation under the Colorado Consumer Protection Act, with a 60-day cure period.
 
 In addition to fines, organizations risk lawsuits, lost contracts, and reputational damage. For example, a single HIPAA violation can trigger class-action lawsuits from affected patients, with settlements often exceeding the fine itself.
 
@@ -37,9 +37,9 @@ Traditional compliance methods fail to address the true cost of non-compliance d
 
 EXFCT mitigates the true cost of non-compliance through:
 
-- Forge: Immutable audit trails for all AI interactions, providing tamper-proof evidence for legal proceedings.
+- VLT: Immutable audit trails for all AI interactions, providing tamper-proof evidence for legal proceedings.
 - Clearance: Real-time policy enforcement to prevent violations before they occur.
-- Sovereign Vault: Jurisdiction-specific data storage to ensure compliance with local regulations.
-- Gateway: Unified compliance dashboard for audits, reporting, and third-party oversight.
+- VLT: Jurisdiction-specific data storage to ensure compliance with local regulations.
+- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
 
 [DOWNLOAD THE EVIDENCE DOCKET](/resources/whitepapers)

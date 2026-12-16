@@ -38,7 +38,7 @@ EXFCT’s Clearance layer provides real-time policy enforcement through:
 
 - Pre-Inference Evaluation: All inputs are evaluated against predefined policies before processing.
 - Block Non-Compliant Actions: Non-compliant interactions (e.g., unauthorized access, bias) are blocked at the API level.
-- Immutable Logging: All enforcement actions are logged in Forge for audit trails.
+- Immutable Logging: All enforcement actions are logged in VLT for audit trails.
 - Cross-Jurisdictional Policies: Clearance enforces jurisdiction-specific rules (e.g., HIPAA for US, GDPR for EU).
 
 [REVIEW THE CLEARANCE ARCHITECTURE](/resources/whitepapers)

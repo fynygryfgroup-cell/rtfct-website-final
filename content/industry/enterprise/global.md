@@ -21,7 +21,7 @@ The result? **A compliance nightmare with no clear solution.** Most global enter
 
 EXFCT is the **only platform** designed for **global enterprise compliance**. Here’s how we do it:
 
-**Sovereign Vault** lets you **store data in region-specific, industry-compliant infrastructure**, so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so your **GDPR, HIPAA, and other controls** are enforced and evidenced. And **Forge**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you operate or what industry you’re in**.
+**VLT** lets you **store data in region-specific, industry-compliant infrastructure**, so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so your **GDPR, HIPAA, and other controls** are enforced and evidenced. And **VLT**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you operate or what industry you’re in**.
 
 No more **juggling** multiple systems. No more **hoping** you’re covered. With EXFCT, you **know**.
 

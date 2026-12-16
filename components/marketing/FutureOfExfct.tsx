@@ -1,5 +1,5 @@
 const GOLD = '#C9A227'
-const HAIRLINE = 'rgba(255,255,255,0.15)'
+const HAIRLINE = 'rgba(255,255,255,0.5)'
 
 export interface HorizonEntry {
   year: string
@@ -52,15 +52,15 @@ export const HORIZONS: HorizonEntry[] = [
 // live on /roadmap; this is the product line, not the enforcement calendar.
 export default function FutureOfExfct() {
   return (
-    <section className="px-8 lg:px-20 pb-12 max-w-5xl">
-      <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">
+    <section className="std-band mx-auto max-w-5xl">
+      <h2 className="std-h2 mb-10">
         What EXFCT will become
       </h2>
-      <p className="text-base font-normal text-white/70 leading-relaxed max-w-3xl mb-10">
+      <p className="text-base font-normal text-white/70 leading-relaxed max-w-3xl mx-auto mb-10">
         The standard does not stop at the record. Each horizon below is a product commitment, and
         every one of them lands inside the tier a licensee already holds.
       </p>
-      <div className="max-w-3xl">
+      <div className="max-w-3xl mx-auto">
         {HORIZONS.map((h) => (
           <div key={h.year} className="border-t pt-6 pb-2" style={{ borderColor: HAIRLINE }}>
             <p className="text-[13px] uppercase tracking-[0.2em] mb-5" style={{ color: GOLD }}>

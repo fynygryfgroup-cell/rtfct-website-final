@@ -63,19 +63,19 @@ export function hasRequiredLeadFields(body: LeadBody): boolean {
 // in sync with the downloadable sample at /how-to/sample-msa.
 export const MSA = {
   title: "Master Services Agreement (Sample)",
-  party: "CIVITAS GROUP LLC (d/b/a EXFCT)",
+  party: "CIVITAS GROUP LLC (d/b/a RTFCT)",
   sections: [
     {
       heading: "Services",
-      body: "CIVITAS GROUP LLC (doing business as EXFCT) provides the EXFCT structural compliance substrate, including inference-time enforcement (the Clearance) and the Verified Ledger Technology (VLT) evidence ledger, as further described in an applicable Order.",
+      body: "CIVITAS GROUP LLC (doing business as RTFCT) provides the RTFCT structural compliance substrate, including inference-time enforcement (the Clearance) and the Verified Ledger Technology (VLT) evidence ledger, as further described in an applicable Order.",
     },
     {
       heading: "Evidence & Retention",
-      body: "EXFCT records tamper-evident, cryptographically-signed artifacts of AI interactions and retains them for a minimum of 1,095 days, in the Customer's dedicated single-tenant vault.",
+      body: "RTFCT records tamper-evident, cryptographically-signed artifacts of AI interactions and retains them for a minimum of 1,095 days, in the Customer's dedicated single-tenant vault.",
     },
     {
       heading: "Data Ownership",
-      body: "Customer retains all right, title, and interest in Customer Data and the evidentiary records generated on its behalf. EXFCT processes such data solely to provide the Services.",
+      body: "Customer retains all right, title, and interest in Customer Data and the evidentiary records generated on its behalf. RTFCT processes such data solely to provide the Services.",
     },
     {
       heading: "Term & Termination",

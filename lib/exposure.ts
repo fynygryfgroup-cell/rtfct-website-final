@@ -1,11 +1,20 @@
 // Interactive exposure assessment (/exposure). Every law below was checked against
 // its official source; `source` is the link shown to the visitor.
-import { RECORD_TIERS, type RecordTier } from '@/lib/plans'
+import {
+  CLEARANCE_ADDON,
+  RECORD_TIERS,
+  TRIBUNAL_ADDON,
+  tribunalIncluded,
+  yearlyOf,
+  type RecordTier,
+} from '@/lib/plans'
 
 export type Region = 'eu' | 'uk' | 'ca' | 'co' | 'il' | 'nyc' | 'tx' | 'us-other'
 export type Industry = 'healthcare' | 'finance' | 'legal' | 'government' | 'other'
 export type UseCase = 'hiring' | 'credit' | 'medical' | 'consequential' | 'chatbot' | 'genai-public' | 'emotion-workplace' | 'social-scoring'
 export type Role = 'build' | 'deploy' | 'fine-tune' | 'frontier'
+export type MonthlyVolume = 'under-250k' | '250k-1m' | '1m-3.5m' | '3.5m-10m' | 'over-10m'
+export type EnforcementPosture = 'record-only' | 'clearance-inline' | 'tribunal-agent' | 'sovereign-isolation'
 
 export interface Answers {
   regions: Region[]
@@ -13,9 +22,34 @@ export interface Answers {
   useCases: UseCase[]
   roles: Role[]
   systems: number
+  monthlyVolume: MonthlyVolume
+  posture: EnforcementPosture
 }
 
-export const EMPTY_ANSWERS: Answers = { regions: [], industries: [], useCases: [], roles: [], systems: 1 }
+export const EMPTY_ANSWERS: Answers = {
+  regions: [],
+  industries: [],
+  useCases: [],
+  roles: [],
+  systems: 1,
+  monthlyVolume: 'under-250k',
+  posture: 'record-only',
+}
+
+export const VOLUME_OPTIONS: { id: MonthlyVolume; label: string }[] = [
+  { id: 'under-250k', label: '< 250K / mo' },
+  { id: '250k-1m', label: '250K – 1M / mo' },
+  { id: '1m-3.5m', label: '1M – 3.5M / mo' },
+  { id: '3.5m-10m', label: '3.5M – 10M / mo' },
+  { id: 'over-10m', label: '10M+ / mo' },
+]
+
+export const POSTURE_OPTIONS: { id: EnforcementPosture; label: string }[] = [
+  { id: 'record-only', label: 'Audit & Record Only (VLT + Record)' },
+  { id: 'clearance-inline', label: 'Inline Policy Blocking (Clearance +)' },
+  { id: 'tribunal-agent', label: 'Autonomous Agent Gating (Tribunal)' },
+  { id: 'sovereign-isolation', label: 'Dedicated Single-Tenant (Sovereign)' },
+]
 
 export const REGION_OPTIONS: { id: Region; label: string }[] = [
   { id: 'eu', label: 'European Union' },
@@ -286,12 +320,151 @@ export interface ExposureLaw extends Law {
   daysUntil: number
 }
 
+export interface RecommendedArchitecture {
+  tier: RecordTier
+  clearance: boolean
+  tribunal: boolean
+  monthly: number
+  yearly: number
+  label: string
+  triggerBasis: string
+  plansHref: string
+}
+
 export interface Exposure {
   laws: ExposureLaw[]
   score: number
   band: 'NONE' | 'LOW' | 'ELEVATED' | 'HIGH' | 'CRITICAL'
   covered: number
   plan: RecordTier
+  recommendation: RecommendedArchitecture
+}
+
+const HIGH_RISK_INDUSTRIES: Industry[] = ['healthcare', 'finance', 'legal', 'government']
+const SOVEREIGN_INDUSTRIES: Industry[] = ['healthcare', 'finance', 'government']
+const HIGH_RISK_USE_CASES: UseCase[] = ['hiring', 'credit', 'medical', 'consequential']
+const REGULATED_JURISDICTIONS: Region[] = ['eu', 'uk', 'ca', 'co', 'il', 'nyc']
+
+export function recommendArchitecture(a: Answers): RecommendedArchitecture {
+  const hasHighRiskIndustry = any(a.industries, HIGH_RISK_INDUSTRIES)
+  const hasHighRiskUseCase = any(a.useCases, HIGH_RISK_USE_CASES)
+  const hasRegulatedJurisdiction = any(a.regions, REGULATED_JURISDICTIONS)
+  const isMultiRegionRegulated = a.regions.includes('eu') && usAny(a)
+  const isGlobal = a.regions.includes('eu') && a.regions.includes('uk') && usAny(a)
+
+  const sovereignReasons: string[] = []
+  if (a.systems >= 10 && isGlobal && any(a.industries, SOVEREIGN_INDUSTRIES)) {
+    sovereignReasons.push('10+ systems across global (EU + UK + US) regulated operations')
+  }
+  if (a.monthlyVolume === 'over-10m') {
+    sovereignReasons.push('10M+ monthly AI interactions')
+  }
+  if (a.posture === 'sovereign-isolation') {
+    sovereignReasons.push('dedicated single-tenant Sovereign isolation posture')
+  }
+
+  const enterpriseReasons: string[] = []
+  if (isMultiRegionRegulated && hasHighRiskUseCase) {
+    enterpriseReasons.push('multi-region regulated operations (EU + US) with a high-risk use case')
+  }
+  if (a.systems >= 10) {
+    enterpriseReasons.push('10+ AI systems in production')
+  }
+  if (a.monthlyVolume === '3.5m-10m') {
+    enterpriseReasons.push('3.5M–10M monthly AI interactions')
+  }
+  if (a.roles.includes('frontier')) {
+    enterpriseReasons.push('frontier model training role')
+  }
+
+  const firmReasons: string[] = []
+  if (hasHighRiskUseCase && hasRegulatedJurisdiction) {
+    firmReasons.push('high-risk Annex III / ADMT use case in a regulated jurisdiction')
+  }
+  if (a.systems >= 5) {
+    firmReasons.push('5+ AI systems in production')
+  }
+  if (a.monthlyVolume === '1m-3.5m') {
+    firmReasons.push('1M–3.5M monthly AI interactions')
+  }
+  if (a.roles.includes('fine-tune')) {
+    firmReasons.push('model fine-tuning or modification role')
+  }
+  if (a.posture === 'tribunal-agent') {
+    firmReasons.push('autonomous agent gating requiring Tribunal (minimum Firm tier)')
+  }
+
+  const practiceReasons: string[] = []
+  if (hasHighRiskIndustry) {
+    practiceReasons.push('regulated high-risk industry sector')
+  }
+  if (a.regions.length >= 2) {
+    practiceReasons.push('2+ active regulatory jurisdictions')
+  }
+  if (a.systems >= 3) {
+    practiceReasons.push('3+ AI systems in production')
+  }
+  if (a.monthlyVolume === '250k-1m') {
+    practiceReasons.push('250K–1M monthly AI interactions')
+  }
+
+  let tierBase: 'emergent' | 'practice' | 'firm' | 'enterprise' | 'sovereign' = 'emergent'
+  let reasons: string[] = []
+
+  if (sovereignReasons.length > 0) {
+    tierBase = 'sovereign'
+    reasons = sovereignReasons
+  } else if (enterpriseReasons.length > 0) {
+    tierBase = 'enterprise'
+    reasons = enterpriseReasons
+  } else if (firmReasons.length > 0) {
+    tierBase = 'firm'
+    reasons = firmReasons
+  } else if (practiceReasons.length > 0) {
+    tierBase = 'practice'
+    reasons = practiceReasons
+  }
+
+  const clearance = a.posture === 'clearance-inline' || a.posture === 'tribunal-agent'
+  const tribunal = a.posture === 'tribunal-agent'
+
+  const tier = RECORD_TIERS.find((t) => t.base === tierBase) ?? RECORD_TIERS[0]
+  const clearanceMonthly = clearance ? (CLEARANCE_ADDON.monthlyByBase[tier.base] ?? 0) : 0
+  const tribunalMonthly =
+    tribunal && !tribunalIncluded(tier.base) ? (TRIBUNAL_ADDON.monthlyByBase[tier.base] ?? 0) : 0
+  const monthly = tier.monthly + clearanceMonthly + tribunalMonthly
+  const yearly = yearlyOf(monthly)
+
+  const labelParts = [tier.name.toUpperCase()]
+  if (clearance) labelParts.push('+ CLEARANCE')
+  if (tribunal) labelParts.push('+ TRIBUNAL')
+  const label = labelParts.join(' ')
+
+  let triggerBasis: string
+  if (reasons.length === 0) {
+    triggerBasis = clearance
+      ? 'Baseline Emergent coverage for pilot-scale (< 250K / mo) traffic with inline Clearance (+) perimeter blocking.'
+      : 'Baseline Emergent coverage for pilot-scale (< 250K / mo) Record + VLT audit trail.'
+  } else {
+    const postureSuffix =
+      a.posture === 'clearance-inline'
+        ? ' with inline Clearance (+) perimeter blocking'
+        : a.posture === 'tribunal-agent' && tierBase !== 'firm'
+          ? ' with inline Clearance (+) and Tribunal autonomous agent gating'
+          : ''
+    triggerBasis = `Triggered by ${reasons.join(' + ')}${postureSuffix}.`
+  }
+
+  return {
+    tier,
+    clearance,
+    tribunal,
+    monthly,
+    yearly,
+    label,
+    triggerBasis,
+    plansHref: `/plans?tier=${tier.base}&clearance=${clearance}&tribunal=${tribunal}`,
+  }
 }
 
 export function assess(a: Answers, today = new Date()): Exposure {
@@ -305,7 +478,8 @@ export function assess(a: Answers, today = new Date()): Exposure {
   const raw = laws.reduce((s, l) => s + WEIGHT[l.severity] * (l.inForce ? 1 : 0.6), 0)
   const score = Math.min(100, Math.round(raw * (a.systems > 1 ? 1 + Math.min(a.systems, 10) / 20 : 1)))
   const band = laws.some((l) => l.severity === 'prohibited') || score >= 75 ? 'CRITICAL' : score >= 45 ? 'HIGH' : score >= 20 ? 'ELEVATED' : score > 0 ? 'LOW' : 'NONE'
-  return { laws, score, band, covered: laws.filter((l) => l.pack).length, plan: planFor(a.systems) }
+  const recommendation = recommendArchitecture(a)
+  return { laws, score, band, covered: laws.filter((l) => l.pack).length, plan: recommendation.tier, recommendation }
 }
 
 export function planFor(systems: number): RecordTier {

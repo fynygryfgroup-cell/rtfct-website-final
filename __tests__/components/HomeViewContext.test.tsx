@@ -3,8 +3,8 @@ import { render, screen } from '@testing-library/react'
 import { HomeViewProvider, useHomeView } from '@/components/HomeViewContext'
 import { VISIT_COOKIE } from '@/lib/visit'
 
-// Every arrival lands on the split slider. The visit marker only shortens the
-// EXFCT intro on return visits; the executive grid is reached from the sub-bar.
+// Desktop arrivals land on the split slider and phones on the executive brief.
+// The visit marker only shortens the EXFCT intro on return visits.
 
 function Probe() {
   const { view, returning } = useHomeView()
@@ -50,5 +50,16 @@ describe('HomeViewProvider first-visit gating', () => {
     window.localStorage.setItem(VISIT_COOKIE, '1')
     renderProvider()
     expect(screen.getByText('deck:true')).toBeInTheDocument()
+  })
+
+  it('opens a phone on the executive brief', () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({ matches: query === '(max-width: 1023px)' })) as unknown as typeof window.matchMedia
+    try {
+      renderProvider()
+      expect(screen.getByText('executive:false')).toBeInTheDocument()
+    } finally {
+      window.matchMedia = original
+    }
   })
 })

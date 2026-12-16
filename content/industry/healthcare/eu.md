@@ -13,7 +13,7 @@ And here is what most organizations miss: **It is not just about the fines.** It
 
 ## Why This Matters Now
 
-The EU AI Act is **already in force** for prohibited AI practices (since February 2025). **High-risk obligations**—including healthcare AI under Annex III—take effect **August 2, 2026**. The **EDPB** has designated healthcare AI as a **priority enforcement area**. And the **European Medicines Agency (EMA)** is developing **AI-specific pharmacovigilance requirements** that will layer on top of existing frameworks.
+The EU AI Act is **already in force** for prohibited AI practices (since February 2025). **High-risk obligations**—including healthcare AI under Annex III—take effect **December 2, 2027** ([Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)), with Annex I medical-device AI following on **August 2, 2028**. The **EDPB** has issued opinions on AI models and GDPR processing and coordinates member-state enforcement, while the **European Medicines Agency (EMA)** has published a reflection paper on AI in the medicinal product lifecycle.
 
 If you think you can **wait for clarity**, you are already behind. The EU does not offer grace periods for structural non-compliance.
 

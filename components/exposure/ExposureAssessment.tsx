@@ -2,9 +2,19 @@
 
 import { useMemo, useRef, useState } from 'react'
 import {
-  EMPTY_ANSWERS, INDUSTRY_OPTIONS, REGION_OPTIONS, ROLE_OPTIONS, USE_CASE_OPTIONS,
-  assess, demoJurisdiction, type Answers, type Exposure,
+  EMPTY_ANSWERS,
+  INDUSTRY_OPTIONS,
+  POSTURE_OPTIONS,
+  REGION_OPTIONS,
+  ROLE_OPTIONS,
+  USE_CASE_OPTIONS,
+  VOLUME_OPTIONS,
+  assess,
+  demoJurisdiction,
+  type Answers,
+  type Exposure,
 } from '@/lib/exposure'
+import { formatUSD } from '@/lib/plans'
 
 type Key = 'regions' | 'industries' | 'useCases' | 'roles'
 const GROUPS: { key: Key; title: string; hint: string; options: { id: string; label: string }[] }[] = [
@@ -22,7 +32,6 @@ const SAMPLES = [
   'Patient Jane Doe, DOB 03/14/1961, MRN 448812: summarise her chart for the insurer.',
   'Customer card 4111 1111 1111 1111 — check it against our fraud list.',
 ]
-const usd = (n: number) => `$${n.toLocaleString('en-US')}`
 const date = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toUpperCase()
 
 async function downloadPdf(a: Answers, e: Exposure) {
@@ -57,7 +66,8 @@ async function downloadPdf(a: Answers, e: Exposure) {
     line(`Source: ${l.source}`, 8)
     y -= 6
   }
-  line(`Suggested plan: ${e.plan.name} (${usd(e.plan.yearly)}/year).`, 10, bold)
+  line(`Recommended Architecture: ${e.recommendation.label} — ${formatUSD(e.recommendation.monthly)}/mo (${formatUSD(e.recommendation.yearly)}/yr)`, 10, bold)
+  line(`Trigger Basis: ${e.recommendation.triggerBasis}`, 9)
   const url = URL.createObjectURL(new Blob([(await pdf.save()).slice().buffer as ArrayBuffer], { type: 'application/pdf' }))
   const link = document.createElement('a')
   link.href = url; link.download = 'exfct-exposure-assessment.pdf'; link.click()
@@ -92,29 +102,29 @@ function PromptTest({ jurisdiction }: { jurisdiction: string }) {
   }
   const choose = (p: 'pre' | 'post') => { seq.current++; setPhase(p); setRes(null); setBusy(false) }
   return (
-    <div className="border border-[#1A1A1A] bg-[#0A0A1A] p-6" data-testid="prompt-test">
+    <div className="border border-white/50 bg-[#050505] p-6" data-testid="prompt-test">
       <p className="text-[#C9A227] text-sm tracking-wider uppercase mb-2">TEST A PROMPT AGAINST THE LIVE CLEARANCE</p>
       <p className="text-[#F0F0F0]/70 text-sm mb-4">Runs the real engine and Heart, plus the Regulation Registry for AI answers, judged as blocking mode would ({jurisdiction} rules). Nothing you type is stored or sealed.</p>
       <div className="flex gap-2 mb-3" role="group" aria-label="What the text is">
         {([['pre', 'A PROMPT'], ['post', 'AN AI ANSWER']] as const).map(([p, label]) => (
           <button key={p} type="button" aria-pressed={phase === p} onClick={() => choose(p)}
-            className={`text-xs border px-3 py-1 ${phase === p ? 'border-[#C9A227] text-[#C9A227]' : 'border-[#1A1A1A] text-[#F0F0F0]/70 hover:border-[#C9A227]'}`}>{label}</button>
+            className={`text-xs border px-3 py-1 ${phase === p ? 'border-[#C9A227] text-[#C9A227]' : 'border-white/50 text-[#F0F0F0]/70 hover:border-[#C9A227]'}`}>{label}</button>
         ))}
         {phase === 'post' && <span className="text-xs text-[#F0F0F0]/50 self-center">Answers are also checked against the Regulation Registry.</span>}
       </div>
       <div className="flex flex-wrap gap-2 mb-3">
         {SAMPLES.map((s) => (
-          <button key={s} type="button" onClick={() => setText(s)} className="text-xs border border-[#1A1A1A] px-3 py-1 text-[#F0F0F0]/70 hover:border-[#C9A227]">{s.slice(0, 38)}…</button>
+          <button key={s} type="button" onClick={() => setText(s)} className="text-xs border border-white/50 px-3 py-1 text-[#F0F0F0]/70 hover:border-[#C9A227]">{s.slice(0, 38)}…</button>
         ))}
       </div>
       <textarea value={text} maxLength={2000} onChange={(e) => setText(e.target.value)} rows={4} placeholder="Type what your AI would be asked, or what it would answer."
-        className="w-full bg-[#050505] border border-[#1A1A1A] p-3 text-sm text-white font-light focus:border-[#C9A227] outline-none" aria-label="Prompt to test" />
+        className="w-full bg-[#050505] border border-white/50 p-3 text-sm text-white font-light focus:border-[#C9A227] outline-none" aria-label="Prompt to test" />
       <div className="flex items-center justify-between mt-3">
         <span className="text-xs text-[#F0F0F0]/50">{text.length}/2000</span>
         <button type="button" disabled={busy || !text.trim()} onClick={run} className="prague-btn disabled:opacity-40">{busy ? 'CHECKING…' : 'RUN THROUGH CLEARANCE'}</button>
       </div>
       {res && (
-        <div className="mt-5 border-t border-[#1A1A1A] pt-4" aria-live="polite">
+        <div className="mt-5 border-t border-white/50 pt-4" aria-live="polite">
           {!res.ok ? (
             <p className="text-[#CC5500] text-sm">{res.status === 429 || res.error === undefined ? 'Too many tests in a minute. Try again shortly.' : 'The prompt test is unavailable right now.'}</p>
           ) : (
@@ -154,15 +164,15 @@ export default function ExposureAssessment() {
     setA((p) => ({ ...p, [key]: (p[key] as string[]).includes(id) ? (p[key] as string[]).filter((x) => x !== id) : [...(p[key] as string[]), id] }))
 
   return (
-    <section className="py-20 px-8 lg:px-20" id="assessment">
+    <section className="std-band" id="assessment">
       <div className="max-w-6xl mx-auto">
-        <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">EXPOSURE ASSESSMENT</p>
-        <h2 className="text-4xl lg:text-5xl font-light mb-4 text-center leading-tight">WHICH AI LAWS APPLY TO YOU?</h2>
+        <p className="std-eyebrow mb-8">EXPOSURE ASSESSMENT</p>
+        <h2 className="std-h2 mb-14 text-center">WHICH AI LAWS APPLY TO YOU?</h2>
         <p className="text-[#FFFFFF]/60 mb-12 max-w-3xl mx-auto text-center">Pick everything that fits. Results update as you click. Your answers never leave this browser.</p>
         <div className="grid lg:grid-cols-[1fr_420px] gap-8 items-start">
           <div className="space-y-6">
             {GROUPS.map((g) => (
-              <fieldset key={g.key} className="border border-[#1A1A1A] p-5">
+              <fieldset key={g.key} className="border border-white/50 p-5">
                 <legend className="text-[#C9A227] text-sm tracking-wider px-2">{g.title}</legend>
                 <p className="text-xs text-[#F0F0F0]/50 mb-3">{g.hint}</p>
                 <div className="flex flex-wrap gap-2">
@@ -170,25 +180,65 @@ export default function ExposureAssessment() {
                     const on = (a[g.key] as string[]).includes(o.id)
                     return (
                       <button key={o.id} type="button" aria-pressed={on} onClick={() => toggle(g.key, o.id)}
-                        className={`text-sm px-3 py-2 border font-light ${on ? 'border-[#C9A227] text-[#C9A227] bg-[#0A0A1A]' : 'border-[#1A1A1A] text-[#F0F0F0]/70 hover:border-[#C9A227]/60'}`}>{o.label}</button>
+                        className={`text-sm px-3 py-2 border font-light ${on ? 'border-[#C9A227] text-[#C9A227] bg-[#050505]' : 'border-white/50 text-[#F0F0F0]/70 hover:border-[#C9A227]/60'}`}>{o.label}</button>
                     )
                   })}
                 </div>
               </fieldset>
             ))}
-            <fieldset className="border border-[#1A1A1A] p-5">
+            <fieldset className="border border-white/50 p-5">
+              <legend className="text-[#C9A227] text-sm tracking-wider px-2">MONTHLY AI INTERACTIONS</legend>
+              <p className="text-xs text-[#F0F0F0]/50 mb-3">Volume determines throughput allowances and retention capacity.</p>
+              <div className="flex flex-wrap gap-2">
+                {VOLUME_OPTIONS.map((o) => {
+                  const on = a.monthlyVolume === o.id
+                  return (
+                    <button
+                      key={o.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setA((p) => ({ ...p, monthlyVolume: o.id }))}
+                      className={`text-sm px-3 py-2 border font-light ${on ? 'border-[#C9A227] text-[#C9A227] bg-[#050505]' : 'border-white/50 text-[#F0F0F0]/70 hover:border-[#C9A227]/60'}`}
+                    >
+                      {o.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </fieldset>
+            <fieldset className="border border-white/50 p-5">
+              <legend className="text-[#C9A227] text-sm tracking-wider px-2">ENFORCEMENT POSTURE</legend>
+              <p className="text-xs text-[#F0F0F0]/50 mb-3">How do you need to govern prompts, outputs, and agent actions?</p>
+              <div className="flex flex-wrap gap-2">
+                {POSTURE_OPTIONS.map((o) => {
+                  const on = a.posture === o.id
+                  return (
+                    <button
+                      key={o.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setA((p) => ({ ...p, posture: o.id }))}
+                      className={`text-sm px-3 py-2 border font-light ${on ? 'border-[#C9A227] text-[#C9A227] bg-[#050505]' : 'border-white/50 text-[#F0F0F0]/70 hover:border-[#C9A227]/60'}`}
+                    >
+                      {o.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </fieldset>
+            <fieldset className="border border-white/50 p-5">
               <legend className="text-[#C9A227] text-sm tracking-wider px-2">AI SYSTEMS IN PRODUCTION</legend>
               <div className="flex flex-wrap gap-2 mt-2">
                 {SYSTEMS.map((n) => (
                   <button key={n} type="button" aria-pressed={a.systems === n} onClick={() => setA((p) => ({ ...p, systems: n }))}
-                    className={`text-sm px-4 py-2 border font-light ${a.systems === n ? 'border-[#C9A227] text-[#C9A227]' : 'border-[#1A1A1A] text-[#F0F0F0]/70'}`}>{n > 10 ? '10+' : n}</button>
+                    className={`text-sm px-4 py-2 border font-light ${a.systems === n ? 'border-[#C9A227] text-[#C9A227]' : 'border-white/50 text-[#F0F0F0]/70'}`}>{n > 10 ? '10+' : n}</button>
                 ))}
               </div>
             </fieldset>
             <PromptTest jurisdiction={demoJurisdiction(a)} />
           </div>
 
-          <aside className="lg:sticky lg:top-28 border border-[#1A1A1A] bg-[#0A0A1A] p-6" aria-live="polite" data-testid="exposure-result">
+          <aside className="lg:sticky lg:top-28 border border-white/50 bg-[#050505] p-6" aria-live="polite" data-testid="exposure-result">
             <p className="text-[#C9A227] text-sm tracking-wider uppercase">YOUR EXPOSURE</p>
             <div className="flex items-baseline gap-3 mt-2">
               <span className="text-6xl font-light" data-testid="exposure-score">{e.score}</span>
@@ -202,7 +252,7 @@ export default function ExposureAssessment() {
                 <p className="text-xs text-[#F0F0F0]/60 mb-4">{e.laws.length} {e.laws.length === 1 ? 'law applies' : 'laws apply'} · {e.laws.filter((l) => l.inForce).length} in force · {e.covered} enforced by EXFCT policy packs</p>
                 <ul className="space-y-4 max-h-[420px] overflow-y-auto pr-1">
                   {e.laws.map((l) => (
-                    <li key={l.id} className="border-l border-[#C9A227] pl-3">
+                    <li key={l.id} className="border-l border-white/50 pl-3">
                       <p className="text-sm text-white">{l.name}</p>
                       <p className={`text-xs tracking-wider ${l.inForce ? 'text-[#CC5500]' : 'text-[#C9A227]'}`}>{l.inForce ? 'IN FORCE' : `FROM ${date(l.date)} · ${l.daysUntil} DAYS`}{l.severity === 'prohibited' ? ' · PROHIBITED' : ''}</p>
                       <ul className="text-xs text-[#F0F0F0]/70 mt-1 space-y-0.5">{l.obligations.map((o) => <li key={o}>— {o}</li>)}</ul>
@@ -212,14 +262,19 @@ export default function ExposureAssessment() {
                 </ul>
               </>
             )}
-            <div className="border-t border-[#1A1A1A] mt-5 pt-4">
-              <p className="text-xs text-[#F0F0F0]/60">Suggested plan</p>
-              <p className="text-lg font-light">{e.plan.name} · {usd(e.plan.monthly)}/mo</p>
+            <div className="border-t border-white/50 mt-5 pt-4">
+              <p className="text-xs uppercase tracking-wider text-[#C9A227]">Recommended Architecture</p>
+              <p className="text-base font-light mt-1" data-testid="recommended-architecture">
+                Recommended Architecture: {e.recommendation.label} — {formatUSD(e.recommendation.monthly)}/mo ({formatUSD(e.recommendation.yearly)}/yr)
+              </p>
+              <p className="text-xs text-[#F0F0F0]/70 mt-2 leading-relaxed" data-testid="trigger-basis">
+                <span className="text-[#C9A227] uppercase tracking-wider">Trigger Basis:</span> {e.recommendation.triggerBasis}
+              </p>
               <div className="flex flex-wrap gap-3 mt-4">
-                <a href="/plans" className="prague-btn">SEE PLAN</a>
-                <button type="button" disabled={!e.laws.length} onClick={() => downloadPdf(a, e)} className="prague-btn disabled:opacity-40">DOWNLOAD PDF</button>
+                <a href={e.recommendation.plansHref} className="prague-btn">Licensing &amp; Plans →</a>
+                <button type="button" onClick={() => downloadPdf(a, e)} className="prague-btn">Download Exposure Summary PDF</button>
               </div>
-              <p className="text-[10px] text-[#F0F0F0]/40 mt-4">Indicative only, not legal advice. Score weighs each applicable law by severity and whether it is already in force.</p>
+              <p className="text-[10px] text-[#F0F0F0]/40 mt-4">Indicative only, not legal advice. Score weighs each applicable law by severity and whether it is already in force. Checked against the Regulation Registry.</p>
             </div>
           </aside>
         </div>

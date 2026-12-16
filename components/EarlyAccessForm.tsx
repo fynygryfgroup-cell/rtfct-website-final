@@ -10,7 +10,7 @@ const PRODUCTS = [
 ]
 
 const field = "w-full px-4 py-3 bg-transparent text-white text-sm focus:outline-none"
-const border = { border: "1px solid #1A1A1A" }
+const border = { border: "1px solid rgba(255,255,255,0.5)" }
 
 export function EarlyAccessForm(): JSX.Element {
   const [form, setForm] = useState({ name: "", email: "", company: "", product: "record", message: "" })
@@ -29,7 +29,7 @@ export function EarlyAccessForm(): JSX.Element {
       const res = await fetch("/api/webhook-proxy", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path: "rtfct-early-access", ...form, source: "early-access" }),
+        body: JSON.stringify({ path: "exfct-early-access", ...form, source: "early-access" }),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       setDone(true)
@@ -64,7 +64,7 @@ export function EarlyAccessForm(): JSX.Element {
       {failed && (
         <p className="pt-2 text-center text-sm text-white">
           We could not send your request. Email{" "}
-          <a className="underline" href="mailto:info@exfct.com?subject=Early%20access%20request">info@exfct.com</a>{" "}
+          <a className="underline" href="mailto:info@rtfct.io?subject=Early%20access%20request">info@rtfct.io</a>{" "}
           and we will reply directly.
         </p>
       )}

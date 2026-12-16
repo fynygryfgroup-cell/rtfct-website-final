@@ -13,7 +13,7 @@ audited archives land in R2 (`rtfct-core-archive`) and are integrated.
 - `src/modules/pending.ts` — placeholder router factory (`501 not_integrated`,
   plus a per-module `/health`).
 - `src/env.ts` — `Env` bindings type.
-- `wrangler.toml` — account, D1/R2 bindings, and `connect.exfct.com` domain.
+- `wrangler.toml` — account, D1/R2 bindings, and `connect.rtfct.net` domain.
 
 ## Module map (Phase B)
 

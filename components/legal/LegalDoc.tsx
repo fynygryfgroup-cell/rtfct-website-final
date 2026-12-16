@@ -2,9 +2,9 @@ import type { ReactNode } from "react"
 import { InfoPage } from '@/components/templates'
 
 /**
- * Prague Architecture legal document primitives for rtfct-website.
+ * Prague Architecture legal document primitives for exfct-website.
  *
- * Canonical legal copy is ported verbatim from the legacy rtfct-vlt site; these
+ * Canonical legal copy is ported verbatim from the legacy exfct-vlt site; these
  * primitives render it inside the site's 4-frame chrome using Montserrat only
  * (no Times New Roman / Courier New) per the July 6, 2026 typography canon.
  */
@@ -45,12 +45,12 @@ function UsResidentsTable(): JSX.Element {
     ["K. Inferences", "Inferences drawn from collected personal information", "YES"],
     ["L. Sensitive info", "Account login info, financial info, precise geolocation", "YES"],
   ]
-  const cell = "border border-prague-slate/50 px-3 py-2 align-top"
+  const cell = "border border-white/50 px-3 py-2 align-top"
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse border border-prague-slate/50 text-left text-sm">
+      <table className="w-full border-collapse border border-white/50 text-left text-sm">
         <thead>
-          <tr className="border-b border-prague-slate/50 bg-prague-slate/20">
+          <tr className="border-b border-white/50 bg-prague-slate/20">
             <th className={`${cell} text-prague-bone`}>Category</th>
             <th className={`${cell} text-prague-bone`}>Examples</th>
             <th className={`${cell} text-prague-bone`}>Collected</th>
@@ -76,23 +76,23 @@ export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
   const LastUpdatedLine = (): JSX.Element => <></>
 
   const RadicalWrap = ({ children }: { children: ReactNode }): JSX.Element => (
-    <section className="mt-10 space-y-5 border-l-2 border-prague-gold pl-5">{children}</section>
+    <section className="mt-10 space-y-5 border-l border-white/50 pl-5">{children}</section>
   )
 
   const RadicalH2 = ({ children }: { children: ReactNode }): JSX.Element => (
-    <h2 className="font-montserrat text-lg font-light uppercase tracking-wide text-prague-bone">{children}</h2>
+    <h2 className="text-center font-montserrat text-lg font-light uppercase tracking-wide text-prague-bone">{children}</h2>
   )
 
   const LeadH2 = ({ children }: { children: ReactNode }): JSX.Element => (
-    <h2 className="font-montserrat text-lg font-light uppercase tracking-wide text-prague-bone">{children}</h2>
+    <h2 className="text-center font-montserrat text-lg font-light uppercase tracking-wide text-prague-bone">{children}</h2>
   )
 
   const SectionH2 = ({ children }: { children: ReactNode }): JSX.Element => (
-    <h2 className="font-montserrat text-xl font-light uppercase tracking-wide text-prague-bone">{children}</h2>
+    <h2 className="text-center font-montserrat text-xl font-light uppercase tracking-wide text-prague-bone">{children}</h2>
   )
 
   const EmphasisH2 = ({ children }: { children: ReactNode }): JSX.Element => (
-    <h2 className="font-montserrat text-xl font-light uppercase tracking-wide text-prague-gold">{children}</h2>
+    <h2 className="text-center font-montserrat text-xl font-light uppercase tracking-wide text-prague-bone">{children}</h2>
   )
 
   const ItalicLead = ({ children }: { children: ReactNode }): JSX.Element => (
@@ -115,7 +115,7 @@ export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
     <strong className="font-normal text-prague-bone">{children}</strong>
   )
 
-  const Hr = (): JSX.Element => <hr className="my-10 border-prague-slate/40" />
+  const Hr = (): JSX.Element => <hr className="my-10 border-white/50" />
 
   return {
     DocTitle,
@@ -136,23 +136,55 @@ export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
   }
 }
 
+const REFERENCE_SUPREMACY_BANNER =
+  "REFERENCE COPY ONLY: This public reference copy is provided for procurement review under the EXFCT Website Terms of Use. Commercial subscriptions and partner authorizations become binding solely upon execution of a formal Order Form and Agreement signed by authorized representatives of CIVITAS GROUP LLC d/b/a EXFCT."
+
 /**
  * Outer article shell for a legal document. Sits inside GlobalFrame's content
  * area (which supplies the 4-frame chrome) and provides the obsidian field,
  * bone type, and a single gold rule.
  */
 export function LegalArticle({
+  eyebrow = "Legal",
   title,
   lastUpdated,
+  tagline,
+  referenceOnly = false,
   children,
 }: {
+  eyebrow?: string
   title: string
   lastUpdated: string
+  tagline?: string
+  referenceOnly?: boolean
   children: ReactNode
 }): JSX.Element {
   return (
-    <InfoPage eyebrow="Legal" title={title} tagline={`Last updated ${lastUpdated}`}>
-      <article className="mx-auto max-w-3xl space-y-5 text-[0.9375rem] font-normal leading-relaxed text-prague-bone/90">{children}</article>
+    <InfoPage eyebrow={eyebrow} title={title} tagline={tagline ?? `Last updated ${lastUpdated}`}>
+      <article className="mx-auto max-w-3xl space-y-5 text-[0.9375rem] font-normal leading-relaxed text-prague-bone/90">
+        {referenceOnly && (
+          <div
+            role="note"
+            className="border border-white/50 bg-[#050505] p-5 text-xs uppercase tracking-[0.08em] leading-relaxed text-prague-bone"
+          >
+            {REFERENCE_SUPREMACY_BANNER}
+          </div>
+        )}
+        {children}
+        <hr className="my-10 border-white/50" />
+        <section className="space-y-2 text-xs leading-relaxed text-prague-bone/70">
+          <p className="uppercase tracking-[0.12em] text-prague-gold">
+            Contracting Entity &amp; Governing Venue
+          </p>
+          <p>
+            Operated by CIVITAS GROUP LLC, a Delaware limited liability company doing business as EXFCT, 1501 Tulane
+            Street, Houston, TX 77008, United States. Intellectual property is licensed from FYNYGRYF GROUP LLC, which
+            may also act solely as parent licensor and authorized payment collection agent. Governed by the laws of the
+            State of Texas, with exclusive venue in the state courts located in Harris County, Texas or the United
+            States District Court for the Southern District of Texas (Houston Division).
+          </p>
+        </section>
+      </article>
     </InfoPage>
   )
 }

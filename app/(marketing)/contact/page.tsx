@@ -1,5 +1,6 @@
 "use client"
 import { PageBanner } from '@/components/templates'
+import { ContextRule } from '@/components/standard'
 
 import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
@@ -7,9 +8,34 @@ import { useRouter } from "next/navigation"
 /** Grace period on the transmitted confirmation before the plans handoff. */
 const REDIRECT_DELAY_MS = 1800
 
-// Tertiary fallback when the same-origin webhook proxy (and thus the n8n
-// Factory Relay) is unreachable. Configurable inbox — see PR notes.
-const FALLBACK_EMAIL = "info@exfct.com"
+type RoutingOption = {
+  value: string
+  label: string
+  desk: string
+}
+
+const ROUTING_OPTIONS: RoutingOption[] = [
+  {
+    value: "enterprise-sovereign-licensing",
+    label: "Enterprise / Sovereign Licensing",
+    desk: "sales@exfct.com",
+  },
+  {
+    value: "partner-inquiry",
+    label: "Referral or White-Label Partner Inquiry",
+    desk: "partners@exfct.com",
+  },
+  {
+    value: "security-legal-subpoena",
+    label: "Security / Legal / Subpoena Notice",
+    desk: "legal@exfct.com",
+  },
+  {
+    value: "general-inquiry",
+    label: "General Inquiry",
+    desk: "info@exfct.com",
+  },
+]
 
 const PLAN_LABELS: Record<string, string> = {
   emergent: "Emergent",
@@ -22,6 +48,7 @@ const PLAN_LABELS: Record<string, string> = {
 export default function ContactPage() {
   const router = useRouter()
   const [formData, setFormData] = useState({
+    routing: "general-inquiry",
     name: "",
     email: "",
     org: "",
@@ -35,25 +62,30 @@ export default function ContactPage() {
     const params = new URLSearchParams(window.location.search)
     if (params.get("interest") === "partner") {
       setInterest("partner")
-      setFormData((prev) =>
-        prev.message
-          ? prev
-          : { ...prev, message: "I'd like to apply as a White-Label Partner." }
-      )
+      setFormData((prev) => ({
+        ...prev,
+        routing: "partner-inquiry",
+        message: prev.message || "I'd like to apply as a White-Label Partner.",
+      }))
       return
     }
     const plan = params.get("plan")
     if (!plan) return
     const label = PLAN_LABELS[plan]
     if (!label) return
-    setFormData((prev) =>
-      prev.message
-        ? prev
-        : { ...prev, message: `I'd like to begin onboarding for the ${label} tier.` }
-    )
+    setFormData((prev) => ({
+      ...prev,
+      routing: "enterprise-sovereign-licensing",
+      message: prev.message || `I'd like to begin onboarding for the ${label} tier.`,
+    }))
   }, [])
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  const activeRoute =
+    ROUTING_OPTIONS.find((opt) => opt.value === formData.routing) ?? ROUTING_OPTIONS[3]
+
+  function handleChange(
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
@@ -67,28 +99,36 @@ export default function ContactPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          path: "rtfct-vanguard",
+          path: "exfct-contact",
           source: interest ? `/contact?interest=${interest}` : "/contact",
           ...(interest ? { interest } : {}),
-          ...formData,
+          routing: formData.routing,
+          desk: activeRoute.desk,
+          name: formData.name,
+          email: formData.email,
+          org: formData.org,
+          message: formData.message,
         }),
         signal: abortRef.current.signal,
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       clearTimeout(timeout)
       setStatus("success")
-      setFormData({ name: "", email: "", org: "", message: "" })
-      setTimeout(() => router.push(interest === "partner" ? "/licensing" : "/plans"), REDIRECT_DELAY_MS)
+      setFormData({ routing: "general-inquiry", name: "", email: "", org: "", message: "" })
+      setTimeout(() => router.push(interest === "partner" ? "/partners" : "/plans"), REDIRECT_DELAY_MS)
     } catch {
       clearTimeout(timeout)
       setStatus("error")
     }
   }
 
-  const fallbackMailto = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
-    "EXFCT — Contact",
+  const fallbackEmail =
+    formData.routing === "security-legal-subpoena" ? "legal@exfct.com" : activeRoute.desk
+
+  const fallbackMailto = `mailto:${fallbackEmail}?subject=${encodeURIComponent(
+    `EXFCT — ${activeRoute.label}`,
   )}&body=${encodeURIComponent(
-    `Name: ${formData.name}\nOrganization: ${formData.org}\nEmail: ${formData.email}\n\n${formData.message}`,
+    `Routing: ${activeRoute.label}\nName: ${formData.name}\nOrganization: ${formData.org}\nEmail: ${formData.email}\n\n${formData.message}`,
   )}`
 
   return (
@@ -99,26 +139,46 @@ export default function ContactPage() {
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
             EXFCT is not for everyone. If you believe your organization needs structural AI coverage, we want to hear from you.
           </p>
-        
         </div>
       </section>
 
       {/* SECTION 2: CONTACT FORM */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="std-eyebrow mb-8">
                 SEND A MESSAGE
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              <h2 className="std-h2 mb-14">
                 Direct transmission
               </h2>
               <p className="text-prague-bone/60 mb-8">
-                We do not have a sales team. We do not do demos. We have conversations about mutual fit and shared commitment to structural AI coverage.
+                We do not have a sales team. We do not do demos. Select your inquiry desk below so your transmission routes directly to the responsible team.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label
+                    htmlFor="contact-routing"
+                    className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2"
+                  >
+                    Inquiry Routing
+                  </label>
+                  <select
+                    id="contact-routing"
+                    name="routing"
+                    value={formData.routing}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-[#050505] border border-white/50 text-prague-bone font-montserrat text-sm focus:border-prague-gold focus:outline-none transition-colors"
+                  >
+                    {ROUTING_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value} className="bg-[#050505] text-prague-bone">
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div>
                   <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
                     Name
@@ -129,7 +189,7 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -142,7 +202,7 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -155,7 +215,7 @@ export default function ContactPage() {
                     required
                     value={formData.org}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -168,7 +228,7 @@ export default function ContactPage() {
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors resize-none"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors resize-none"
                   />
                 </div>
                 <button
@@ -182,18 +242,18 @@ export default function ContactPage() {
 
                 {status === "success" && (
                   <p className="font-montserrat text-sm text-prague-gold">
-                    Message transmitted. Taking you to the plans.
+                    Message transmitted. Taking you to Licensing &amp; Plans.
                   </p>
                 )}
                 {status === "error" && (
-                  <div className="border-l border-prague-gold pl-3 space-y-1">
+                  <div className="border-l border-white/50 pl-3 space-y-1">
                     <p className="font-montserrat text-sm text-prague-bone">
                       Relay unreachable — your message was not sent automatically.
                     </p>
                     <p className="font-montserrat text-sm text-prague-bone/60">
                       Please try again, or email us directly at{" "}
                       <a href={fallbackMailto} className="text-prague-gold underline underline-offset-4 hover:brightness-110">
-                        {FALLBACK_EMAIL}
+                        {fallbackEmail}
                       </a>
                       .
                     </p>
@@ -203,48 +263,35 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-8">
-              {/* SOVEREIGN VAULT ONBOARDING */}
-              <div className="border border-prague-gold p-8">
+              {/* COMMERCIAL LICENSING */}
+              <div className="border border-white/50 p-8">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                   PRIMARY CONTACT
                 </p>
                 <h2 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h2>
                 <p className="text-prague-bone/60 mb-6">
-                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Clearance is available as an enforcement overlay on any Record tier; contact us to add it.
+                  Every commercial tier—Emergent, Practice, Firm, Enterprise, and Sovereign—provisions directly through Licensing &amp; Plans. Add Clearance (+) inline perimeter enforcement or Tribunal runtime agent gating on any qualifying tier.
                 </p>
                 <a href="/plans" className="prague-btn">
                   <span className="a-btn-line" />
-                  BEGIN ONBOARDING
+                  LICENSING &amp; PLANS
                 </a>
               </div>
 
-              {/* VANGUARD APPLICATION */}
-              <div className="border border-prague-slate p-8">
-                <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
-                  VANGUARD PROGRAM
-                </p>
-                <h2 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h2>
-                <p className="text-prague-bone/60 mb-6">
-                  The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Clearance roadmap. Five seats remain.
-                </p>
-                <a href="/vanguard" className="prague-btn">
-                  <span className="a-btn-line" />
-                  APPLY FOR VANGUARD
-                </a>
-              </div>
-
-              {/* GENERAL INQUIRIES */}
+              {/* DESK DIRECTORY */}
               <div className="grid grid-cols-1 gap-4">
                 {[
-                  { label: "PRESS", email: "press@exfct.com" },
+                  { label: "LICENSING", email: "sales@exfct.com" },
                   { label: "PARTNERSHIPS", email: "partners@exfct.com" },
+                  { label: "LEGAL / SECURITY / SUBPOENA", email: "legal@exfct.com" },
+                  { label: "PRESS", email: "press@exfct.com" },
                   { label: "GENERAL", email: "info@exfct.com" },
                 ].map((item, i) => (
-                  <div key={i} className="border border-prague-slate/40 p-4 flex items-center justify-between">
+                  <div key={i} className="border border-white/50 p-4 flex items-center justify-between">
                     <span className="text-prague-gold font-montserrat text-xs tracking-wider uppercase">
                       {item.label}
                     </span>
-                    <span className="font-montserrat text-sm text-prague-bone/40">{item.email}</span>
+                    <span className="font-montserrat text-sm text-prague-bone/60">{item.email}</span>
                   </div>
                 ))}
               </div>
@@ -254,21 +301,21 @@ export default function ContactPage() {
       </section>
 
       {/* SECTION 3: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <ContextRule className="mb-16" />
+          <p className="std-eyebrow mb-8">
             READY TO BEGIN
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             The conversation starts here.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Whether you are ready for Sovereign onboarding, interested in the Vanguard Cohort, or just have questions, we are ready to talk.
+            Whether you are scoping Enterprise or Sovereign licensing, exploring a partner track, or routing a security or legal notice, we are ready to respond.
           </p>
           <a href="/plans" className="prague-btn">
             <span className="a-btn-line" />
-            VIEW PRICING
+            LICENSING &amp; PLANS
           </a>
         </div>
       </section>

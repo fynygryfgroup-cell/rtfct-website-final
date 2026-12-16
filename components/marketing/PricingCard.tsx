@@ -29,7 +29,7 @@ export default function PricingCard({
       className={`flex flex-col p-6 border ${
         highlighted
           ? "border-prague-gold bg-prague-obsidian"
-          : "border-prague-slate/30 bg-prague-obsidian"
+          : "border-white/50 bg-prague-obsidian"
       } ${className}`}
     >
       {/* Tier name */}

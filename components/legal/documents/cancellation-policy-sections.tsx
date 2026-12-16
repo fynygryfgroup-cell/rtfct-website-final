@@ -55,7 +55,7 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
               <Strong>1. COMPUTE IS FINAL SALE:</Strong>
             </DocP>
             <DocP>
-              <PlainEm>Plain English:</PlainEm> Because provisioning a Sovereign Vault requires massive,
+              <PlainEm>Plain English:</PlainEm> Because provisioning a VLT requires massive,
               non-recoverable computational resources and cryptographic locking, Vault provisioning fees are non-refundable once
               the Vault is built.
             </DocP>
@@ -90,7 +90,7 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
         </DocP>
         <DocP>
           For Enterprise, Mid-Market, and Sovereign-tier clients, the cancellation, termination, and data-extraction
-          procedures for the EXFCT Substrate (The Forge and The VLT) are strictly governed by your{" "}
+          procedures for the EXFCT Substrate (The VLT and The VLT) are strictly governed by your{" "}
           <Strong>Master Services Agreement (MSA)</Strong>. Due to the cryptographically sealed nature of dual-master
           encrypted cryptographic logs, Vault provisioning fees are generally non-refundable once the Vault architecture has
           been successfully instantiated. In the event of any conflict between this public policy and your executed MSA,

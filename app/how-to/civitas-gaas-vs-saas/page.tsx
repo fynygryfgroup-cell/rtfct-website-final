@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Governance-as-a-Service: data sovereignty by design. Hosted edge gateway, cryptographic attestations.",
 }
 
-const HAIRLINE = 'rgba(255,255,255,0.15)'
+const HAIRLINE = 'rgba(255,255,255,0.5)'
 
 const ROWS: { dimension: string; saas: string; gaas: string }[] = [
   {

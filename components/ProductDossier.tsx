@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { GOLD, HAIRLINE, Row, SubSection, Wide } from '@/components/templates'
+import { Breadcrumbs, type Crumb } from '@/components/resources/ResourceChrome'
+import ProductCtaStrip from '@/components/ProductCtaStrip'
 
 
 export interface DossierFeature {
@@ -15,7 +17,7 @@ export interface DossierUseCases {
 export interface ProductDossierProps {
   subtitle: string
   title: string
-  /** PRE-ORDER / ROADMAP status label (burnt orange). */
+  /** Availability status label (burnt-orange pill). */
   statusLabel?: string
   whatItIs: string
   overview: ReactNode
@@ -27,6 +29,10 @@ export interface ProductDossierProps {
   actions?: ReactNode
   /** Optional trailing content rendered after actions inside the same <main>. */
   children?: ReactNode
+  /** Trail shown under the banner, e.g. Product / The Suite / VLT. */
+  breadcrumb?: Crumb[]
+  /** Closing CTA strip; `current` is this page's product href. */
+  ctaStrip?: { current?: string; showSuite?: boolean }
 }
 
 // Product pages use the T2 sub-section template: declarative banner, then
@@ -42,9 +48,16 @@ export default function ProductDossier({
   useCases,
   actions,
   children,
+  breadcrumb,
+  ctaStrip,
 }: ProductDossierProps) {
   return (
     <SubSection eyebrow="Product" title={title} tagline={subtitle} status={statusLabel}>
+      {breadcrumb && (
+        <div className="pt-8">
+          <Breadcrumbs trail={breadcrumb} />
+        </div>
+      )}
       <Row label="What It Is">
         <p className="text-lg text-white/85">{whatItIs}</p>
       </Row>
@@ -54,7 +67,7 @@ export default function ProductDossier({
       </Row>
       {callout && (
         <Row label={callout.heading}>
-          <div className="bg-[#0A0A1A] p-8" style={{ border: `1px solid ${HAIRLINE}`, borderLeft: `2px solid ${GOLD}` }}>
+          <div className="p-10 text-center" style={{ border: `1px solid ${HAIRLINE}` }}>
             <div className="text-sm font-normal text-white/70 leading-relaxed space-y-3">{callout.body}</div>
           </div>
         </Row>
@@ -68,6 +81,7 @@ export default function ProductDossier({
         </Wide>
       )}
       {children}
+      {ctaStrip && <ProductCtaStrip current={ctaStrip.current} showSuite={ctaStrip.showSuite} />}
     </SubSection>
   )
 }
@@ -76,7 +90,7 @@ function TermList({ items, white }: { items: DossierFeature[]; white?: boolean }
   return (
     <dl>
       {items.map((f, i) => (
-        <div key={f.term} className={`${i ? 'border-t' : ''} py-5 first:pt-0`} style={{ borderColor: HAIRLINE }}>
+        <div key={f.term} className={`${i ? 'border-t' : ''} py-6 text-center first:pt-0`} style={{ borderColor: HAIRLINE }}>
           <dt className={`text-[13px] uppercase tracking-[0.12em] mb-2 ${white ? 'text-white' : ''}`} style={white ? undefined : { color: GOLD }}>
             {f.term}
           </dt>

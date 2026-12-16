@@ -1,4 +1,4 @@
--- EXFCT VLT CORE SCHEMA v1.1
+-- RTFCT VLT CORE SCHEMA v1.1
 -- D1 SQLite Compatible
 
 CREATE TABLE IF NOT EXISTS customers (

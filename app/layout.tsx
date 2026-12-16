@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'EXFCT - The Structural Layer for AI Coverage',
     description: 'Real-time AI enforcement infrastructure. Active policy enforcement at inference time.',
-    url: 'https://exfct.com',
+    url: 'https://rtfct.io',
     siteName: 'EXFCT',
     images: [
       {

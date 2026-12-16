@@ -36,7 +36,7 @@ export default function EarlyAccessPage(): JSX.Element {
           </p>
           <div className="space-y-5">
             {PRODUCTS.map((p) => (
-              <div key={p.name} className="border-l pl-5" style={{ borderColor: "#1A1A1A" }}>
+              <div key={p.name} className="border-l pl-5" style={{ borderColor: "rgba(255,255,255,0.5)" }}>
                 <p className="mb-1 text-sm uppercase tracking-[0.18em] text-white">{p.name}</p>
                 <p className="text-sm">{p.body}</p>
               </div>

@@ -19,7 +19,7 @@ export default function ProductBoundaryPage() {
           AI execution is moving beyond centralized cloud data centers. It resides in mobile phones,
           connected automobiles, bedside medical equipment, and automated factory floors. UDBP
           extends the exfct standard to every edge node. Mobile applications, IoT sensor arrays, and
-          autonomous machines generate local exfcts and file them to VLT. Built offline-first, UDBP
+          autonomous machines generate local rtfcts and file them to VLT. Built offline-first, UDBP
           queues records locally and synchronizes upon reconnection without degrading the
           cryptographic standard.
         </p>
