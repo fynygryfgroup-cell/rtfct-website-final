@@ -69,7 +69,11 @@ function parseInitialState(searchParams: URLSearchParams) {
     billing,
     currency,
     clearance,
-    tribunalStd: addonSet.has('tribunal-std') || addonSet.has('tribunal') || searchParams.get('tribunal1') === '1',
+    tribunalStd:
+      addonSet.has('tribunal-std') ||
+      addonSet.has('tribunal-deep') ||
+      addonSet.has('tribunal') ||
+      searchParams.get('tribunal1') === '1',
     forensic: addonSet.has('forensic') || searchParams.get('forensic') === '1',
     dedicatedInfra: addonSet.has('dedicated-infra') || searchParams.get('dedicated') === '1',
     internalBranding: addonSet.has('internal-branding') || searchParams.get('branding') === '1',
@@ -115,8 +119,9 @@ function CapabilitiesContent() {
   const brandingPrice = tier.brandingMonthlyUsd ?? 2000;
 
   const effectiveClearance = clearanceEligible && clearance;
+  const tribunalSku = tier.id === 'enterprise' ? 'tribunal-deep' : 'tribunal-std';
   const selectedAddons: string[] = [];
-  if (tribunalEligible && tribunalStd) selectedAddons.push('tribunal-std');
+  if (tribunalEligible && tribunalStd) selectedAddons.push(tribunalSku);
   if (forensicEligible && forensic) selectedAddons.push('forensic');
   if (dedicatedEligible && dedicatedInfra) selectedAddons.push('dedicated-infra');
   if (brandingEligible && internalBranding) selectedAddons.push('internal-branding');

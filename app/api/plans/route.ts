@@ -7,7 +7,6 @@ import {
   TRIBUNAL_ADDON,
   USAGE_TERMS,
   planCode,
-  tribunalPrice,
   type RecordTier,
 } from "@/lib/plans"
 
@@ -46,29 +45,32 @@ const excludeIncluded = (eligible: string[], included: string[]) => {
 }
 
 function tribunal() {
-  const yearly = tribunalPrice("yearly")
-  const monthly = tribunalPrice("monthly")
-  if (!yearly || !monthly) return []
-  const monthlyByBase: Record<string, number> = {}
-  for (const [base, price] of Object.entries(TRIBUNAL_ADDON.monthlyByBase)) {
-    const clean = base.replace(/_clearance$/, "")
-    monthlyByBase[clean] = price
-    monthlyByBase[`${clean}-plus`] = price
-  }
-  const included = expandWithPlus(TRIBUNAL_ADDON.included)
-  const eligible = excludeIncluded(expandWithPlus(TRIBUNAL_ADDON.eligible), included)
-  return [
-    {
+  const firmMonthly = TRIBUNAL_ADDON.monthlyByBase.firm
+  const entMonthly = TRIBUNAL_ADDON.monthlyByBase.enterprise
+  const out = []
+  if (typeof firmMonthly === "number") {
+    out.push({
       base: "tribunal-std",
       name: "Tribunal — Observe",
       fit: TRIBUNAL_ADDON.fit,
-      yearly: { code: planCode("tribunal-std", "yearly"), amount: yearly.amount },
-      monthly: { code: planCode("tribunal-std", "monthly"), amount: monthly.amount },
-      monthlyByBase,
-      eligible,
-      included,
-    },
-  ]
+      yearly: { code: planCode("tribunal-std", "yearly"), amount: firmMonthly * 10 },
+      monthly: { code: planCode("tribunal-std", "monthly"), amount: firmMonthly },
+      eligible: expandWithPlus(["firm"]),
+      included: [],
+    })
+  }
+  if (typeof entMonthly === "number") {
+    out.push({
+      base: "tribunal-deep",
+      name: "Tribunal — Enforce",
+      fit: TRIBUNAL_ADDON.fit,
+      yearly: { code: planCode("tribunal-deep", "yearly"), amount: entMonthly * 10 },
+      monthly: { code: planCode("tribunal-deep", "monthly"), amount: entMonthly },
+      eligible: expandWithPlus(["enterprise"]),
+      included: expandWithPlus(TRIBUNAL_ADDON.included),
+    })
+  }
+  return out
 }
 
 const modules = () =>
