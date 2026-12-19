@@ -43,6 +43,12 @@ function tribunal() {
   const yearly = tribunalPrice("yearly")
   const monthly = tribunalPrice("monthly")
   if (!yearly || !monthly) return []
+  const monthlyByBase: Record<string, number> = {}
+  for (const [base, price] of Object.entries(TRIBUNAL_ADDON.monthlyByBase)) {
+    const clean = base.replace(/_clearance$/, "")
+    monthlyByBase[clean] = price
+    monthlyByBase[`${clean}-plus`] = price
+  }
   return [
     {
       base: "tribunal-std",
@@ -50,7 +56,7 @@ function tribunal() {
       fit: TRIBUNAL_ADDON.fit,
       yearly: { code: planCode("tribunal-std", "yearly"), amount: yearly.amount },
       monthly: { code: planCode("tribunal-std", "monthly"), amount: monthly.amount },
-      monthlyByBase: TRIBUNAL_ADDON.monthlyByBase,
+      monthlyByBase,
       eligible: expandWithPlus(TRIBUNAL_ADDON.eligible),
       included: expandWithPlus(TRIBUNAL_ADDON.included),
     },

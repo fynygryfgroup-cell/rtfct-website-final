@@ -11,10 +11,36 @@ import {
   CurrencyCode,
   PlanTierId,
   formatMoney,
+  getTierById,
 } from '@/lib/plans';
 
 const CONNECT_ORDER_URL = 'https://connect.exfct.com/order';
 const VALID_TIERS = new Set<PlanTierId>(['builder', 'emergent', 'practice', 'firm', 'enterprise', 'sovereign']);
+const MAX_RETENTION_DAYS = 3650;
+
+function filterAddonsForTier(tierId: PlanTierId, rawAddons: string): string {
+  if (!rawAddons) return '';
+  const tier = getTierById(tierId);
+  const eligible = new Set<string>();
+  if (tier.id === 'firm' || tier.id === 'enterprise') eligible.add('tribunal-std');
+  if (tier.forensicMode === 'addon') eligible.add('forensic');
+  if (tier.dedicatedMode === 'addon') eligible.add('dedicated-infra');
+  if (tier.brandingMode === 'addon') eligible.add('internal-branding');
+  return rawAddons
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => eligible.has(s))
+    .join(',');
+}
+
+function filterRetentionForTier(tierId: PlanTierId, rawRetention: string): string {
+  if (!rawRetention) return '';
+  const tier = getTierById(tierId);
+  if (!tier.wormLocked) return '';
+  const days = Math.floor(Number(rawRetention));
+  if (!Number.isFinite(days) || days <= tier.defaultRetentionDays) return '';
+  return String(Math.min(days, MAX_RETENTION_DAYS));
+}
 
 function parsePlanParam(
   planParam: string | null,
@@ -45,8 +71,10 @@ function buildOrderQuery(opts: {
   const plan = `${opts.tier}${opts.clearance ? '-plus' : ''}-${interval}`;
   const params = new URLSearchParams();
   params.set('plan', plan);
-  if (opts.addons) params.set('addons', opts.addons);
-  if (opts.retention) params.set('retention', opts.retention);
+  const filteredAddons = filterAddonsForTier(opts.tier, opts.addons);
+  if (filteredAddons) params.set('addons', filteredAddons);
+  const filteredRetention = filterRetentionForTier(opts.tier, opts.retention);
+  if (filteredRetention) params.set('retention', filteredRetention);
   return params.toString();
 }
 
