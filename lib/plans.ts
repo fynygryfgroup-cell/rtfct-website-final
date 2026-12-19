@@ -528,8 +528,9 @@ export interface ResolvedPlan {
 }
 
 export function resolvePlan(code: string): ResolvedPlan | null {
+  const normalizedCode = code.replace(/-plus-(monthly|yearly)$/, '_clearance-$1');
   for (const t of ALL_TIERS) {
-    if (planCode(t.base, 'monthly') === code) {
+    if (planCode(t.base, 'monthly') === normalizedCode) {
       return {
         code,
         base: t.base,
@@ -539,7 +540,7 @@ export function resolvePlan(code: string): ResolvedPlan | null {
         clearance: t.clearance,
       };
     }
-    if (planCode(t.base, 'yearly') === code) {
+    if (planCode(t.base, 'yearly') === normalizedCode) {
       return {
         code,
         base: t.base,
@@ -557,12 +558,12 @@ export function tribunalOffer(
   base: string,
   interval: 'yearly' | 'monthly'
 ): { code: string; amount: number } | null {
-  const normalizedBase = base.replace('_clearance', '');
+  const normalizedBase = base.replace(/(_clearance|-plus)$/, '');
   const monthlyRate = TRIBUNAL_ADDON.monthlyByBase[normalizedBase];
   if (monthlyRate === undefined) return null;
   const multiplier = interval === 'yearly' ? 10 : 1;
   return {
-    code: planCode('tribunal_observe', interval),
+    code: planCode('tribunal-std', interval),
     amount: monthlyRate * multiplier,
   };
 }

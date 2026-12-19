@@ -13,7 +13,7 @@ import {
 } from '@/lib/plans';
 
 const CONNECT_ORDER_URL = 'https://connect.exfct.com/order';
-const STANDARD_RETENTION_DAYS = 1095;
+const MAX_RETENTION_DAYS = 3650;
 const RETENTION_PRESETS = [
   { days: 1095, label: '3 YEARS (1,095 DAYS)', note: 'Standard statutory WORM floor' },
   { days: 1460, label: '4 YEARS (1,460 DAYS)', note: 'Extended financial & legal window' },
@@ -53,11 +53,14 @@ function parseInitialState(searchParams: URLSearchParams) {
     .filter(Boolean);
   const addonSet = new Set(rawAddons);
 
+  const tierSpec = getTierById(tierId);
+  const minRetentionDays = tierSpec.defaultRetentionDays;
   const rawRetention = Number(searchParams.get('retention'));
-  const retentionDays =
-    Number.isFinite(rawRetention) && rawRetention >= STANDARD_RETENTION_DAYS
-      ? Math.floor(rawRetention)
-      : STANDARD_RETENTION_DAYS;
+  const retentionDays = tierSpec.wormLocked
+    ? Number.isFinite(rawRetention) && rawRetention >= minRetentionDays
+      ? Math.min(Math.floor(rawRetention), MAX_RETENTION_DAYS)
+      : minRetentionDays
+    : minRetentionDays;
 
   const currency = (searchParams.get('currency') as CurrencyCode) || 'USD';
 
@@ -88,6 +91,7 @@ function CapabilitiesContent() {
   const [dedicatedInfra, setDedicatedInfra] = useState(initial.dedicatedInfra);
   const [internalBranding, setInternalBranding] = useState(initial.internalBranding);
   const [retentionDays, setRetentionDays] = useState<number>(initial.retentionDays);
+  const [retentionInput, setRetentionInput] = useState<string>(String(initial.retentionDays));
   const [signupModalOpen, setSignupModalOpen] = useState<null | 'TRIBUNAL — ENFORCE' | 'TRIBUNAL — ORCHESTRATE'>(null);
   const [contactForm, setContactForm] = useState({ name: '', email: '', organization: '', notes: '' });
   const [contactSubmitted, setContactSubmitted] = useState(false);
@@ -126,8 +130,8 @@ function CapabilitiesContent() {
     if (selectedAddons.length > 0) {
       params.set('addons', selectedAddons.join(','));
     }
-    if (retentionDays > STANDARD_RETENTION_DAYS) {
-      params.set('retention', String(retentionDays));
+    if (tier.wormLocked && retentionDays > tier.defaultRetentionDays) {
+      params.set('retention', String(Math.min(retentionDays, MAX_RETENTION_DAYS)));
     }
     return params.toString();
   };
@@ -544,55 +548,76 @@ function CapabilitiesContent() {
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1A1A1A] pb-3">
                 <div>
                   <p className="text-[10px] tracking-[0.22em] text-[#C9A227] uppercase">
-                    STATUTORY WORM RETENTION
+                    {tier.wormLocked ? 'STATUTORY WORM RETENTION' : 'ROLLING RETENTION'}
                   </p>
                   <p className="text-xs font-light text-[#F0F0F0]/70 mt-1">
-                    Cryptographic Audit Records default to 1,095 days WORM lock; extend for multi-year statutory windows.
+                    {tier.wormLocked
+                      ? `${tier.name} records default to ${tier.defaultRetentionDays.toLocaleString()} days WORM lock; extend up to ${MAX_RETENTION_DAYS.toLocaleString()} days for multi-year statutory windows.`
+                      : `${tier.name} includes ${tier.retentionLabel}. Upgrade to Emergent or higher for statutory WORM-locked retention.`}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <label htmlFor="retention-days-input" className="text-[10px] tracking-[0.16em] text-white/60 uppercase">
-                    DAYS
-                  </label>
-                  <input
-                    id="retention-days-input"
-                    type="number"
-                    min={STANDARD_RETENTION_DAYS}
-                    max={3650}
-                    value={retentionDays}
-                    onChange={(e) => {
-                      const val = Math.floor(Number(e.target.value));
-                      setRetentionDays(Number.isFinite(val) && val >= STANDARD_RETENTION_DAYS ? val : STANDARD_RETENTION_DAYS);
-                    }}
-                    className="w-24 bg-[#050505] border border-white/25 px-3 py-1.5 text-xs text-white text-right focus:outline-none focus:border-[#C9A227]"
-                  />
-                </div>
+                {tier.wormLocked && (
+                  <div className="flex items-center gap-2">
+                    <label htmlFor="retention-days-input" className="text-[10px] tracking-[0.16em] text-white/60 uppercase">
+                      DAYS
+                    </label>
+                    <input
+                      id="retention-days-input"
+                      type="number"
+                      min={tier.defaultRetentionDays}
+                      max={MAX_RETENTION_DAYS}
+                      value={retentionInput}
+                      onChange={(e) => {
+                        const nextStr = e.target.value;
+                        setRetentionInput(nextStr);
+                        const val = Math.floor(Number(nextStr));
+                        if (Number.isFinite(val) && val >= tier.defaultRetentionDays && val <= MAX_RETENTION_DAYS) {
+                          setRetentionDays(val);
+                        }
+                      }}
+                      onBlur={() => {
+                        const val = Math.floor(Number(retentionInput));
+                        const clamped = Number.isFinite(val)
+                          ? Math.min(Math.max(val, tier.defaultRetentionDays), MAX_RETENTION_DAYS)
+                          : tier.defaultRetentionDays;
+                        setRetentionDays(clamped);
+                        setRetentionInput(String(clamped));
+                      }}
+                      className="w-24 bg-[#050505] border border-white/25 px-3 py-1.5 text-xs text-white text-right focus:outline-none focus:border-[#C9A227]"
+                    />
+                  </div>
+                )}
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {RETENTION_PRESETS.map((preset) => {
-                  const active = retentionDays === preset.days;
-                  return (
-                    <button
-                      key={preset.days}
-                      type="button"
-                      onClick={() => setRetentionDays(preset.days)}
-                      className={`p-3 border text-left transition-colors ${
-                        active
-                          ? 'border-[#C9A227] bg-[#C9A227]/10 text-white'
-                          : 'border-[#1A1A1A] bg-[#050505] text-white/70 hover:border-white/30'
-                      }`}
-                    >
-                      <span className="block text-[10px] tracking-[0.16em] uppercase text-white">
-                        {preset.label}
-                      </span>
-                      <span className="block text-[11px] font-light text-white/55 mt-1">
-                        {preset.note}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              {tier.wormLocked && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {RETENTION_PRESETS.filter((preset) => preset.days >= tier.defaultRetentionDays).map((preset) => {
+                    const active = retentionDays === preset.days;
+                    return (
+                      <button
+                        key={preset.days}
+                        type="button"
+                        onClick={() => {
+                          setRetentionDays(preset.days);
+                          setRetentionInput(String(preset.days));
+                        }}
+                        className={`p-3 border text-left transition-colors ${
+                          active
+                            ? 'border-[#C9A227] bg-[#C9A227]/10 text-white'
+                            : 'border-[#1A1A1A] bg-[#050505] text-white/70 hover:border-white/30'
+                        }`}
+                      >
+                        <span className="block text-[10px] tracking-[0.16em] uppercase text-white">
+                          {preset.label}
+                        </span>
+                        <span className="block text-[11px] font-light text-white/55 mt-1">
+                          {preset.note}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <p className="pt-2 text-xs font-light text-white/55 leading-relaxed">
