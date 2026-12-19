@@ -10,36 +10,49 @@ import {
   type RecordTier,
 } from "@/lib/plans"
 
-// Public plan catalogue for other RTFCT surfaces (Connect's plan picker), so
-// lib/plans.ts stays the only price list outside Lago.
+// Public plan catalogue for other EXFCT surfaces (Connect's order configurator),
+// so lib/plans.ts stays the single price list.
 export const runtime = "edge"
 
-const toPlan = (t: RecordTier) => ({
-  base: t.base,
-  name: t.name,
-  fit: t.fit,
-  clearance: t.clearance,
-  yearly: { code: planCode(t.base, "yearly"), amount: t.yearly },
-  monthly: { code: planCode(t.base, "monthly"), amount: t.monthly },
-  quotas: { recordRequests: t.includedRequests, tokens: t.includedTokens, recordOveragePer1k: t.overagePer1k },
-})
+const normalizeBase = (base: string) => base.replace(/_clearance$/, "-plus")
 
-// Add-ons are sold with an `eligible` base plan on the same interval and come
-// with `included` ones; listed only once priced.
+const expandWithPlus = (bases: string[]) => {
+  const out = new Set<string>()
+  for (const b of bases) {
+    const clean = b.replace(/_clearance$/, "")
+    out.add(clean)
+    out.add(`${clean}-plus`)
+  }
+  return Array.from(out)
+}
+
+const toPlan = (t: RecordTier) => {
+  const base = normalizeBase(t.base)
+  return {
+    base,
+    name: t.name,
+    fit: t.fit,
+    clearance: t.clearance,
+    yearly: { code: planCode(base, "yearly"), amount: t.yearly },
+    monthly: { code: planCode(base, "monthly"), amount: t.monthly },
+    quotas: { recordRequests: t.includedRequests, tokens: t.includedTokens, recordOveragePer1k: t.overagePer1k },
+  }
+}
+
 function tribunal() {
   const yearly = tribunalPrice("yearly")
   const monthly = tribunalPrice("monthly")
   if (!yearly || !monthly) return []
   return [
     {
-      base: TRIBUNAL_ADDON.base,
-      name: TRIBUNAL_ADDON.name,
+      base: "tribunal-std",
+      name: "Tribunal — Observe",
       fit: TRIBUNAL_ADDON.fit,
-      yearly,
-      monthly,
+      yearly: { code: planCode("tribunal-std", "yearly"), amount: yearly.amount },
+      monthly: { code: planCode("tribunal-std", "monthly"), amount: monthly.amount },
       monthlyByBase: TRIBUNAL_ADDON.monthlyByBase,
-      eligible: TRIBUNAL_ADDON.eligible,
-      included: TRIBUNAL_ADDON.included,
+      eligible: expandWithPlus(TRIBUNAL_ADDON.eligible),
+      included: expandWithPlus(TRIBUNAL_ADDON.included),
     },
   ]
 }
@@ -50,9 +63,9 @@ const modules = () =>
     name: m.name,
     fit: m.fit,
     yearly: { code: planCode(m.base, "yearly"), amount: m.yearly },
-    monthly: { code: planCode(m.base, "monthly"), amount: Math.round(m.yearly / 12) },
-    eligible: m.eligible,
-    included: m.included,
+    monthly: { code: planCode(m.base, "monthly"), amount: m.monthly },
+    eligible: expandWithPlus(m.eligible),
+    included: expandWithPlus(m.included),
   }))
 
 export function GET() {
