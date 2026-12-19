@@ -22,7 +22,7 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
           <img src="/assets/slides/EXFCT-wordmark-white.svg" alt="EXFCT" className="rft-exfct-svg" />
         </Link>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/slides/RAD04-RTCFT_web-client-public.svg" alt="" aria-hidden="true" className="rft-sigil" />
+        <img src="/assets/slides/RFT-sigil.png" alt="" aria-hidden="true" className="rft-sigil" />
       </header>
 
       {/* BOTTOM BAR — CIVITAS wordmark. The copyright now sits in the lower

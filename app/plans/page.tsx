@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { PageBanner } from '@/components/templates';
 import {
@@ -13,68 +13,130 @@ import {
   formatMoney,
 } from '@/lib/plans';
 
-export default function PlansStepOnePage() {
+const CONNECT_ORDER_URL = 'https://connect.exfct.com/order';
+const VALID_TIERS = new Set<PlanTierId>(['builder', 'emergent', 'practice', 'firm', 'enterprise', 'sovereign']);
+
+function parsePlanParam(
+  planParam: string | null,
+  legacyTier: string | null,
+  legacyBilling: string | null
+): { tier: PlanTierId; clearance: boolean; billing: BillingCadence } {
+  const m = /^(.+?)(-plus)?-(monthly|yearly)$/.exec(planParam ?? '');
+  if (m && VALID_TIERS.has(m[1] as PlanTierId)) {
+    return {
+      tier: m[1] as PlanTierId,
+      clearance: Boolean(m[2]),
+      billing: m[3] === 'yearly' ? 'annual' : 'monthly',
+    };
+  }
+  const tier = VALID_TIERS.has(legacyTier as PlanTierId) ? (legacyTier as PlanTierId) : 'emergent';
+  const billing: BillingCadence = legacyBilling === 'annual' || legacyBilling === 'yearly' ? 'annual' : 'monthly';
+  return { tier, clearance: false, billing };
+}
+
+function buildOrderQuery(opts: {
+  tier: PlanTierId;
+  clearance: boolean;
+  billing: BillingCadence;
+  addons: string;
+  retention: string;
+}): string {
+  const interval = opts.billing === 'annual' ? 'yearly' : 'monthly';
+  const plan = `${opts.tier}${opts.clearance ? '-plus' : ''}-${interval}`;
+  const params = new URLSearchParams();
+  params.set('plan', plan);
+  if (opts.addons) params.set('addons', opts.addons);
+  if (opts.retention) params.set('retention', opts.retention);
+  return params.toString();
+}
+
+function PlansStepOneContent() {
   const router = useRouter();
-  const [selectedTierId, setSelectedTierId] = useState<PlanTierId>('emergent');
-  const [inspectedTierId, setInspectedTierId] = useState<PlanTierId>('emergent');
-  const [billing, setBilling] = useState<BillingCadence>('monthly');
+  const searchParams = useSearchParams();
+
+  const initial = parsePlanParam(
+    searchParams.get('plan'),
+    searchParams.get('tier'),
+    searchParams.get('billing')
+  );
+  const preservedAddons = searchParams.get('addons') || '';
+  const preservedRetention = searchParams.get('retention') || '';
+
+  const [selectedTierId, setSelectedTierId] = useState<PlanTierId>(initial.tier);
+  const [billing, setBilling] = useState<BillingCadence>(initial.billing);
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
 
-  const activeTier = PLAN_TIERS.find((t) => t.id === inspectedTierId) || PLAN_TIERS[1];
+  const activeTier = PLAN_TIERS.find((t) => t.id === selectedTierId) || PLAN_TIERS[1];
 
-  const handleContinue = (tierId: PlanTierId) => {
-    const params = new URLSearchParams({
-      tier: tierId,
+  useEffect(() => {
+    const query = buildOrderQuery({
+      tier: selectedTierId,
+      clearance: initial.clearance && selectedTierId !== 'builder',
       billing,
-      currency,
+      addons: preservedAddons,
+      retention: preservedRetention,
     });
-    router.push(`/plans/capabilities?${params.toString()}`);
+    const nextUrl = `/plans?${query}`;
+    if (typeof window !== 'undefined' && `${window.location.pathname}${window.location.search}` !== nextUrl) {
+      router.replace(nextUrl, { scroll: false });
+    }
+  }, [selectedTierId, billing, initial.clearance, preservedAddons, preservedRetention, router]);
+
+  const handleConfigureOptions = (tierId: PlanTierId) => {
+    const query = buildOrderQuery({
+      tier: tierId,
+      clearance: initial.clearance && tierId !== 'builder',
+      billing,
+      addons: preservedAddons,
+      retention: preservedRetention,
+    });
+    router.push(`/plans/capabilities?${query}`);
+  };
+
+  const selectTier = (tierId: PlanTierId) => {
+    const query = buildOrderQuery({
+      tier: tierId,
+      clearance: initial.clearance && tierId !== 'builder',
+      billing,
+      addons: preservedAddons,
+      retention: preservedRetention,
+    });
+    window.location.href = `${CONNECT_ORDER_URL}?${query}`;
   };
 
   return (
     <main className="min-h-full bg-[#050505] font-montserrat text-white pb-28">
-      {/* Exact T2 ("sub" / "detail") Banner matching /product/record */}
       <PageBanner
         size="sub"
-        eyebrow="Record"
+        eyebrow="Plans"
         title="SELECT YOUR FOUNDATION"
-        tagline="Choose your baseline metering and evidentiary retention envelope."
+        tagline="Choose your baseline Cryptographic Audit Record metering and statutory retention envelope."
       />
 
-      {/* Main Split Layout: Cards + Freestanding Copy on Left | Full-Height Floater + Gold Button on Right */}
       <div className="mx-auto w-full max-w-6xl px-8 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 items-stretch">
-        {/* LEFT 65% (8 cols): 2x3 Tier Cards + All Freestanding Copy & Legalese */}
+        {/* LEFT 8 cols: 2x3 Tier Cards */}
         <div className="lg:col-span-8 flex flex-col justify-between space-y-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {PLAN_TIERS.map((tier) => {
               const isSelected = selectedTierId === tier.id;
-              const isInspected = inspectedTierId === tier.id;
 
               return (
                 <div
                   key={tier.id}
-                  onMouseEnter={() => setInspectedTierId(tier.id)}
-                  onClick={() => {
-                    setSelectedTierId(tier.id);
-                    setInspectedTierId(tier.id);
-                  }}
+                  onClick={() => setSelectedTierId(tier.id)}
                   className={`cursor-pointer min-h-[285px] flex flex-col justify-between text-center items-center pt-5 pb-7 px-6 border transition-colors ${
                     isSelected
-                      ? 'border-[#c8a04e] bg-[#0f0e1c]'
-                      : isInspected
-                      ? 'border-white/35 bg-[#0c0b14]'
-                      : 'border-white/10 bg-[#090909] hover:border-white/25'
+                      ? 'border-[#C9A227] bg-[#0A0A1A]'
+                      : 'border-[#1A1A1A] bg-[#050505]'
                   }`}
                 >
                   <div className="w-full flex flex-col items-center">
-                    {/* Lifted Tier Name scaled to ENTERPRISE height ceiling */}
                     <div className="min-h-[3.25rem] flex items-center justify-center">
-                      <span className="text-xl md:text-[22px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                      <span className="text-xl md:text-[22px] font-light tracking-[0.18em] text-white uppercase leading-tight">
                         {tier.name}
                       </span>
                     </div>
 
-                    {/* Larger Price positioned lower below title */}
                     <div className="mt-3.5 mb-6 flex items-baseline justify-center">
                       <span className="text-[34px] md:text-[36px] leading-none font-light text-white tracking-tight whitespace-nowrap">
                         {formatMoney(tier.monthlyUsd, currency, billing)}
@@ -84,8 +146,7 @@ export default function PlansStepOnePage() {
                       </span>
                     </div>
 
-                    {/* +2px descriptor aligned on one horizontal baseline */}
-                    <p className="text-[14px] font-light text-white/70 leading-snug min-h-[2.75rem] max-w-[26ch]">
+                    <p className="text-[14px] font-light text-[#F0F0F0]/75 leading-snug min-h-[2.75rem] max-w-[26ch]">
                       {tier.tagline}
                     </p>
                   </div>
@@ -93,13 +154,13 @@ export default function PlansStepOnePage() {
                   <div className="w-full mt-7 flex flex-col items-center">
                     {tier.isSelfServe && (
                       <div className="mb-3.5">
-                        <span className="inline-block text-[9px] tracking-[0.18em] text-[#c8a04e] uppercase border border-[#c8a04e]/50 px-2.5 py-1">
+                        <span className="inline-block text-[9px] tracking-[0.18em] text-[#C9A227] uppercase border border-[#C9A227]/50 px-2.5 py-1">
                           SELF-SERVE
                         </span>
                       </div>
                     )}
 
-                    <div className="w-full pt-3.5 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] font-light text-white/60 whitespace-nowrap">
+                    <div className="w-full pt-3.5 border-t border-[#1A1A1A] flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] font-light text-white/60">
                       <span className="whitespace-nowrap">{tier.requestsPerMo} req/mo</span>
                       <span className="text-white/85 whitespace-nowrap">{tier.tokensPerMo} tokens</span>
                     </div>
@@ -109,24 +170,23 @@ export default function PlansStepOnePage() {
             })}
           </div>
 
-          {/* All Freestanding Copy, Links & Legalese Moved to Left Side Across 3 Columns */}
-          <div className="pt-5 border-t border-white/10 space-y-4">
-            <p className="text-xs font-light text-white/65 leading-relaxed">
-              Next step: configure real-time <span className="text-white">Clearance</span> edge
-              enforcement, <span className="text-white">Tribunal</span> agent runtime guards (including
-              Tribunal 2 & 3 late-stage beta), and <span className="text-white">Forensic</span>{' '}
-              discovery modules.
+          <div className="pt-5 border-t border-[#1A1A1A] space-y-4">
+            <p className="text-xs font-light text-[#F0F0F0]/70 leading-relaxed">
+              Next step: configure real-time <span className="text-white">Clearance</span> perimeter
+              enforcement, <span className="text-white">Tribunal</span> agent runtime guards,{' '}
+              <span className="text-white">Forensic</span> discovery,{' '}
+              <span className="text-white">Dedicated Infrastructure</span>, and statutory retention.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 text-[10px] tracking-[0.18em] text-white/55 uppercase">
-              <Link href="/early-access" className="hover:text-[#c8a04e] transition-colors">
+              <Link href="/early-access" className="hover:text-[#C9A227] transition-colors">
                 10-DAY SANDBOX ($0)
               </Link>
               <Link
                 href="/plans/programs?track=channel"
-                className="hover:text-[#c8a04e] transition-colors"
+                className="hover:text-[#C9A227] transition-colors"
               >
-                PARTNER & RESELLER TRACKS →
+                PARTNER &amp; RESELLER TRACKS →
               </Link>
             </div>
 
@@ -137,14 +197,12 @@ export default function PlansStepOnePage() {
           </div>
         </div>
 
-        {/* RIGHT 35% (4 cols): Sticky Floater Lengthened to Match Top of Row 1 to Bottom of Row 2 */}
-        <div className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col justify-between space-y-5">
-          {/* Bordered Floater Box spanning full card-grid height */}
-          <div className="flex-1 min-h-[590px] border border-white/15 bg-[#0b0a12] flex flex-col justify-between">
-            {/* Upper Tier Title & Price Block matching exact vertical hierarchy of left cards */}
+        {/* RIGHT 4 cols: Sticky Floater */}
+        <div className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col justify-between space-y-4">
+          <div className="flex-1 min-h-[560px] border border-white/15 bg-[#0A0A1A] flex flex-col justify-between">
             <div className="pt-5 px-6 text-center flex flex-col items-center">
               <div className="min-h-[3.25rem] flex items-center justify-center">
-                <h2 className="text-xl md:text-[22px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                <h2 className="text-xl md:text-[22px] font-light tracking-[0.18em] text-white uppercase leading-tight">
                   {activeTier.name}
                 </h2>
               </div>
@@ -158,14 +216,14 @@ export default function PlansStepOnePage() {
               </div>
             </div>
 
-            {/* Full-Width Dividing Band: MONTHLY | ANNUAL (-17%) Attached Edge-to-Edge */}
+            {/* MONTHLY | ANNUAL (-17%) */}
             <div className="grid grid-cols-2 w-full border-y border-white/25">
               <button
                 type="button"
                 onClick={() => setBilling('monthly')}
                 className={`w-full py-3 px-3 text-[11px] tracking-[0.18em] uppercase transition-colors border-r border-white/25 ${
                   billing === 'monthly'
-                    ? 'outline outline-1 -outline-offset-1 outline-[#c8a04e] text-[#c8a04e] bg-[#c8a04e]/10'
+                    ? 'outline outline-1 -outline-offset-1 outline-[#C9A227] text-[#C9A227] bg-[#C9A227]/10'
                     : 'text-white bg-transparent hover:text-white/80'
                 }`}
               >
@@ -176,7 +234,7 @@ export default function PlansStepOnePage() {
                 onClick={() => setBilling('annual')}
                 className={`w-full py-3 px-3 text-[11px] tracking-[0.18em] uppercase transition-colors ${
                   billing === 'annual'
-                    ? 'outline outline-1 -outline-offset-1 outline-[#c8a04e] text-[#c8a04e] bg-[#c8a04e]/10'
+                    ? 'outline outline-1 -outline-offset-1 outline-[#C9A227] text-[#C9A227] bg-[#C9A227]/10'
                     : 'text-white bg-transparent hover:text-white/80'
                 }`}
               >
@@ -184,27 +242,26 @@ export default function PlansStepOnePage() {
               </button>
             </div>
 
-            {/* Lower Transactional Guidance & Prominent Tier Specifications */}
             <div className="p-6 pt-5 flex-1 flex flex-col justify-between space-y-5">
               <div className="space-y-3.5 font-light">
-                <div className="p-4 border border-white/10 bg-black/40">
-                  <p className="text-[11px] tracking-[0.18em] text-[#c8a04e] uppercase mb-1.5">
+                <div className="p-4 border border-[#1A1A1A] bg-[#050505]/70">
+                  <p className="text-[11px] tracking-[0.18em] text-[#C9A227] uppercase mb-1.5">
                     IF YOU DO LESS THAN THIS
                   </p>
-                  <p className="text-sm text-white/80 leading-relaxed">{activeTier.lessThanRule}</p>
+                  <p className="text-sm text-[#F0F0F0]/80 leading-relaxed">{activeTier.lessThanRule}</p>
                 </div>
 
-                <div className="p-4 border border-white/10 bg-black/40">
-                  <p className="text-[11px] tracking-[0.18em] text-[#c8a04e] uppercase mb-1.5">
+                <div className="p-4 border border-[#1A1A1A] bg-[#050505]/70">
+                  <p className="text-[11px] tracking-[0.18em] text-[#C9A227] uppercase mb-1.5">
                     IF YOU DO MORE THAN THIS
                   </p>
-                  <p className="text-sm text-white/80 leading-relaxed">{activeTier.moreThanRule}</p>
+                  <p className="text-sm text-[#F0F0F0]/80 leading-relaxed">{activeTier.moreThanRule}</p>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-white/15">
-                <div className="w-full pb-3 mb-3.5 border-b border-white/10">
-                  <p className="text-sm font-normal tracking-[0.22em] text-[#c8a04e] uppercase">
+                <div className="w-full pb-3 mb-3.5 border-b border-[#1A1A1A]">
+                  <p className="text-sm font-normal tracking-[0.22em] text-[#C9A227] uppercase">
                     TIER SPECIFICATIONS
                   </p>
                 </div>
@@ -218,26 +275,33 @@ export default function PlansStepOnePage() {
                   <dt className="text-white/55 font-light">Registry checks / mo</dt>
                   <dd className="text-right text-white font-normal">{activeTier.registryChecksPerMo}</dd>
 
-                  <dt className="text-white/55 font-light">Evidentiary floor</dt>
+                  <dt className="text-white/55 font-light">Retention floor</dt>
                   <dd className="text-right text-white font-normal">{activeTier.retentionLabel}</dd>
                 </dl>
               </div>
             </div>
           </div>
 
-          {/* Primary Gold CTA: White Copy on Yellow/Gold Background, No Arrow, No Copy Underneath */}
           <button
             type="button"
-            onClick={() => handleContinue(selectedTierId)}
-            className="w-full py-3.5 px-4 border border-[#c8a04e] bg-[#c8a04e] text-white text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#b58e3e] transition-colors"
+            onClick={() => handleConfigureOptions(selectedTierId)}
+            className="w-full py-3.5 px-4 border border-[#C9A227] bg-[#C9A227] text-white text-xs tracking-[0.22em] uppercase font-normal hover:bg-[#C9A227]/85 transition-colors"
           >
-            CAPABILITIES ADD-ONS
+            CONFIGURE OPTIONS
+          </button>
+
+          <button
+            type="button"
+            onClick={() => selectTier(selectedTierId)}
+            className="w-full py-3 px-4 border border-white/25 bg-transparent text-white text-[11px] tracking-[0.2em] uppercase font-normal hover:border-[#C9A227] hover:text-[#C9A227] transition-colors"
+          >
+            PROCEED TO CONFIRM ORDER
           </button>
         </div>
       </div>
 
-      {/* Bottom Whisper Currency Selector */}
-      <div className="mx-auto w-full max-w-6xl px-8 lg:px-20 mt-14 pt-4 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
+      {/* Bottom Currency Selector */}
+      <div className="mx-auto w-full max-w-6xl px-8 lg:px-20 mt-14 pt-4 border-t border-[#1A1A1A] flex flex-wrap items-center justify-end gap-3">
         <span className="text-[9px] tracking-[0.22em] text-white/35 uppercase">
           DISPLAY CURRENCY
         </span>
@@ -249,7 +313,7 @@ export default function PlansStepOnePage() {
               onClick={() => setCurrency(code)}
               className={`px-2 py-1 text-[9px] tracking-[0.18em] uppercase transition-colors ${
                 currency === code
-                  ? 'text-[#c8a04e] border-b border-[#c8a04e]'
+                  ? 'text-[#C9A227] border-b border-[#C9A227]'
                   : 'text-white/35 hover:text-white/70'
               }`}
             >
@@ -259,5 +323,13 @@ export default function PlansStepOnePage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function PlansStepOnePage() {
+  return (
+    <Suspense fallback={<div className="p-10 text-xs tracking-widest text-white/50">LOADING...</div>}>
+      <PlansStepOneContent />
+    </Suspense>
   );
 }

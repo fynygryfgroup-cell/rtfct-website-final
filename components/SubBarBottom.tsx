@@ -1,8 +1,8 @@
-"use client";
-
-import { FRAME, HAIRLINE } from '@/lib/frame';
-import { usePathname } from 'next/navigation';
-import { useHomeView } from './HomeViewContext';
+"use client"
+import { usePathname } from 'next/navigation'
+import { FRAME, HAIRLINE } from '@/lib/frame'
+import { useHomeView } from './HomeViewContext'
+import { DECK_SLIDES } from './SubBar'
 
 /**
  * The lower sub-nav bar: the mirror of the upper one. It always carries the
@@ -11,8 +11,6 @@ import { useHomeView } from './HomeViewContext';
  * five seconds so they never sit on top of the reading experience — hovering or
  * tabbing brings them straight back.
  */
-const DECK_SLIDES = 12
-
 export default function SubBarBottom() {
   const pathname = usePathname()
   const isHome = pathname === '/'
@@ -23,10 +21,6 @@ export default function SubBarBottom() {
   return (
     <div className="rft-subbar-bottom-wrap">
       <nav className="rft-subbar-bottom" aria-label="Deck exits">
-        <span className="rft-subbar-bottom-copy">
-          © 2026 FYNYGRYF GROUP, LLC. All Rights Reserved.
-        </span>
-
         {actionsVisible && (
           <div
             key={activeSlide}
@@ -49,6 +43,10 @@ export default function SubBarBottom() {
             </button>
           </div>
         )}
+
+        <span className="rft-subbar-bottom-copy">
+          © 2026 FYNYGRYF GROUP LLC. All Rights Reserved.
+        </span>
       </nav>
 
       <style dangerouslySetInnerHTML={{ __html: BOTTOM_CSS }} />
@@ -57,8 +55,8 @@ export default function SubBarBottom() {
 }
 
 const BOTTOM_CSS = `
-.rft-subbar-bottom{position:fixed;bottom:${FRAME.bottomMobile}px;left:0;right:0;height:${FRAME.subBar}px;z-index:115;display:flex;align-items:stretch;justify-content:space-between;border-top:1px solid ${HAIRLINE};background:#050505;}
-.rft-subbar-bottom-copy{display:flex;align-items:center;padding:0 16px;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);white-space:nowrap;}
+.rft-subbar-bottom{position:fixed;bottom:${FRAME.bottomMobile}px;left:0;right:0;height:${FRAME.subBar}px;z-index:115;display:flex;align-items:stretch;justify-content:flex-end;border-top:1px solid ${HAIRLINE};background:#050505;}
+.rft-subbar-bottom-copy{display:flex;align-items:center;margin-left:auto;padding:0 16px;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.7);white-space:nowrap;}
 .rft-deck-exit{position:absolute;left:50%;transform:translateX(-50%);height:100%;display:flex;align-items:stretch;animation:rftDeckExitFade 5s linear forwards;}
 .rft-deck-exit:hover,.rft-deck-exit:focus-within{animation:none;opacity:1;}
 @keyframes rftDeckExitFade{0%{opacity:1;}100%{opacity:0.1;}}
