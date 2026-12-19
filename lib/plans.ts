@@ -309,7 +309,7 @@ export interface RecordTier {
 }
 
 export function planCode(base: string, interval: 'yearly' | 'monthly'): string {
-  return `exfct_${base.toLowerCase()}_${interval}`;
+  return `${base.toLowerCase()}-${interval}`;
 }
 
 export const SANDBOX_PLAN = {
@@ -528,7 +528,7 @@ export interface ResolvedPlan {
 }
 
 export function resolvePlan(code: string): ResolvedPlan | null {
-  const normalizedCode = code.replace(/-plus-(monthly|yearly)$/, '_clearance-$1');
+  const normalizedCode = code.replace(/^exfct_/, '').replace(/_(monthly|yearly)$/, '-$1').replace(/-plus-(monthly|yearly)$/, '_clearance-$1');
   for (const t of ALL_TIERS) {
     if (planCode(t.base, 'monthly') === normalizedCode) {
       return {
@@ -562,8 +562,9 @@ export function tribunalOffer(
   const monthlyRate = TRIBUNAL_ADDON.monthlyByBase[normalizedBase];
   if (monthlyRate === undefined) return null;
   const multiplier = interval === 'yearly' ? 10 : 1;
+  const sku = normalizedBase === 'enterprise' ? 'tribunal-deep' : 'tribunal-std';
   return {
-    code: planCode('tribunal-std', interval),
+    code: planCode(sku, interval),
     amount: monthlyRate * multiplier,
   };
 }

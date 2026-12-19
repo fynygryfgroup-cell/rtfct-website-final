@@ -22,13 +22,19 @@ function filterAddonsForTier(tierId: PlanTierId, rawAddons: string): string {
   if (!rawAddons) return '';
   const tier = getTierById(tierId);
   const eligible = new Set<string>();
-  if (tier.id === 'firm' || tier.id === 'enterprise') eligible.add('tribunal-std');
+  if (tier.id === 'firm') eligible.add('tribunal-std');
+  if (tier.id === 'enterprise') eligible.add('tribunal-deep');
   if (tier.forensicMode === 'addon') eligible.add('forensic');
   if (tier.dedicatedMode === 'addon') eligible.add('dedicated-infra');
   if (tier.brandingMode === 'addon') eligible.add('internal-branding');
   return rawAddons
     .split(',')
-    .map((s) => s.trim())
+    .map((s) => {
+      const trimmed = s.trim();
+      if (trimmed === 'tribunal-std' && tier.id === 'enterprise') return 'tribunal-deep';
+      if (trimmed === 'tribunal-deep' && tier.id === 'firm') return 'tribunal-std';
+      return trimmed;
+    })
     .filter((s) => eligible.has(s))
     .join(',');
 }
