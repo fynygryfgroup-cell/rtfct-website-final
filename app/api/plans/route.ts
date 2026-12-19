@@ -1,4 +1,5 @@
 import {
+  BUILDER_PLAN,
   MODULE_ADDONS,
   PRICING_SCHEDULE_VERSION,
   RECORD_PLUS_TIERS,
@@ -39,6 +40,11 @@ const toPlan = (t: RecordTier) => {
   }
 }
 
+const excludeIncluded = (eligible: string[], included: string[]) => {
+  const inc = new Set(included)
+  return eligible.filter((b) => !inc.has(b))
+}
+
 function tribunal() {
   const yearly = tribunalPrice("yearly")
   const monthly = tribunalPrice("monthly")
@@ -49,6 +55,8 @@ function tribunal() {
     monthlyByBase[clean] = price
     monthlyByBase[`${clean}-plus`] = price
   }
+  const included = expandWithPlus(TRIBUNAL_ADDON.included)
+  const eligible = excludeIncluded(expandWithPlus(TRIBUNAL_ADDON.eligible), included)
   return [
     {
       base: "tribunal-std",
@@ -57,28 +65,32 @@ function tribunal() {
       yearly: { code: planCode("tribunal-std", "yearly"), amount: yearly.amount },
       monthly: { code: planCode("tribunal-std", "monthly"), amount: monthly.amount },
       monthlyByBase,
-      eligible: expandWithPlus(TRIBUNAL_ADDON.eligible),
-      included: expandWithPlus(TRIBUNAL_ADDON.included),
+      eligible,
+      included,
     },
   ]
 }
 
 const modules = () =>
-  MODULE_ADDONS.map((m) => ({
-    base: m.base,
-    name: m.name,
-    fit: m.fit,
-    yearly: { code: planCode(m.base, "yearly"), amount: m.yearly },
-    monthly: { code: planCode(m.base, "monthly"), amount: m.monthly },
-    eligible: expandWithPlus(m.eligible),
-    included: expandWithPlus(m.included),
-  }))
+  MODULE_ADDONS.map((m) => {
+    const included = expandWithPlus(m.included)
+    const eligible = excludeIncluded(expandWithPlus(m.eligible), included)
+    return {
+      base: m.base,
+      name: m.name,
+      fit: m.fit,
+      yearly: { code: planCode(m.base, "yearly"), amount: m.yearly },
+      monthly: { code: planCode(m.base, "monthly"), amount: m.monthly },
+      eligible,
+      included,
+    }
+  })
 
 export function GET() {
   return Response.json(
     {
       currency: "USD",
-      record: RECORD_TIERS.map(toPlan),
+      record: [BUILDER_PLAN, ...RECORD_TIERS].map(toPlan),
       clearance: RECORD_PLUS_TIERS.map(toPlan),
       addons: [...tribunal(), ...modules()],
       usage: USAGE_TERMS,
