@@ -1,4 +1,4 @@
-// Canonical RTFCT plan data (spec §III / §XI). The frontend must reference
+// Canonical EXFCT plan data (spec §III / §XI). The frontend must reference
 // these exact Lago plan codes when calling checkout / provisioning APIs.
 
 export type BillingInterval = 'monthly' | 'yearly'
@@ -32,7 +32,7 @@ export interface RecordTier {
   highlighted?: boolean
 }
 
-/** Version of the published price list that every RTFCT agreement incorporates by reference. */
+/** Version of the published price list that every EXFCT agreement incorporates by reference. */
 export const PRICING_SCHEDULE_VERSION = '2026.1'
 
 /** Included usage and overage per tier base (Record and Clearance share them). */
@@ -70,7 +70,7 @@ const tier = (
   }
 }
 
-// RECORD — every customer starts here. Core rtfct + VLT.
+// RECORD — every customer starts here. Core exfct + VLT.
 export const RECORD_TIERS: RecordTier[] = [
   tier('emergent', 'Emergent', 24000, 'Small organisations: a basic, tamper-evident audit trail.', false, 1, 250000),
   tier('practice', 'Practice', 48000, 'Growing organisations: full VLT access.', false, 3, 1000000),

@@ -1,6 +1,6 @@
 ---
 name: testing-resources-archive
-description: Test the RTFCT /resources "intelligence archive" (whitepapers, industry verticals, webinars, blog) plus the shared briefing-page system behind /verticals/* and /docket, all rendered from markdown under /content via lib/content.ts. Use when verifying resource pages, region toggles, TOC/accordions, generated PDFs, blog pagination, resource redirects, brief/vertical pages, reveal-on-scroll animation, or mobile table stacking.
+description: Test the EXFCT /resources "intelligence archive" (whitepapers, industry verticals, webinars, blog) plus the shared briefing-page system behind /verticals/* and /docket, all rendered from markdown under /content via lib/content.ts. Use when verifying resource pages, region toggles, TOC/accordions, generated PDFs, blog pagination, resource redirects, brief/vertical pages, reveal-on-scroll animation, or mobile table stacking.
 ---
 
 # Testing the RESOURCES intelligence archive

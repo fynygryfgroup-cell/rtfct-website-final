@@ -51,8 +51,8 @@ edge (use the HTTPS tunnel `https://helix.fynygryfgroup.com/webhook`, not raw `:
   proxy actually forwarded correctly.
 - **Relay failure / fallback (/vanguard)**: force the mock to 500 → proxy returns 502 →
   error UI `ERROR · Submission failed. …` plus tertiary link
-  `Still stuck? Email your application to info@rtfct.io`
-  (`href=mailto:info@rtfct.io?subject=RTFCT%20Vanguard%20Application`). Confirm via the
+  `Still stuck? Email your application to info@exfct.com`
+  (`href=mailto:info@exfct.com?subject=EXFCT%20Vanguard%20Application`). Confirm via the
   mock log that the POST was actually received (fallback fires on a real upstream failure).
 - **Contact form (/contact)**: fill name/email/org/message → `Message transmitted.` AND
   mock capture shows `source:"/contact"` + fields, no `path` key. Its fallback mailto

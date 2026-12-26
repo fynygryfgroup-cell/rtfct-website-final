@@ -1,9 +1,9 @@
 ---
 name: testing-commit-funnel
-description: Test the RTFCT.NET plans/commit sales funnel end-to-end (/plans, /commit, /commit/processing, /founder-pass, /partner/[id]). Use when verifying plan selection, commit state rules, localStorage persistence, or provisioning UX.
+description: Test the EXFCT.COM plans/commit sales funnel end-to-end (/plans, /commit, /commit/processing, /founder-pass, /partner/[id]). Use when verifying plan selection, commit state rules, localStorage persistence, or provisioning UX.
 ---
 
-# Testing the RTFCT.NET Commit Funnel
+# Testing the EXFCT.COM Commit Funnel
 
 ## Overview
 The funnel is **fully client-side** (React + localStorage), so a local dev server (`npm run dev`, port 3000) is faithful to the branch — no backend or preview deploy needed. Cloudflare Pages preview URLs may lag; local is the reliable path.
@@ -18,7 +18,7 @@ Canonical data + keys live in `lib/plans.ts`:
 2. Click **Select** on a card → routes to `/commit?plan=<base>_<interval>` and sets `localStorage.rtfct_selected_plan`.
 3. `/commit` — summary card must show the tier name, price, and `Lago plan code: <code>`. Fill Company/Work Email/First/Last/Job Title/Use Case/Team Size/Jurisdiction → **Commit**.
 4. On submit: `rtfct_selected_plan`/`rtfct_billing_interval` are **cleared**, routes to `/commit/processing`.
-5. `/commit/processing` — 5 dots progress (~2s each), headline flips to **"READY."** at ~10s (all dots burnt-orange `#CC5500`), then `window.location` redirects to `https://connect.rtfct.net/start` at ~12s; 30s timeout fallback shows an error state. The redirect is external — expect the tab to leave localhost.
+5. `/commit/processing` — 5 dots progress (~2s each), headline flips to **"READY."** at ~10s (all dots burnt-orange `#CC5500`), then `window.location` redirects to `https://connect.exfct.com/start` at ~12s; 30s timeout fallback shows an error state. The redirect is external — expect the tab to leave localhost.
 
 ## Adversarial checks
 - **Commit guard:** open `/commit` with empty localStorage and no `?plan=` → must `router.replace('/plans')`. An invalid `?plan=` code also redirects.
@@ -30,7 +30,7 @@ Allowed hex (see `scripts/style-audit.mjs`): `#050505 #0A0A1A #1A1A1A #C9A227 #C
   `getComputedStyle([...document.querySelectorAll('span')].find(s=>s.className.includes('dot-mark'))).backgroundColor` → `rgb(138, 255, 0)`.
 
 ## Tips
-- Chrome address-bar autocomplete may keep you on `/plans` when typing `/`; click the RTFCT wordmark (href="/") to reach the homepage reliably.
+- Chrome address-bar autocomplete may keep you on `/plans` when typing `/`; click the EXFCT wordmark (href="/") to reach the homepage reliably.
 - Read `localStorage` via `browser_console` before/after each transition — it's the most reliable assertion for state rules.
 - `npm install` may be needed if `node_modules` is stale (e.g. `pdf-lib` missing) — deps are in package.json.
 

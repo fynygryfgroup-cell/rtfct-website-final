@@ -1,8 +1,8 @@
-# RTFCT Website Overhaul: Full Execution Package
+# EXFCT Website Overhaul: Full Execution Package
 
 **Corrected v1.1 - Prague Architecture**
 
-**For:** CODEX Team + Anthony Leavitt **Objective:** Transform rtfct.net into a high-converting, self-service, and automated knowledge center and sales funnel. **Timeline:** 6-8 weeks (MVP in 4 weeks). **Stack:** Trae/Cursor (frontend, Next.js monorepo), n8n on Factory (automation backbone), Playwright/pdf-lib (document generation), Cloudflare (edge/storage/workers).
+**For:** CODEX Team + Anthony Leavitt **Objective:** Transform exfct.com into a high-converting, self-service, and automated knowledge center and sales funnel. **Timeline:** 6-8 weeks (MVP in 4 weeks). **Stack:** Trae/Cursor (frontend, Next.js monorepo), n8n on Factory (automation backbone), Playwright/pdf-lib (document generation), Cloudflare (edge/storage/workers).
 
 ---
 
@@ -13,7 +13,7 @@
 | Page | Purpose | Status | Dependencies | Owner |
 | --- | --- | --- | --- | --- |
 | Home | Hook visitors with split-sliders + risk calculator CTA. | To Do | Prague theme, 8 sliders, risk calculator, CTAs. | CODEX + Trae |
-| Why RTFCT | Differentiate from competitors (Aspirational vs. Structural). | To Do | Coverage divide table, feature highlights, industry use cases. | CODEX + Trae |
+| Why EXFCT | Differentiate from competitors (Aspirational vs. Structural). | To Do | Coverage divide table, feature highlights, industry use cases. | CODEX + Trae |
 | Product | Explain Interceptor, Forge, SDK Injector, Sidecar. | To Do | Architecture diagram (Mermaid.js), feature deep dives, demo video. | CODEX + Trae |
 | Pricing | 4-tier pricing + usage-based overages + risk multipliers. | To Do | Interactive calculator, tier table, fear-based CTAs, FAQs. | CODEX + Trae |
 | Contact | Capture leads (form + Early Adopter Program). | To Do | Typeform, Calendly, n8n routing. | CODEX + Trae |
@@ -36,7 +36,7 @@
 
 ### Homepage
 
-**Title:** RTFCT | The Era of Aspirational Governance is Over **Meta Description:** AI coverage is not a suggestion - it is a structural requirement. RTFCT provides the cryptographic evidence substrate to prove your coverage, eliminate risk, and future-proof your business.
+**Title:** EXFCT | The Era of Aspirational Governance is Over **Meta Description:** AI coverage is not a suggestion - it is a structural requirement. EXFCT provides the cryptographic evidence substrate to prove your coverage, eliminate risk, and future-proof your business.
 
 #### Hero Section (Split-Slider 1: The Problem)
 
@@ -44,11 +44,11 @@
 
 #### Split-Slider 2: The Solution
 
-**Headline:** We Built the Structural Layer for AI Coverage. **Subhead:** RTFCT's cryptographic substrate turns coverage from a suggestion into a mathematical certainty. **Visual:** Institutional fortress architecture rendering. **CTA Button:** \[See How It Works\] (Links to Product page)
+**Headline:** We Built the Structural Layer for AI Coverage. **Subhead:** EXFCT's cryptographic substrate turns coverage from a suggestion into a mathematical certainty. **Visual:** Institutional fortress architecture rendering. **CTA Button:** \[See How It Works\] (Links to Product page)
 
 #### Split-Slider 3: Self-Dogfooding
 
-**Headline:** We Use RTFCT Ourselves. **Subhead:** Every AI interaction on this site is logged by RTFCT - because we live by our own standards. **Visual:** Screenshot of RTFCT Sovereign Interface with "Verified by RTFCT" mark. **CTA Button:** \[See Our Transparency Report\] (Links to Our Coverage page)
+**Headline:** We Use EXFCT Ourselves. **Subhead:** Every AI interaction on this site is logged by EXFCT - because we live by our own standards. **Visual:** Screenshot of EXFCT Sovereign Interface with "Verified by EXFCT" mark. **CTA Button:** \[See Our Transparency Report\] (Links to Our Coverage page)
 
 #### Split-Slider 4: The Interceptor (Roadmap Teaser)
 
@@ -56,7 +56,7 @@
 
 #### Split-Slider 5: Industry Verticals (Healthcare)
 
-**Headline:** HIPAA + AI = A Coverage Nightmare. **Subhead:** RTFCT's healthcare-specific substrate ensures PHI in AI interactions is audit-ready. **Visual:** Institutional coverage badge, clean and typographic. **CTA Button:** \[Explore Healthcare Solutions\] (Links to Industry Verticals page)
+**Headline:** HIPAA + AI = A Coverage Nightmare. **Subhead:** EXFCT's healthcare-specific substrate ensures PHI in AI interactions is audit-ready. **Visual:** Institutional coverage badge, clean and typographic. **CTA Button:** \[Explore Healthcare Solutions\] (Links to Industry Verticals page)
 
 #### Split-Slider 6: Developer-First
 
@@ -64,7 +64,7 @@
 
 #### Split-Slider 7: Early Adopter Program
 
-**Headline:** Join the Coverage Revolution. **Subhead:** Be among the first to deploy RTFCT - and shape the future of AI governance. **Visual:** Institutional editorial layout, pioneer framing. **CTA Button:** \[Apply for Early Access\] (Links to Early Adopter Program page)
+**Headline:** Join the Coverage Revolution. **Subhead:** Be among the first to deploy EXFCT - and shape the future of AI governance. **Visual:** Institutional editorial layout, pioneer framing. **CTA Button:** \[Apply for Early Access\] (Links to Early Adopter Program page)
 
 #### Split-Slider 8: Urgency
 
@@ -72,11 +72,11 @@
 
 #### Social Proof Section
 
-**Headline:** We Don't Just Talk About Coverage - We Live It. **Subhead:** RTFCT powers our own AI interactions, internal tools, and coverage workflows - so we know it works. **Visual:** Dashboard screenshot or live coverage log snippet. **CTA Button:** \[See How We Use RTFCT\] (Links to Our Coverage page)
+**Headline:** We Don't Just Talk About Coverage - We Live It. **Subhead:** EXFCT powers our own AI interactions, internal tools, and coverage workflows - so we know it works. **Visual:** Dashboard screenshot or live coverage log snippet. **CTA Button:** \[See How We Use EXFCT\] (Links to Our Coverage page)
 
 #### Final CTA Section
 
-**Headline:** Ready to Structuralize Your Coverage? **Subhead:** RTFCT is trusted by enterprises who understand that structural ethics is not optional - it is the architecture of trust. **CTA Buttons:**
+**Headline:** Ready to Structuralize Your Coverage? **Subhead:** EXFCT is trusted by enterprises who understand that structural ethics is not optional - it is the architecture of trust. **CTA Buttons:**
 
 - \[Calculate Your Risk\] (Risk Calculator)
 - \[See Pricing\] (Pricing Page)
@@ -84,9 +84,9 @@
 
 ---
 
-### Why RTFCT?
+### Why EXFCT?
 
-**Title:** Why RTFCT | The End of Aspirational Governance **Meta Description:** Aspirational governance is insufficient. RTFCT provides the structural architecture to prove coverage, eliminate risk, and future-proof your AI systems.
+**Title:** Why EXFCT | The End of Aspirational Governance **Meta Description:** Aspirational governance is insufficient. EXFCT provides the structural architecture to prove coverage, eliminate risk, and future-proof your AI systems.
 
 #### Hero Section
 
@@ -94,7 +94,7 @@
 
 #### The Coverage Divide
 
-| Aspirational Governance | Structural Coverage (RTFCT) |
+| Aspirational Governance | Structural Coverage (EXFCT) |
 | --- | --- |
 | "We have a policy." | "We have cryptographic proof." |
 | "We will audit later." | "We enforce in real time." |
@@ -104,7 +104,7 @@
 
 **Supporting Copy**:The divide is clear. On one side: hope. On the other: mathematical certainty. Which side are you on?
 
-#### The RTFCT Difference
+#### The EXFCT Difference
 
 **Feature 1: Cryptographic LoggingHeadline:** 1,095-Day Evidentiary Records **Subhead:** Every AI interaction is immutably logged - so you are always audit-ready.
 
@@ -116,7 +116,7 @@
 
 **CTA Button:** \[See How It Works\] (Links to Product page)
 
-#### Who Needs RTFCT?
+#### Who Needs EXFCT?
 
 **Industry 1: HealthcareSubhead:** HIPAA + AI = A $10M/Year Coverage Nightmare. **CTA:** \[Explore Healthcare Solutions\]
 
@@ -128,7 +128,7 @@
 
 #### Final CTA
 
-**Headline:** The Future of AI Coverage is Structural. **Subhead:** And it starts with RTFCT. **CTA Buttons:**
+**Headline:** The Future of AI Coverage is Structural. **Subhead:** And it starts with EXFCT. **CTA Buttons:**
 
 - \[Calculate Your Risk\] (Risk Calculator)
 - \[See Pricing\] (Pricing Page)
@@ -138,11 +138,11 @@
 
 ### Product Page
 
-**Title:** RTFCT Product | Cryptographic Coverage Infrastructure **Meta Description:** RTFCT's Sidecar, Interceptor, and Forge provide the structural layer for AI coverage - proving your adherence to SB 24-205, TRAIGA, AB 2013, and more.
+**Title:** EXFCT Product | Cryptographic Coverage Infrastructure **Meta Description:** EXFCT's Sidecar, Interceptor, and Forge provide the structural layer for AI coverage - proving your adherence to SB 24-205, TRAIGA, AB 2013, and more.
 
 #### Hero Section
 
-**Headline:** The Structural Layer for AI Coverage **Subhead:** RTFCT is the evidentiary substrate that integrates your legal coverage matrix with your technical perimeter. **Visual:** Architecture diagram (Sidecar -&gt; Interceptor -&gt; Forge). **CTA Button:** \[Try the Sandbox\] (Coming soon)
+**Headline:** The Structural Layer for AI Coverage **Subhead:** EXFCT is the evidentiary substrate that integrates your legal coverage matrix with your technical perimeter. **Visual:** Architecture diagram (Sidecar -&gt; Interceptor -&gt; Forge). **CTA Button:** \[Try the Sandbox\] (Coming soon)
 
 #### How It Works
 
@@ -180,7 +180,7 @@
 
 #### Final CTA
 
-**Headline:** See RTFCT in Action **CTA Buttons:**
+**Headline:** See EXFCT in Action **CTA Buttons:**
 
 - \[Try the Sandbox\] (Coming soon)
 - \[Book a Demo\] (Calendly Link)
@@ -190,13 +190,13 @@
 
 ### Our Coverage Page
 
-**Title:** Our Coverage | We Use RTFCT Ourselves
+**Title:** Our Coverage | We Use EXFCT Ourselves
 
 #### Hero Section
 
-**Headline:** We Use RTFCT Ourselves **Subhead:** Every AI interaction on this site, every internal tool we use, and every demo we run is logged by RTFCT - because we live by our own standards.
+**Headline:** We Use EXFCT Ourselves **Subhead:** Every AI interaction on this site, every internal tool we use, and every demo we run is logged by EXFCT - because we live by our own standards.
 
-#### How We Use RTFCT
+#### How We Use EXFCT
 
 **Section 1: This Website's AI Interactions**
 
@@ -208,11 +208,11 @@
 
 #### Transparency Report
 
-**Headline:** The Proof is in the Pudding **Subhead:** We believe in radical transparency - so we share real metrics from our own RTFCT deployment.
+**Headline:** The Proof is in the Pudding **Subhead:** We believe in radical transparency - so we share real metrics from our own EXFCT deployment.
 
 **Metrics (use only verifiable figures at launch - update this section with live data before publishing):**
 
-- 100% of AI interactions on rtfct.net are logged.
+- 100% of AI interactions on exfct.com are logged.
 - Zero latency added to user experience.
 - 1,095-day retention for all logs.
 
@@ -234,7 +234,7 @@
 - Patient data in AI models requires ironclad provenance.
 - Audit readiness is non-negotiable.
 
-**How RTFCT Helps:**
+**How EXFCT Helps:**
 
 - Cryptographic logging for all AI-patient interactions.
 - Real-time policy enforcement for HIPAA coverage.
@@ -248,7 +248,7 @@
 - Fraud detection models must be bias-free and explainable.
 - Regulatory scrutiny is increasing.
 
-**How RTFCT Helps:**
+**How EXFCT Helps:**
 
 - Prove coverage for every AI-driven transaction.
 - Block biased outcomes with real-time policy enforcement.
@@ -262,7 +262,7 @@
 - AI bias in hiring/lending can lead to class-action lawsuits.
 - Client confidentiality is paramount.
 
-**How RTFCT Helps:**
+**How EXFCT Helps:**
 
 - 1,095-day evidentiary records for litigation readiness.
 - Structural barriers to discriminatory AI outcomes.
@@ -276,7 +276,7 @@
 - High-volume AI systems require scalable coverage.
 - Reputational risk is existential.
 
-**How RTFCT Helps:**
+**How EXFCT Helps:**
 
 - Unified coverage for all AI systems.
 - Scale from 1 to 100+ AI models.
@@ -296,7 +296,7 @@
 | Early Adopter Form | User applies. | Auto-generate proposal -&gt; Post to Slack for review. | Typeform -&gt; n8n -&gt; Slack | CODEX |
 | Contact Form | User submits inquiry. | Route to Slack/email based on tier interest. | Typeform -&gt; n8n -&gt; Slack | CODEX |
 
-**Trae Prompt:**"Create a Typeform quiz for RTFCT's risk calculator that estimates coverage risk based on AI systems, interactions, and industry. Use conditional logic to show/hide fields and output a recommended tier with pricing. Wire the submission webhook to n8n at Factory."
+**Trae Prompt:**"Create a Typeform quiz for EXFCT's risk calculator that estimates coverage risk based on AI systems, interactions, and industry. Use conditional logic to show/hide fields and output a recommended tier with pricing. Wire the submission webhook to n8n at Factory."
 
 ---
 
@@ -306,7 +306,7 @@
 | --- | --- | --- | --- | --- |
 | Proposal Generation | Lead qualifies. | Auto-generate PDF proposal via Playwright/pdf-lib engine -&gt; Send via email. | n8n -&gt; PDF Engine -&gt; Email | CODEX |
 | Contract Execution | Proposal approved. | Route to Sovereign Interface MSA execution (WebAuthn/eSovereign ID in-portal) -&gt; Notify Slack. | Sovereign Interface -&gt; n8n -&gt; Slack | CODEX |
-| Payment Processing | MSA executed. | Auto-charge via Stripe -&gt; Trigger Connect provisioning (tenant D1/R2 instantiation). | Stripe -&gt; n8n -&gt; RTFCT Connect API | CODEX |
+| Payment Processing | MSA executed. | Auto-charge via Stripe -&gt; Trigger Connect provisioning (tenant D1/R2 instantiation). | Stripe -&gt; n8n -&gt; EXFCT Connect API | CODEX |
 | Welcome Sequence | Payment cleared. | Auto-send onboarding email with portal access, Loom walkthroughs. | n8n -&gt; Email -&gt; Loom | CODEX |
 
 **NOTE:** Contract execution runs inside the Sovereign Interface portal (WebAuthn gateway + in-portal MSA viewer). Do NOT route MSA signing through DocuSign or any third-party e-sign tool. The portal IS the signing surface.
@@ -329,7 +329,7 @@
 | Workflow | Trigger | Action | Tools | Owner |
 | --- | --- | --- | --- | --- |
 | Personalized Videos | Onboarding/check-ins. | Auto-send Loom video (e.g., "How to configure Sub-Vaults"). | n8n -&gt; Loom -&gt; Email | CODEX |
-| Dedicated Slack Channels | Sovereign Vault client signs. | Auto-create #rtfct-\[company\] channel -&gt; Invite client team. | Slack API -&gt; n8n | CODEX |
+| Dedicated Slack Channels | Sovereign Vault client signs. | Auto-create #exfct-\[company\] channel -&gt; Invite client team. | Slack API -&gt; n8n | CODEX |
 | Exclusive Content | Monthly. | Auto-send webinar invites, coverage law updates. | n8n -&gt; Email | CODEX |
 | Emergency Escalation | Critical issue flagged. | Auto-route to on-call via PagerDuty. | n8n -&gt; PagerDuty -&gt; Slack | CODEX |
 
@@ -349,7 +349,7 @@
 
 ### Phase 2 (Weeks 5-6): Scale & Refine
 
-1. Why RTFCT Page (Coverage divide table + feature highlights).
+1. Why EXFCT Page (Coverage divide table + feature highlights).
 2. Our Coverage Page (Self-dogfooding + transparency report - live data only).
 3. Industry Verticals Page (Healthcare, Finance, Legal, Enterprise).
 4. Roadmap Page (Interceptor V2, industry modules, wholesale rights).
@@ -375,7 +375,7 @@
 
 | Asset | Format | Notes | Status |
 | --- | --- | --- | --- |
-| RTFCT Logo (dark/light) | SVG/PNG | Scalable. Dark = Obsidian Ink bg. | To Do |
+| EXFCT Logo (dark/light) | SVG/PNG | Scalable. Dark = Obsidian Ink bg. | To Do |
 | Color Palette | HEX | #0f1f2a (Obsidian Ink), #355663 (Sovereign Slate), #e6ce7e (Sovereign Gold), #f5f0e8 (Bone White) | LOCKED - do not alter |
 | Typography | Font files | Montserrat only (weights 100/200/300/400 for display/navigation/headlines/body) | LOCKED - do not alter |
 | Icons | SVG | Institutional line style. No neon. No gradients. | To Do |
@@ -449,7 +449,7 @@
 
 ### What's at Stake
 
-- Revenue: RTFCT's 4-tier pricing ($36k-$250k/year and above) represents a rounding error compared to $46M-$210M in annual coverage risk exposure for enterprise clients.
+- Revenue: EXFCT's 4-tier pricing ($36k-$250k/year and above) represents a rounding error compared to $46M-$210M in annual coverage risk exposure for enterprise clients.
 - Trust: The website must prove credibility through architectural claims, self-dogfooding, and institutional aesthetic - not volume claims we cannot yet verify.
 - Scalability: n8n automation on sovereign infrastructure is non-negotiable. Every manual touchpoint is a liability at the $250k price point.
 
@@ -468,4 +468,4 @@
 - n8n Factory node access (on record).
 - MSA v2.6 (in-portal, current).
 - Sovereign Interface portal (Next.js, deployed, ongoing build).
-- RTFCT Connect API (provisioning engine, operational).
+- EXFCT Connect API (provisioning engine, operational).

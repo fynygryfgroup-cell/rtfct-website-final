@@ -44,11 +44,11 @@ beforeEach(() => {
 })
 
 describe('upper sub-nav bar', () => {
-  it('carries MENU alone on the left — no RTFCT wordmark button', () => {
+  it('carries MENU alone on the left — no EXFCT wordmark button', () => {
     const { container } = renderBars()
     expect(screen.getByLabelText('Open menu')).toBeInTheDocument()
     expect(container.querySelector('.rft-subbar-left')?.children).toHaveLength(1)
-    expect(screen.queryByRole('link', { name: 'RTFCT' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'EXFCT' })).not.toBeInTheDocument()
   })
 
   it('navigates the deck with arrows and an ordinal count instead of dots', () => {

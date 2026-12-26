@@ -18,21 +18,25 @@ const justSansOutline = localFont({
   display: 'swap',
 })
 
+const ogImage = {
+  url: '/assets/og/EXFCT-og-1200x630.png',
+  width: 1200,
+  height: 630,
+  alt: 'EXFCT',
+}
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://exfct.com'),
+  // './' resolves to each page's own path, so subpages never canonicalize to the homepage.
+  alternates: { canonical: './' },
   title: 'EXFCT',
   description: 'The Structural Layer for AI Coverage',
   openGraph: {
     title: 'EXFCT - The Structural Layer for AI Coverage',
     description: 'Real-time AI enforcement infrastructure. Active policy enforcement at inference time.',
-    url: 'https://rtfct.io',
+    url: './',
     siteName: 'EXFCT',
-    images: [
-      {
-        url: 'https://exfct.com/assets/slides/EXFCT-wordmark-white.svg',
-        width: 800,
-        height: 600,
-      },
-    ],
+    images: [ogImage],
     locale: 'en_US',
     type: 'website',
   },
@@ -40,7 +44,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'EXFCT - The Structural Layer for AI Coverage',
     description: 'Real-time AI enforcement infrastructure. Active policy enforcement at inference time.',
-    images: ['https://exfct.com/assets/slides/EXFCT-wordmark-white.svg'],
+    images: [ogImage],
   },
 }
 

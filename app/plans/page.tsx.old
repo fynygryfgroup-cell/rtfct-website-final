@@ -136,7 +136,7 @@ export default function PlansPage() {
 
       <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center" style={{ borderTop: "1px solid #1A1A1A" }}>
         <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>White label</p>
-        <h2 className="uppercase font-light text-2xl mb-4">Do you want to offer RTFCT to your own clients?</h2>
+        <h2 className="uppercase font-light text-2xl mb-4">Do you want to offer EXFCT to your own clients?</h2>
         <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-8">
           Partner terms are set privately, based on your client base and delivery model.
         </p>
@@ -306,7 +306,7 @@ function TribunalZone() {
       {failed && (
         <p className="text-sm text-white mt-4">
           We could not send your request. Email{" "}
-          <a className="underline" href="mailto:info@rtfct.io?subject=Tribunal%20pilot%20request">info@rtfct.io</a>{" "}
+          <a className="underline" href="mailto:info@exfct.com?subject=Tribunal%20pilot%20request">info@exfct.com</a>{" "}
           and we will reply directly.
         </p>
       )}
