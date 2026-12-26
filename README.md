@@ -1,2 +1,2 @@
 # rtfct-website
-RTFCT website overhaul - 48hr sprint
+EXFCT website overhaul - 48hr sprint

@@ -10,7 +10,7 @@ describe('TerminalPanel', () => {
 
   it('renders the terminal command', () => {
     render(<TerminalPanel />);
-    expect(screen.getByText('$ rtfct intercept --mode=active --policy=core-us')).toBeInTheDocument();
+    expect(screen.getByText('$ exfct intercept --mode=active --policy=core-us')).toBeInTheDocument();
   });
 
   it('renders success indicators', () => {

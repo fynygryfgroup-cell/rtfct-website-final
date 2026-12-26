@@ -64,7 +64,7 @@ export function EarlyAccessForm(): JSX.Element {
       {failed && (
         <p className="pt-2 text-center text-sm text-white">
           We could not send your request. Email{" "}
-          <a className="underline" href="mailto:info@rtfct.io?subject=Early%20access%20request">info@rtfct.io</a>{" "}
+          <a className="underline" href="mailto:info@exfct.com?subject=Early%20access%20request">info@exfct.com</a>{" "}
           and we will reply directly.
         </p>
       )}

@@ -35,9 +35,9 @@ function commitErrorMessage(reason: string | null): string {
     case "plan_not_billable":
     case "plan_price_mismatch":
     case "addon_unavailable":
-      return "This plan cannot be bought online right now. Nothing has been invoiced. Please email ops@rtfct.net and we will set it up for you."
+      return "This plan cannot be bought online right now. Nothing has been invoiced. Please email ops@exfct.com and we will set it up for you."
     default:
-      return "We could not start your onboarding. Nothing has been invoiced. Please try again, or email ops@rtfct.net."
+      return "We could not start your onboarding. Nothing has been invoiced. Please try again, or email ops@exfct.com."
   }
 }
 
@@ -276,8 +276,8 @@ function CommitSkeleton() {
             className="inline-block w-6 h-6 rounded-full animate-spin"
             style={{ border: "2px solid #1A1A1A", borderTopColor: GOLD }}
           />
-          <span className="rtfct-display uppercase tracking-[0.35em] text-2xl" style={{ color: GOLD }}>
-            RTFCT
+          <span className="exfct-display uppercase tracking-[0.35em] text-2xl" style={{ color: GOLD }}>
+            EXFCT
           </span>
         </div>
 

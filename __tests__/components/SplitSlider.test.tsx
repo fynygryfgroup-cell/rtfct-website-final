@@ -28,7 +28,7 @@ const HEADLINES = [
   'THE GLOBAL PATCHWORK',
   'TRUMP EO 14409: JUNE 2, 2026',
   'EU VOTE: JUNE 16, 2026',
-  'THE RTFCT DIFFERENCE',
+  'THE EXFCT DIFFERENCE',
 ]
 
 // Drives the shared home-view state the way the SubBar does in the real frame.

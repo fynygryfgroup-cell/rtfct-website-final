@@ -1,6 +1,6 @@
 ---
 name: testing-frame-chrome
-description: Test the RTFCT 4-frame chrome architecture and mobile responsive behavior. Use when verifying frame dimensions, mobile control bar, nav overlay, or identity dropdown.
+description: Test the EXFCT 4-frame chrome architecture and mobile responsive behavior. Use when verifying frame dimensions, mobile control bar, nav overlay, or identity dropdown.
 ---
 
 # Testing Frame Chrome
@@ -37,7 +37,7 @@ console.log('CONTROL BAR DISPLAY:', controlBar ? getComputedStyle(controlBar).di
 ```
 
 Expected desktop values:
-- Top frame: **96px** (static), RTFCT wordmark <=72px (note: dimensions have varied over time — 96px as of RFT-155/NVC-001; assert against `ChromeBars.tsx` `.rft-topbar`/`.rft-bottombar` rather than a hard-coded number)
+- Top frame: **96px** (static), EXFCT wordmark <=72px (note: dimensions have varied over time — 96px as of RFT-155/NVC-001; assert against `ChromeBars.tsx` `.rft-topbar`/`.rft-bottombar` rather than a hard-coded number)
 - Bottom frame: **120px** (static), CIVITAS wordmark <=96px (mobile bottom collapses to 64px)
 - Left nav: **280px expanded / 72px collapsed** (see Tiered Nav below), visible
 - Right rail: 72px, visible (Sovereign Access Rail)
@@ -50,7 +50,7 @@ The left nav is a grouped, collapsible control panel (not a flat link list). Str
 - Active route: 1px Premium-Gold **left** border bar, no background fill.
 - Status indicators: 6px gold dot next to Sovereign Vault; bordered micro-badge (e.g. `PRE-ORDER`) next to non-live items like Interceptor Core.
 - `Verticals` and `Legal` are **accordions** on desktop (`<button aria-expanded>`); clicking toggles the child list (Verticals → Legal/Healthcare/Finance/Government/EU Standard; Legal → Privacy/Terms/MSA/Cancellation/Safe Harbor). The accordion auto-expands the group containing the active route.
-- **Collapse toggle** (top of rail): switches to a 72px icon-only rail. Collapsed links get a `title` attr (native tooltip on hover) and the toggle's `aria-label` flips between `Collapse navigation`/`Expand navigation`. State persists via `localStorage` (`rtfct-nav-collapsed`).
+- **Collapse toggle** (top of rail): switches to a 72px icon-only rail. Collapsed links get a `title` attr (native tooltip on hover) and the toggle's `aria-label` flips between `Collapse navigation`/`Expand navigation`. State persists via `localStorage` (`exfct-nav-collapsed`).
 - Note: nav labels are the source of truth (`Platform` maps to `/product`, renamed from Product per RFT-140). Verify hrefs from the DOM rather than assuming label==path.
 
 ## Mobile Verification (<1024px viewport)
@@ -169,7 +169,7 @@ const expr = `(() => {
   const els=[...document.querySelectorAll('body *')].filter(e=>(e.textContent||'').trim().length && e.offsetParent!==null);
   const bad=els.filter(e=>parseInt(getComputedStyle(e).fontWeight)>=500);
   const fams=new Set(els.slice(0,400).map(e=>getComputedStyle(e).fontFamily));
-  const wm=document.querySelector('[aria-label="RTFCT"]');
+  const wm=document.querySelector('[aria-label="EXFCT"]');
   return JSON.stringify({badCount:bad.length, families:[...fams],
     wmChildren: wm?[...wm.querySelectorAll('*')].map(e=>getComputedStyle(e).fontWeight):[]});
 })()`;
@@ -201,12 +201,12 @@ For the SplitSlider, the bottom-right counter (`NN/MM`) reveals the total frame 
 
 ## Route reconciliation (single global template)
 SINCE the sovereign-template consolidation there is ONE template: `GlobalFrame` wraps every route. `app/(marketing)/layout.tsx` is a pass-through (adds no chrome). There is no per-route exclusion list anymore (`lib/routes.ts` was deleted). `/resources` and `/interceptor` render inside GlobalFrame like every other interior page.
-- Verify: on `/product`, click DEPLOY (`/plans` — `/pricing` is retired and 308-redirects to `/plans`; there should be zero `/pricing` hrefs anywhere) / COMPLIANCE / WHY RTFCT / RESOURCES — the SAME GlobalFrame chrome (top RTFCT bar, left nav with item highlighted, right Access Rail) must persist.
+- Verify: on `/product`, click DEPLOY (`/plans` — `/pricing` is retired and 308-redirects to `/plans`; there should be zero `/pricing` hrefs anywhere) / COMPLIANCE / WHY EXFCT / RESOURCES — the SAME GlobalFrame chrome (top EXFCT bar, left nav with item highlighted, right Access Rail) must persist.
 
 ### Homepage `/` frame + frameless intro (RFT-155 / NVC-001)
-The homepage `/` (immersive SplitSlider) is `isHome` in `GlobalFrame.tsx`: it renders the universal top/bottom rails (RTFCT + CIVITAS wordmark bars) but NOT the left/right word-strips, and reserves the rail clearance (`pt-[96px] pb-[64px] lg:pb-[120px]`, `height:100svh`) so the slider renders WITHIN the rails.
+The homepage `/` (immersive SplitSlider) is `isHome` in `GlobalFrame.tsx`: it renders the universal top/bottom rails (EXFCT + CIVITAS wordmark bars) but NOT the left/right word-strips, and reserves the rail clearance (`pt-[96px] pb-[64px] lg:pb-[120px]`, `height:100svh`) so the slider renders WITHIN the rails.
 - The ONLY frameless surface is the **intro animation** (`Preloader.tsx`), which toggles the `rft-hero-intro` body class (hides both bars via opacity in `ChromeBars.tsx`) while the letters play, then removes it on exit so the rails fade in for the slider and all subsequent pages. `SplitSlider` must NOT set `rft-hero-intro` (that was the RFT-158 bug that left the whole slider frameless).
-- **Capturing the frameless intro reliably:** a hard browser reload of `/` holds the previous page's paint until first paint, so it's hard to land on the Preloader letters. Instead, from an interior page (e.g. `/product`) click the top-bar RTFCT wordmark — this client-side nav remounts `Home` → `Preloader` and the letters appear instantly; screenshot ~0.3s after the click. Then wait ~2s and the rails fade back in with the slider visible.
+- **Capturing the frameless intro reliably:** a hard browser reload of `/` holds the previous page's paint until first paint, so it's hard to land on the Preloader letters. Instead, from an interior page (e.g. `/product`) click the top-bar EXFCT wordmark — this client-side nav remounts `Home` → `Preloader` and the letters appear instantly; screenshot ~0.3s after the click. Then wait ~2s and the rails fade back in with the slider visible.
 
 #### Side rails are conditional on the home *view*, not just the path
 `GlobalFrame.tsx` has a `SideRails` consumer that returns `null` only when `pathname === '/' && view === 'deck'`
@@ -228,7 +228,7 @@ The homepage `/` (immersive SplitSlider) is `isHome` in `GlobalFrame.tsx`: it re
 
 
 ### Top-bar logo
-Wrapped in `<Link href="/">` — clicking the RTFCT wordmark navigates to `/`.
+Wrapped in `<Link href="/">` — clicking the EXFCT wordmark navigates to `/`.
 
 ### Right-rail hover (desktop)
 Access/provenance links use pure CSS `hover:text-[#e6ce7e]`. Hovered link computes `rgb(230,206,126)` (#e6ce7e gold); resting provenance links are Bone White at 60% `rgba(245,240,232,0.6)`; color self-resets on mouse-out (no stuck JS hover).
@@ -255,7 +255,7 @@ better evidence for recordings anyway:
 - `/plans` → sub-bar `PLANS` link; `/commit` → a plan card's `SELECT` button (lands on `/commit?plan=...`).
 - `/product/interceptor`, `/jurisdictions`, `/resources/whitepapers` → the `☰ MENU` System Console overlay
   (tabs PRODUCT / JURISDICTIONS / RESOURCES → "Interceptor US" / "All Jurisdictions" / "White Papers").
-- Home → the sub-bar `RTFCT` link.
+- Home → the sub-bar `EXFCT` link.
 
 ## Key Files
 - `components/GlobalFrame.tsx` — main frame layout component

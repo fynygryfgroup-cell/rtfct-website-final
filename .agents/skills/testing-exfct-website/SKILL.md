@@ -1,5 +1,5 @@
 ---
-name: testing-rtfct-website
+name: testing-exfct-website
 description: Test the rtfct-website end-to-end on Cloudflare Pages preview deployments. Use when verifying UI rendering, security headers, or CSP compliance after changes.
 ---
 
@@ -55,32 +55,32 @@ The homepage has two views controlled by `HomeViewContext` (`components/HomeView
 - **First visit** (no `rtfct-visited` key in localStorage) lands on the **DECK** view: full-screen side-by-side 11-slide split slider (`components/SplitSlider.tsx`), right-side dot rail with counter "01 / 11", ArrowUp/Down + wheel navigation. Loading the page sets `rtfct-visited=1`.
 - **Every reload after that** lands on the **EXECUTIVE** view: a 12-card grid (3 primary cards spanning 4 grid cols labeled WAVE 1/2/3 + 9 secondary spanning 3 cols, glassmorphic `backdrop-filter: blur(12px)`). Hover flips text/image layers; cards with ids 4, 5, 8, 9 (`TEXT_HEAVY_IDS`) show image at rest and text on hover, all others the inverse. Card 11 → `/jurisdictions`, card 12 → `/resources/whitepapers`.
 - To re-test the first-visit path run `localStorage.removeItem('rtfct-visited')` and reload.
-- The SubBar (below the top frame) has RTFCT wordmark + MENU on the left, ^/v arrows + 12 dots in the center (deck view on `/` only; the 12th dot opens the console), and DECK / EXECUTIVE / PLANS on the right — active view button gets a gold `#C9A227` background with dark text.
+- The SubBar (below the top frame) has EXFCT wordmark + MENU on the left, ^/v arrows + 12 dots in the center (deck view on `/` only; the 12th dot opens the console), and DECK / EXECUTIVE / PLANS on the right — active view button gets a gold `#C9A227` background with dark text.
 - The MENU button opens the **Systems Console** (`components/SystemConsole.tsx`): fixed left panel `min(800px,100vw)` wide with 6 horizontal tabs (PRODUCT / JURISDICTIONS / RESOURCES / HOW TO / PLANS / LEGAL); Escape and outside-click close it.
 - Caution: right after a browser Back navigation to `/`, the first click on a SubBar view button may not register while React re-hydrates — wait ~1-2s or click again before concluding the toggle is broken.
 
 ### Prague buttons
-CTA buttons use `.prague-btn` (and `-bone`/`-light` variants) from `app/globals.css`: 180px min-width x 42px height, white box border + white text at rest, hover changes text only to blood orange `#CC5500` while the box stays white. The legacy `rtfct-btn` classes must not appear anywhere.
+CTA buttons use `.prague-btn` (and `-bone`/`-light` variants) from `app/globals.css`: 180px min-width x 42px height, white box border + white text at rest, hover changes text only to blood orange `#CC5500` while the box stays white. The legacy `exfct-btn` classes must not appear anywhere.
 
 ### Interior Pages (`/product`, `/architecture`, `/roadmap`, etc.)
-- GlobalFrame layout: RTFCT logo top bar + left sidebar navigation
+- GlobalFrame layout: EXFCT logo top bar + left sidebar navigation
 - Active page highlighted with gold indicator in sidebar
-- Sidebar links: PRODUCT, ARCHITECTURE, DEPLOY, VERTICALS, ROADMAP, COVERAGE, WHY RTFCT, CONTACT
+- Sidebar links: PRODUCT, ARCHITECTURE, DEPLOY, VERTICALS, ROADMAP, COVERAGE, WHY EXFCT, CONTACT
   - Note: `/compliance` was renamed to `/coverage` (308 permanent redirect in `next.config.js`). `/compliance` should still resolve by redirecting; verify with `curl -sI .../compliance | grep -i '^HTTP\|^location'`.
 - "APPLY FOR VANGUARD" link at bottom of sidebar
 
 ## Production domain vs Pages deployment (verify deployment finalization)
 
-The apex domain (`rtfct.net`) and the Pages project alias (`rtfct-website.pages.dev`) can diverge — the apex may be bound to a stale/older origin. When a task asks to verify the live site reflects the latest `main` deployment, check BOTH and compare route-by-route:
+The apex domain (`exfct.com`) and the Pages project alias (`rtfct-website.pages.dev`) can diverge — the apex may be bound to a stale/older origin. When a task asks to verify the live site reflects the latest `main` deployment, check BOTH and compare route-by-route:
 
 ```bash
 for r in / /pricing /vanguard /coverage /interceptor /product; do
-  printf "%-12s apex=" "$r"; curl -sI "https://rtfct.net$r" | grep -i '^HTTP' | tr -d '\r'
+  printf "%-12s apex=" "$r"; curl -sI "https://exfct.com$r" | grep -i '^HTTP' | tr -d '\r'
   printf "             pages="; curl -sI "https://rtfct-website.pages.dev$r" | grep -i '^HTTP' | tr -d '\r'
 done
 ```
 
-Symptom seen before: `rtfct.net` returned 200 only for `/` and **404 for every deep route**, while `rtfct-website.pages.dev` served them all 200. Diagnostic tell: the current Pages deployment emits `x-nextjs-prerender: 1` on prerendered routes; if the apex responses lack that header, the apex is pointing at a different origin. This is a Cloudflare custom-domain/binding issue (fix in the Cloudflare dashboard: re-point the custom domain to the current Pages project's production deployment, or remove a stale Worker/route), NOT a code bug in the PR. Flag it to the user rather than editing code.
+Symptom seen before: `exfct.com` returned 200 only for `/` and **404 for every deep route**, while `rtfct-website.pages.dev` served them all 200. Diagnostic tell: the current Pages deployment emits `x-nextjs-prerender: 1` on prerendered routes; if the apex responses lack that header, the apex is pointing at a different origin. This is a Cloudflare custom-domain/binding issue (fix in the Cloudflare dashboard: re-point the custom domain to the current Pages project's production deployment, or remove a stale Worker/route), NOT a code bug in the PR. Flag it to the user rather than editing code.
 
 ## Serving the app locally for browser testing
 
@@ -104,7 +104,7 @@ pkill -f 'next-server|next start' ; rm -rf .next node_modules/.cache ; npm run b
 Historical detail, for a branch off `main`: `app/globals.css` contains **no `@tailwind base/components/utilities` directives** even though `tailwindcss` is a dependency with a `tailwind.config.js`. Consequence: any component styled with Tailwind utilities renders completely unstyled at runtime.
 
 Confirmed symptoms:
-- `components/Preloader.tsx` uses `fixed inset-0 z-[100] bg-[#050505] flex ...`; at runtime the element computes to `position: static`, `z-index: auto`, transparent background — i.e. the RTFCT intro overlay never covers the screen, so intro timing/frameless behaviour cannot be visually verified.
+- `components/Preloader.tsx` uses `fixed inset-0 z-[100] bg-[#050505] flex ...`; at runtime the element computes to `position: static`, `z-index: auto`, transparent background — i.e. the EXFCT intro overlay never covers the screen, so intro timing/frameless behaviour cannot be visually verified.
 - `/jurisdictions` renders with default browser styling (blue underlined links, dark-on-dark headings).
 
 Before reporting this against a PR, check it on `main`:

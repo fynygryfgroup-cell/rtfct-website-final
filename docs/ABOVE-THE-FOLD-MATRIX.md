@@ -1,4 +1,4 @@
-# RTFCT Website - Above-the-Fold Alignment Matrix
+# EXFCT Website - Above-the-Fold Alignment Matrix
 
 ## 🎯 DECISION: All Above-the-Fold Content is CENTERED
 
@@ -6,7 +6,7 @@
 - Creates a strong, focused first impression
 - Aligns with the brand's authoritative positioning
 - Provides visual consistency across all pages
-- Works well with the sacred Tier 1 brand bar (RTFCT wordmark)
+- Works well with the sacred Tier 1 brand bar (EXFCT wordmark)
 
 ---
 
@@ -17,7 +17,7 @@
 ┌─────────────────────────────────────────────────────────┐
 │                    TOP BAR (Tier 1)                        │
 │  ┌─────────────────────────────────────────────────┐   │
-│  │  RTFCT Wordmark (left-aligned, sacred)             │   │
+│  │  EXFCT Wordmark (left-aligned, sacred)             │   │
 │  └─────────────────────────────────────────────────┘   │
 ├─────────────────────────────────────────────────────────┤
 │                    SUB-BAR (Tier 2)                       │
@@ -89,10 +89,10 @@
 ### 🎯 Action Items:
 1. Update all above-the-fold sections to use `text-align: center` and `mx-auto`
 2. Standardize header hierarchy:
-   - Eyebrow: `.rtfct-eyebrow` (gold, centered)
-   - Main Header: `.rtfct-header-xl` (white, centered)
-   - Subtitle: `.rtfct-body-lg` (white/70%, centered)
-   - CTA Buttons: `.rtfct-btn` (centered)
+   - Eyebrow: `.exfct-eyebrow` (gold, centered)
+   - Main Header: `.exfct-header-xl` (white, centered)
+   - Subtitle: `.exfct-body-lg` (white/70%, centered)
+   - CTA Buttons: `.exfct-btn` (centered)
 
 ---
 
@@ -141,7 +141,7 @@
 
 ### Above-the-Fold (Centered):
 ```css
-.rtfct-hero {
+.exfct-hero {
   text-align: center;
   max-width: 900px;
   margin: 0 auto;
@@ -151,14 +151,14 @@
 
 ### Below-the-Fold (Left-Aligned):
 ```css
-.rtfct-section {
+.exfct-section {
   max-width: 900px;
   margin: 0 auto;
   padding: 4rem 2rem;
   text-align: left;
 }
 
-.rtfct-section-two-col {
+.exfct-section-two-col {
   display: grid;
   grid-template-columns: 1fr 300px;
   gap: 4rem;
