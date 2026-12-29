@@ -144,7 +144,7 @@ function PlansStepOneContent() {
         size="sub"
         eyebrow="Plans"
         title="SELECT YOUR FOUNDATION"
-        tagline="Choose your baseline Cryptographic Audit Record metering and statutory retention envelope."
+        tagline="Choose your baseline Cryptographic Attestation Record metering and statutory retention envelope."
       />
 
       <div className="mx-auto w-full max-w-6xl px-8 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 items-stretch">

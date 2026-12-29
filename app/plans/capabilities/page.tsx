@@ -477,7 +477,7 @@ function CapabilitiesContent() {
                     )}
                   </div>
                   <p className="text-[13px] font-light text-[#F0F0F0]/75 leading-snug max-w-[30ch]">
-                    Your corporate domain and mark on internal EXFCT portals and Cryptographic Audit Record exports.
+                    Your corporate domain and mark on internal EXFCT portals and Cryptographic Attestation Record exports.
                   </p>
                 </div>
 
