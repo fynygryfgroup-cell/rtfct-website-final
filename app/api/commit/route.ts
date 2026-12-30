@@ -1,5 +1,5 @@
 import { hasRequiredLeadFields, type LeadBody } from "@/lib/provisioning"
-import { resolvePlan, tribunalOffer } from "@/lib/plans"
+import { moduleIncluded, moduleOffer, resolvePlan, tribunalOffer } from "@/lib/plans"
 import { connectFetch, onboardingConfig } from "@/lib/onboarding"
 
 // Same-origin checkout endpoint for the /commit funnel.
@@ -9,6 +9,12 @@ import { connectFetch, onboardingConfig } from "@/lib/onboarding"
 // in Connect, and only after the signature is verified complete — nothing is
 // invoiced here.
 export const runtime = "edge"
+
+const MODULE_FIELDS = {
+  forensic: "forensic",
+  dedicated: "dedicated-infra",
+  branding: "internal-branding",
+} as const
 
 export async function POST(request: Request) {
   let body: LeadBody
@@ -35,6 +41,14 @@ export async function POST(request: Request) {
     return Response.json({ error: "addon_unavailable" }, { status: 400 })
   }
 
+  const addons = tribunal ? [tribunal] : []
+  for (const [field, base] of Object.entries(MODULE_FIELDS)) {
+    if ((body as Record<string, unknown>)[field] !== true || moduleIncluded(base, plan.base)) continue
+    const offer = moduleOffer(base, plan.base, plan.interval)
+    if (!offer) return Response.json({ ok: false, error: "addon_unavailable" }, { status: 400 })
+    addons.push(offer)
+  }
+
   const contactName = `${body.firstName as string} ${body.lastName as string}`.trim()
   let res: Response
   try {
@@ -46,7 +60,7 @@ export async function POST(request: Request) {
         planName: plan.name,
         amountCents: Math.round(plan.amount * 100),
         interval: plan.interval,
-        addons: tribunal ? [{ code: tribunal.code, amountCents: Math.round(tribunal.amount * 100) }] : [],
+        addons: addons.map((a) => ({ code: a.code, amountCents: Math.round(a.amount * 100) })),
         company: body.company,
         contactName,
         contactEmail: body.email,

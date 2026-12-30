@@ -286,7 +286,7 @@ export function getTierById(id: string | null | undefined): PlanTierSpec {
 
 // --- Legacy & Edge API Compatibility Exports (for app/api/plans/route.ts, app/api/commit/route.ts, app/founder-pass/page.tsx, components/marketing/*, lib/exposure.ts, Lago & Jest) ---
 
-export const PRICING_SCHEDULE_VERSION = '2026.2';
+export const PRICING_SCHEDULE_VERSION = '2027.1';
 export const LS_PARTNER_REF = 'exfct_partner_ref';
 
 export function formatUSD(amount: number): string {
@@ -415,7 +415,7 @@ export const RECORD_TIERS: RecordTier[] = [
 
 export const RECORD_PLUS_TIERS: RecordTier[] = [
   {
-    base: 'emergent_clearance',
+    base: 'emergent-plus',
     name: 'Emergent + Clearance',
     fit: 'Small organisations with real-time perimeter gateway enforcement.',
     clearance: true,
@@ -429,7 +429,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     suggestedRecords: 250000,
   },
   {
-    base: 'practice_clearance',
+    base: 'practice-plus',
     name: 'Practice + Clearance',
     fit: 'Growing organisations with full VLT and inline Clearance enforcement.',
     clearance: true,
@@ -443,7 +443,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     suggestedRecords: 1000000,
   },
   {
-    base: 'firm_clearance',
+    base: 'firm-plus',
     name: 'Firm + Clearance',
     fit: 'Mid-market enforcement with gap analysis and forensic option.',
     clearance: true,
@@ -457,7 +457,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     suggestedRecords: 3500000,
   },
   {
-    base: 'enterprise_clearance',
+    base: 'enterprise-plus',
     name: 'Enterprise + Clearance',
     fit: 'Enterprise enforcement with custom rule corpus and dedicated infrastructure option.',
     clearance: true,
@@ -471,7 +471,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     suggestedRecords: 10000000,
   },
   {
-    base: 'sovereign_clearance',
+    base: 'sovereign-plus',
     name: 'Sovereign + Clearance',
     fit: 'Maximum sovereignty and real-time enforcement with Tribunal Orchestrate included.',
     clearance: true,
@@ -506,14 +506,14 @@ export const TRIBUNAL_ADDON = {
 };
 
 export function tribunalIncluded(base: string): boolean {
-  const normalizedBase = base.replace('_clearance', '');
+  const normalizedBase = base.replace(/(_clearance|-plus)$/, '');
   return TRIBUNAL_ADDON.included.includes(normalizedBase);
 }
 
 export function tribunalPrice(interval: 'yearly' | 'monthly') {
   const multiplier = interval === 'yearly' ? 10 : 1;
   return {
-    code: planCode('tribunal_observe', interval),
+    code: planCode('tribunal-std', interval),
     amount: 3500 * multiplier,
   };
 }
@@ -528,11 +528,11 @@ export interface ResolvedPlan {
 }
 
 export function resolvePlan(code: string): ResolvedPlan | null {
-  const normalizedCode = code.replace(/^exfct_/, '').replace(/_(monthly|yearly)$/, '-$1').replace(/-plus-(monthly|yearly)$/, '_clearance-$1');
+  const normalizedCode = code.replace(/^exfct_/, '').replace(/_(monthly|yearly)$/, '-$1').replace(/_clearance-(monthly|yearly)$/, '-plus-$1');
   for (const t of ALL_TIERS) {
     if (planCode(t.base, 'monthly') === normalizedCode) {
       return {
-        code,
+        code: normalizedCode,
         base: t.base,
         name: t.name,
         amount: t.monthly,
@@ -542,7 +542,7 @@ export function resolvePlan(code: string): ResolvedPlan | null {
     }
     if (planCode(t.base, 'yearly') === normalizedCode) {
       return {
-        code,
+        code: normalizedCode,
         base: t.base,
         name: t.name,
         amount: t.yearly,
@@ -560,7 +560,7 @@ export function tribunalOffer(
 ): { code: string; amount: number } | null {
   const normalizedBase = base.replace(/(_clearance|-plus)$/, '');
   const monthlyRate = TRIBUNAL_ADDON.monthlyByBase[normalizedBase];
-  if (monthlyRate === undefined) return null;
+  if (!monthlyRate) return null;
   const multiplier = interval === 'yearly' ? 10 : 1;
   const sku = normalizedBase === 'enterprise' ? 'tribunal-deep' : 'tribunal-std';
   return {
@@ -598,6 +598,24 @@ export const MODULE_ADDONS = [
     included: [],
   },
 ];
+
+/** A separately billed module on this plan; null when it is included or not sold on the tier. */
+export function moduleOffer(
+  moduleBase: string,
+  planBase: string,
+  interval: 'yearly' | 'monthly'
+): { code: string; amount: number } | null {
+  const addon = MODULE_ADDONS.find((m) => m.base === moduleBase);
+  if (!addon || !addon.eligible.includes(tierBase(planBase)) || moduleIncluded(moduleBase, planBase)) return null;
+  return { code: planCode(addon.base, interval), amount: addon[interval] };
+}
+
+export function moduleIncluded(moduleBase: string, planBase: string): boolean {
+  const included: string[] = MODULE_ADDONS.find((m) => m.base === moduleBase)?.included ?? [];
+  return included.includes(tierBase(planBase));
+}
+
+const tierBase = (planBase: string) => planBase.replace(/-plus$/, '');
 
 export const USAGE_TERMS = {
   activeStorageOveragePerGbMonth: 5,

@@ -71,7 +71,7 @@ function CommitOrderContent() {
     const firstName = nameParts[0] || '';
     const lastName = nameParts.slice(1).join(' ') || firstName;
     const interval = billing === 'annual' ? 'yearly' : 'monthly';
-    const baseKey = effectiveClearance ? `${tier.id}_clearance` : tier.id;
+    const baseKey = effectiveClearance ? `${tier.id}-plus` : tier.id;
     const resolvedCode = planCode(baseKey, interval);
 
     try {
