@@ -42,6 +42,7 @@ function CommitOrderContent() {
   const tier = getTierById(tierId);
 
   const effectiveClearance = tier.clearanceMonthlyUsd !== null && clearance;
+  const effectiveTribunal = tribunal1 && tier.id === 'firm';
   const effectiveForensic =
     tier.forensicMode === 'included' || (tier.forensicMode === 'addon' && forensic);
   const effectiveDedicated =
@@ -50,7 +51,7 @@ function CommitOrderContent() {
 
   const monthlyAddons =
     (effectiveClearance && tier.clearanceMonthlyUsd ? tier.clearanceMonthlyUsd : 0) +
-    (tribunal1 && tier.id === 'firm' ? 3500 : 0) +
+    (effectiveTribunal ? 3500 : 0) +
     (tier.forensicMode === 'addon' && forensic && tier.forensicMonthlyUsd
       ? tier.forensicMonthlyUsd
       : 0) +
@@ -84,7 +85,7 @@ function CommitOrderContent() {
           lastName,
           company: company.trim(),
           email: email.trim(),
-          tribunal: tribunal1 && tier.id === 'firm',
+          tribunal: effectiveTribunal,
           tribunalBetaInterest: tribunalBeta !== 'none' ? tribunalBeta : undefined,
           forensic: effectiveForensic,
           dedicated: effectiveDedicated,
@@ -422,7 +423,7 @@ function CommitOrderContent() {
               <span className="text-white">
                 {tier.id === 'sovereign'
                   ? 'Tribunal 3 (Orchestrate) Included'
-                  : tribunal1
+                  : effectiveTribunal
                   ? 'Tribunal 1 (Observe) Active (+$3,500/mo)'
                   : tribunalBeta !== 'none'
                   ? `${tribunalBeta.replace('_', ' ').toUpperCase()} Beta Pre-Order ($0)`
@@ -432,7 +433,11 @@ function CommitOrderContent() {
             <div className="flex justify-between">
               <span className="text-white/50">Forensic Discovery</span>
               <span className="text-white">
-                {effectiveForensic ? 'Included' : 'Not included'}
+                {!effectiveForensic
+                  ? 'Not included'
+                  : tier.forensicMode === 'included'
+                  ? 'Included'
+                  : 'Active (+$2,000/mo)'}
               </span>
             </div>
             <div className="flex justify-between">
