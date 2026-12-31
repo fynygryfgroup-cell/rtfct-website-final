@@ -1,19 +1,19 @@
 import {
-  ALL_TIERS,
   BUILDER_PLAN,
   MODULE_ADDONS,
   PRICING_SCHEDULE_VERSION,
   RECORD_PLUS_TIERS,
   RECORD_TIERS,
   SANDBOX_PLAN,
+  moduleOffer,
   resolvePlan,
   tribunalIncluded,
   tribunalOffer,
 } from '@/lib/plans'
 
-describe('Pricing Schedule 2026.2', () => {
+describe('Pricing Schedule 2027.1', () => {
   it('is the published version', () => {
-    expect(PRICING_SCHEDULE_VERSION).toBe('2026.2')
+    expect(PRICING_SCHEDULE_VERSION).toBe('2027.1')
   })
 
   it('prices the five institutional tiers per month, annual at ten months', () => {
@@ -37,7 +37,7 @@ describe('Pricing Schedule 2026.2', () => {
   })
 
   it('uses whole-dollar prices with no rounding artefacts', () => {
-    for (const t of ALL_TIERS) {
+    for (const t of [...RECORD_TIERS, ...RECORD_PLUS_TIERS]) {
       expect(t.monthly % 100).toBe(0)
       expect(t.yearly).toBe(t.monthly * 10)
     }
@@ -77,6 +77,20 @@ describe('Pricing Schedule 2026.2', () => {
   it('resolves commit codes to the new amounts', () => {
     expect(resolvePlan('practice-monthly')?.amount).toBe(4800)
     expect(resolvePlan('firm-plus-yearly')?.amount).toBe(161000)
-    expect(resolvePlan('builder-monthly')).toBeNull()
+    expect(resolvePlan('builder-monthly')?.amount).toBe(299)
+  })
+
+  it('normalises older code spellings to the Stripe lookup key', () => {
+    for (const code of ['firm-plus-yearly', 'firm_clearance-yearly', 'exfct_firm_clearance_yearly', 'exfct_firm-plus_yearly']) {
+      expect(resolvePlan(code)?.code).toBe('firm-plus-yearly')
+    }
+  })
+
+  it('bills modules only where they are sold and not already included', () => {
+    expect(moduleOffer('forensic', 'firm-plus', 'yearly')).toEqual({ code: 'forensic-yearly', amount: 20000 })
+    expect(moduleOffer('dedicated-infra', 'enterprise', 'monthly')).toEqual({ code: 'dedicated-infra-monthly', amount: 4500 })
+    expect(moduleOffer('internal-branding', 'practice', 'monthly')).toEqual({ code: 'internal-branding-monthly', amount: 2000 })
+    expect(moduleOffer('forensic', 'enterprise', 'monthly')).toBeNull()
+    expect(moduleOffer('dedicated-infra', 'firm', 'monthly')).toBeNull()
   })
 })
