@@ -11,6 +11,16 @@ import {
   planCode,
 } from '@/lib/plans';
 
+const WORK_EMAIL_MESSAGE =
+  'Please use a corporate domain email address (free consumer domains are not accepted).';
+
+const ORDER_ERRORS: Record<string, string> = {
+  work_email_required: WORK_EMAIL_MESSAGE,
+  corporate_email_required: WORK_EMAIL_MESSAGE,
+  promotion_code_invalid:
+    'That code is not valid or has expired. Check it, or clear the field to order without it.',
+};
+
 function CommitOrderContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -105,9 +115,9 @@ function CommitOrderContent() {
 
       if (!response.ok || !data?.ok || !data?.dealId) {
         setErrorMsg(
-          data?.error === 'work_email_required'
-            ? 'Please use a corporate domain email address (free consumer domains are not accepted).'
-            : data?.error || 'Unable to initiate onboarding packet. Please verify your details.'
+          (data?.error && ORDER_ERRORS[data.error]) ||
+            data?.error ||
+            'Unable to initiate onboarding packet. Please verify your details.'
         );
         setSubmitting(false);
         return;

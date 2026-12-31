@@ -36,6 +36,13 @@ describe('POST /api/commit', () => {
     expect(sent.addons).toEqual([{ code: 'dedicated-infra-monthly', amountCents: 450000 }])
   })
 
+  it('passes a promotion code to Connect, and omits an empty one', async () => {
+    const withCode = await submit({ plan_code: 'firm-monthly', promoCode: ' LAUNCH10 ' })
+    expect(withCode.sent.promotionCode).toBe('LAUNCH10')
+    const blank = await submit({ plan_code: 'firm-monthly', promoCode: '  ' })
+    expect(blank.sent).not.toHaveProperty('promotionCode')
+  })
+
   it('refuses a module the tier cannot buy', async () => {
     const { status, sent } = await submit({ plan_code: 'emergent-monthly', forensic: true })
     expect(status).toBe(400)
