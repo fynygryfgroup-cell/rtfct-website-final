@@ -49,6 +49,9 @@ export async function POST(request: Request) {
     addons.push(offer)
   }
 
+  const promoCode = (body as { promoCode?: unknown }).promoCode
+  const promotionCode = typeof promoCode === "string" ? promoCode.trim() : ""
+
   const contactName = `${body.firstName as string} ${body.lastName as string}`.trim()
   let res: Response
   try {
@@ -64,6 +67,7 @@ export async function POST(request: Request) {
         company: body.company,
         contactName,
         contactEmail: body.email,
+        ...(promotionCode ? { promotionCode } : {}),
         lead: body,
       }),
     })

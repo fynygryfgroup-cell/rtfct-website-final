@@ -501,6 +501,7 @@ export const TRIBUNAL_ADDON = {
     enterprise: 5000,
     sovereign: 0,
   } as Record<string, number>,
+  layerByBase: { firm: 'Observe', enterprise: 'Enforce', sovereign: 'Orchestrate' } as Record<string, string>,
   eligible: ['firm', 'enterprise', 'sovereign'],
   included: ['sovereign'],
 };
@@ -618,6 +619,7 @@ export function moduleIncluded(moduleBase: string, planBase: string): boolean {
 const tierBase = (planBase: string) => planBase.replace(/-plus$/, '');
 
 export const USAGE_TERMS = {
+  tokenOveragePer1m: 0.02,
   activeStorageOveragePerGbMonth: 5,
   extendedRetentionPerMillionTokensYear: 0.005,
   postTerminationEscrowPerGbYear: 5,
@@ -626,6 +628,9 @@ export const USAGE_TERMS = {
   pauseThresholdPercent: 150,
   gracePeriodDays: 30,
   zeroDeletionPolicy: true,
+  defaultRetentionDays: 1095,
+  employmentRetentionDays: 1460,
+  annualBucketEligible: ['enterprise', 'sovereign'],
 };
 
 export const CLEARANCE_ADDON = {
